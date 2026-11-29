@@ -3,6 +3,7 @@ Testing:
 library(MASS) # package used for negative binomail regression
 library(tidyverse)
 library(performance) # package used to check models for overdispersion
+library(gt) # table formatting
 
 westnile <- read_csv("output/westnile.csv")
 
@@ -105,9 +106,79 @@ westnile_predictions <- westnile_lag |>
         type = 'response'
     ))
 
-# Three months with highest predicted cases per year
+# Month with highest predicted cases per year
 est_peak_cases_summary <- westnile_predictions |> 
-    slice_max(order_by = predicted_cases, n = 3, by = Year) |> 
-    select(Year, Month, predicted_cases) |> 
+    slice_max(order_by = predicted_cases, n = 1, by = Year) |> 
     mutate(Month = factor(Month, levels = month.abb))
+
+# Month with highest reported cases per year
+true_peak_cases_summary <- westnile_predictions|> 
+    slice_max(order_by = `Reported Cases`, n = 1, by = Year) |>  
+    mutate(Month = factor(Month, levels = month.abb))
+```
+
+```{r}
+# Table for estimated and observed peak month
+
+est_peak_cases_summary$`Estimated Peak Month` <- est_peak_cases_summary$Month
+true_peak_cases_summary$`Observed Peak Month` <- true_peak_cases_summary$Month
+
+peak_month_obs_and_est <- true_peak_cases_summary |> 
+    inner_join(est_peak_cases_summary, join_by(Year)) |> 
+    select(Year, `Observed Peak Month`, `Estimated Peak Month`)
+
+peak_month_obs_and_est |> 
+    gt()
+```
+
+```{r}
+# model predicts August as peak month for most years.
+# observed peaks were in Sep and Aug
+
+obs_sept_peak <- sum(peak_month_obs_and_est$`Observed Peak Month` == "Sep")/length(peak_month_obs_and_est$`Observed Peak Month`)
+
+obs_aug_peak <- sum(peak_month_obs_and_est$`Observed Peak Month` == "Aug")/length(peak_month_obs_and_est$`Observed Peak Month`)
+
+est_sep_peak <- sum(peak_month_obs_and_est$`Estimated Peak Month` == "Sep")/length(peak_month_obs_and_est$`Estimated Peak Month`)
+
+est_aug_peak <- sum(peak_month_obs_and_est$`Estimated Peak Month` == "Aug")/length(peak_month_obs_and_est$`Estimated Peak Month`)
+
+peak_case_months <- tibble(
+    Month = c("August", "September"),
+    `Proportion Observed Peak` = c(round(obs_aug_peak, digits = 2), round(obs_sept_peak, digits = 2)),
+    `Proportion Estimated Peak` = c(round(est_aug_peak, digits = 2), round(est_sep_peak, digits = 2))
+)
+
+peak_case_months |> 
+    gt()
+```
+
+```{r}
+# See rate of change in annual peaks in reported cases
+
+est_peak_lm <- lm(predicted_cases ~ Year, data = est_peak_cases_summary)
+summary(est_peak_lm)
+
+# Year coefficient is 13.147 with p < 0.05. According to the model, we can expect an increase of 13 cases per year to occur during the peak, driven by temperature and precipitation changes over time. 
+```
+
+```{r}
+# Plot observed vs. predicted peaks
+peak_plot <- ggplot(data = est_peak_cases_summary, aes(x = Year, y = predicted_cases)) +
+    geom_line(color = "red", linetype = "dashed") +
+    geom_point(aes(color = "Estimated Peak")) +
+    geom_point(data = true_peak_cases_summary, aes(x = Year, y = `Reported Cases`, color = "Observed Peak")) +
+    geom_abline(
+    intercept = coef(est_peak_lm)[1],
+    slope = coef(est_peak_lm)[2],
+    color = "black",
+    linewidth = 1
+    ) +
+    labs(x = "Year", y = "Peak Number of West Nile Virus Cases") +
+    scale_color_manual(
+    name = "Monthly Cases",
+    values = c("Estimated Peak" = "red", "Observed Peak" = "blue")
+    )
+
+peak_plot
 ```
