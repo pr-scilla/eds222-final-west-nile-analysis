@@ -1,93 +1,113 @@
-
+Testing:
 ```{r}
+library(MASS) # package used for negative binomail regression
 library(tidyverse)
+library(performance) # package used to check models for overdispersion
 
 westnile <- read_csv("output/westnile.csv")
-# Linear model
-westnile_lm <- lm(`Reported Cases` ~ avg_temp_f + avg_precip_in, data =  westnile)
 
-summary(westnile_lm)
-
-# Simple Poisson model
-westnile_poisson <- glm(`Reported Cases` ~ avg_temp_f + avg_precip_in, family = poisson(link = 'log'), data = westnile)
-
-summary(westnile_poisson)
-
-exp(coef(westnile_poisson))
-
-anova(glm(`Reported Cases` ~ avg_temp_f, family = poisson(link = 'log'), data = westnile), glm(`Reported Cases` ~ avg_temp_f + avg_precip_in, family = poisson(link = 'log'), data = westnile))
-
-
-# Number of cases responds to temp and precipitation, does effect differ with month and year
-westnile_poisson_yr_m <- glm(`Reported Cases` ~ avg_temp_f + avg_precip_in + Month * Year, family = poisson(link = 'log'), data = westnile)
-
-summary(westnile_poisson_yr_m)
-
-exp(coef(westnile_poisson_yr_m))
-
-anova(westnile_poisson, westnile_poisson_yr_m)
 ```
 
 ```{r}
-# Predict number of cases by month and year using westnile_poisson_yr_m model
-predict_cases_m_yr <- westnile
+# Lagged temperature and precipitation: lag by one month to account for time for mosquito development
 
-predict_cases_m_yr$estimated_count <- predict(
-  westnile_poisson_yr_m,
-  newdata = predict_cases_m_yr,
+westnile_lag <- westnile |> 
+    mutate(prev_month_avg_temp_f = lag(avg_temp_f, n=1)) |>
+    mutate(prev_month_avg_precip_in = lag(avg_precip_in, n=1)) 
+
+# Very first rows of new columns are NA. Drop NA later
+```
+
+```{r}
+# Negative binomial regression: use when data is overdispersed 
+
+westnile_poisson <- glm(`Reported Cases` ~ prev_month_avg_temp_f + prev_month_avg_precip_in, family = poisson(link = 'log'), data = westnile_lag)
+
+performance::check_overdispersion(westnile_poisson)
+
+# Overdispersion detected in westnile poisson regression model. Use negative binomial regression. 
+
+# Additive negative binomial regression model
+
+westnile_nb_glm_add <- MASS::glm.nb(`Reported Cases` ~ prev_month_avg_temp_f + prev_month_avg_precip_in, data = westnile_lag)
+
+# Interactive negative binomial regression model (avg temp and precip. interaction) Mosquito breeding depends on both warm temperatures and available water. Hot and wet conditions may cause a population spike
+
+westnile_nb_glm_int <- MASS::glm.nb(`Reported Cases` ~ prev_month_avg_temp_f * prev_month_avg_precip_in, data = westnile_lag)
+
+summary(westnile_nb_glm_int)
+
+exp(coef(westnile_nb_glm_int))
+
+# Compare additive and interactive
+anova(westnile_nb_glm_add, westnile_nb_glm_int)
+
+# Pr(Chi) is 0.002, <0.05. Interaction is statistically significant, use interactive model.
+
+```
+
+
+```{r}
+# Prediction grid for westnile_nb_glm_int
+
+predict_cases <- expand.grid(
+  prev_month_avg_temp_f = seq(
+    min(westnile_lag$prev_month_avg_temp_f, na.rm = TRUE),
+    max(westnile_lag$prev_month_avg_temp_f, na.rm = TRUE),
+    length.out = 101
+  ),
+  prev_month_avg_precip_in = seq(
+    min(westnile_lag$prev_month_avg_precip_in, na.rm = TRUE),
+    max(westnile_lag$prev_month_avg_precip_in, na.rm = TRUE),
+    length.out = 101
+  )
+)
+
+predict_cases$estimated_count <- predict(
+  westnile_nb_glm_int,
+  newdata = predict_cases,
   type = "response"
 )
 
-# Estimated month with peak cases per year
-est_peak_cases_summary <- predict_cases_m_yr |> 
-    slice_max(order_by = estimated_count, n = 1, by = Year) |> 
-    select(Year, Month, estimated_count)
+predict_cases <- predict_cases |> 
+    mutate(precip_bin = case_when(
+    prev_month_avg_precip_in >= min(prev_month_avg_precip_in) & prev_month_avg_precip_in < 2.0 ~ "Low (0.9 - 1.99 in)",
+    prev_month_avg_precip_in >= 2.0 & prev_month_avg_precip_in < 3.5 ~ "Moderate (2.0 - 3.49 in)",
+    prev_month_avg_precip_in >= 3.5 & prev_month_avg_precip_in <= max(prev_month_avg_precip_in) ~ "High (3.5 - 4.47 in)"
+  ))
 
-# Make into function to make tables of est cases by month for significant months: Aug, Jan, July, Jun, May, Oct, Sept
-est_cases_jan <- predict_cases_m_yr |> 
-    filter(Month == 'Jan') |> 
-    group_by(Year) |> 
-    mutate(est_cases = estimated_count) |> 
-    select(Year, Month, est_cases, `Reported Cases`)
+```
 
-est_cases_aug <- predict_cases_m_yr |> 
-    filter(Month == 'Aug') |> 
-    group_by(Year) |> 
-    mutate(est_cases = estimated_count) |> 
-    select(Year, Month, est_cases, `Reported Cases`)
 
-est_cases_jul <- predict_cases_m_yr |> 
-    filter(Month == 'Jul') |> 
-    group_by(Year) |> 
-    mutate(est_cases = estimated_count) |> 
-    select(Year, Month, est_cases, `Reported Cases`)
+```{r}
+# Group data for plotting 
+plot_predictions <- predict_cases |> 
+    group_by(prev_month_avg_temp_f, precip_bin) |>
+    summarise(estimated_count = mean(estimated_count), .groups = "drop") |> 
+    mutate(`Previous Month Precipitation` = factor(precip_bin, levels = c("High (3.5 - 4.47 in)", "Moderate (2.0 - 3.49 in)", "Low (0.9 - 1.99 in)")))
 
-est_cases_jun <- predict_cases_m_yr |> 
-    filter(Month == 'Jun') |> 
-    group_by(Year) |> 
-    mutate(est_cases = estimated_count) |> 
-    select(Year, Month, est_cases, `Reported Cases`)
+# Plot predictions
+ggplot(plot_predictions, aes(x = prev_month_avg_temp_f, y = estimated_count)) +
+    geom_point(aes(x = prev_month_avg_temp_f, y = `Reported Cases`), data = westnile_lag, na.rm = TRUE) +
+    geom_line(aes(color = `Previous Month Precipitation`)) + 
+    labs(x = 'Previous Month Avg Temp, Degrees F',
+         y = 'Reported West Nile Cases')
 
-est_cases_may <- predict_cases_m_yr |> 
-    filter(Month == 'May') |> 
-    group_by(Year) |> 
-    mutate(est_cases = estimated_count) |> 
-    select(Year, Month, est_cases, `Reported Cases`)
+# Shows relationship between number of reported cases per month and previous month's temp and precipitation
+```
 
-est_cases_oct <- predict_cases_m_yr |> 
-    filter(Month == 'Oct') |> 
-    group_by(Year) |> 
-    mutate(est_cases = estimated_count) |> 
-    select(Year, Month, est_cases, `Reported Cases`)
+```{r}
+# Create predictions using westnile data to show year and month trends
+westnile_predictions <- westnile_lag |> 
+    mutate(predicted_cases = predict(
+        westnile_nb_glm_int,
+        newdata = westnile_lag,
+        type = 'response'
+    ))
 
-est_cases_sep <- predict_cases_m_yr |> 
-    filter(Month == 'Sep') |> 
-    group_by(Year) |> 
-    mutate(est_cases = estimated_count) |> 
-    select(Year, Month, est_cases, `Reported Cases`)
-
-# Find three months with highest estimated counts, per year (define as peak)
-est_peak_months_by_yr <- predict_cases_m_yr |> 
-    slice_max(order_by = estimated_count, n = 3, by = Year) |> 
-    select(Year, Month, estimated_count)
+# Three months with highest predicted cases per year
+est_peak_cases_summary <- westnile_predictions |> 
+    slice_max(order_by = predicted_cases, n = 3, by = Year) |> 
+    select(Year, Month, predicted_cases) |> 
+    mutate(Month = factor(Month, levels = month.abb))
 ```
