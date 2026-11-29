@@ -72,6 +72,9 @@ westnile$Year <- as.integer(westnile$Year)
 
 westnile$`Reported Cases` <- as.integer(westnile$`Reported Cases`)
 
+# Refactor Month column
+westnile$Month <- factor(westnile$Month, levels = month.abb)
+
 # Keep only relevant columns ------------------------------------------------------------------------------------
 
 # Drop Type column
@@ -82,6 +85,7 @@ temp_f <- temperature |>
   mutate(Year = as.integer(str_sub(Date, 1, 4))) |> # Pull out year and convert to integer 
   mutate(Month = as.integer(str_sub(Date, 5, 6))) |> # Pull out month and convert to integer 
   mutate(Month = month.abb[Month]) |> # Convert month number to abbreviated month name
+  mutate(Month = factor(Month, levels = month.abb)) |> # Refactor month
   mutate(avg_temp_f = Value) # Rename Value column to avg_temp_f
 
 # Drop Date, Value, and Departure from Average columns
@@ -92,6 +96,7 @@ precip_in <- precip |>
   mutate(Year = as.integer(str_sub(Date, 1, 4))) |> # Pull out year and convert to integer 
   mutate(Month = as.integer(str_sub(Date, 5, 6))) |> # Pull out month and convert to integer 
   mutate(Month = month.abb[Month]) |> # Convert month number to abbreviated month name
+  mutate(Month = factor(Month, levels = month.abb)) |> # Refactor month
   mutate(avg_precip_in = Value) # Rename Value column to avg_precip_in
 
 # Drop Date, Value, Departure from Average, and Percent of Average columns

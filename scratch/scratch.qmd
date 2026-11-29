@@ -1,0 +1,93 @@
+
+```{r}
+library(tidyverse)
+
+westnile <- read_csv("output/westnile.csv")
+# Linear model
+westnile_lm <- lm(`Reported Cases` ~ avg_temp_f + avg_precip_in, data =  westnile)
+
+summary(westnile_lm)
+
+# Simple Poisson model
+westnile_poisson <- glm(`Reported Cases` ~ avg_temp_f + avg_precip_in, family = poisson(link = 'log'), data = westnile)
+
+summary(westnile_poisson)
+
+exp(coef(westnile_poisson))
+
+anova(glm(`Reported Cases` ~ avg_temp_f, family = poisson(link = 'log'), data = westnile), glm(`Reported Cases` ~ avg_temp_f + avg_precip_in, family = poisson(link = 'log'), data = westnile))
+
+
+# Number of cases responds to temp and precipitation, does effect differ with month and year
+westnile_poisson_yr_m <- glm(`Reported Cases` ~ avg_temp_f + avg_precip_in + Month * Year, family = poisson(link = 'log'), data = westnile)
+
+summary(westnile_poisson_yr_m)
+
+exp(coef(westnile_poisson_yr_m))
+
+anova(westnile_poisson, westnile_poisson_yr_m)
+```
+
+```{r}
+# Predict number of cases by month and year using westnile_poisson_yr_m model
+predict_cases_m_yr <- westnile
+
+predict_cases_m_yr$estimated_count <- predict(
+  westnile_poisson_yr_m,
+  newdata = predict_cases_m_yr,
+  type = "response"
+)
+
+# Estimated month with peak cases per year
+est_peak_cases_summary <- predict_cases_m_yr |> 
+    slice_max(order_by = estimated_count, n = 1, by = Year) |> 
+    select(Year, Month, estimated_count)
+
+# Make into function to make tables of est cases by month for significant months: Aug, Jan, July, Jun, May, Oct, Sept
+est_cases_jan <- predict_cases_m_yr |> 
+    filter(Month == 'Jan') |> 
+    group_by(Year) |> 
+    mutate(est_cases = estimated_count) |> 
+    select(Year, Month, est_cases, `Reported Cases`)
+
+est_cases_aug <- predict_cases_m_yr |> 
+    filter(Month == 'Aug') |> 
+    group_by(Year) |> 
+    mutate(est_cases = estimated_count) |> 
+    select(Year, Month, est_cases, `Reported Cases`)
+
+est_cases_jul <- predict_cases_m_yr |> 
+    filter(Month == 'Jul') |> 
+    group_by(Year) |> 
+    mutate(est_cases = estimated_count) |> 
+    select(Year, Month, est_cases, `Reported Cases`)
+
+est_cases_jun <- predict_cases_m_yr |> 
+    filter(Month == 'Jun') |> 
+    group_by(Year) |> 
+    mutate(est_cases = estimated_count) |> 
+    select(Year, Month, est_cases, `Reported Cases`)
+
+est_cases_may <- predict_cases_m_yr |> 
+    filter(Month == 'May') |> 
+    group_by(Year) |> 
+    mutate(est_cases = estimated_count) |> 
+    select(Year, Month, est_cases, `Reported Cases`)
+
+est_cases_oct <- predict_cases_m_yr |> 
+    filter(Month == 'Oct') |> 
+    group_by(Year) |> 
+    mutate(est_cases = estimated_count) |> 
+    select(Year, Month, est_cases, `Reported Cases`)
+
+est_cases_sep <- predict_cases_m_yr |> 
+    filter(Month == 'Sep') |> 
+    group_by(Year) |> 
+    mutate(est_cases = estimated_count) |> 
+    select(Year, Month, est_cases, `Reported Cases`)
+
+# Find three months with highest estimated counts, per year (define as peak)
+est_peak_months_by_yr <- predict_cases_m_yr |> 
+    slice_max(order_by = estimated_count, n = 3, by = Year) |> 
+    select(Year, Month, estimated_count)
+```
