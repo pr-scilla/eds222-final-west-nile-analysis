@@ -36,7 +36,7 @@ To replicate the analysis using original source data, a `data/` folder containin
     
 In `weather/`:
 
-    Download and save contiguous_US_avg_monthly_precipitation_data_1999_2025.csv (select Precipitation as Parameter) and contiguous_US_avg_monthly_temp_data_1999_2025.csv (select Average Temperature as Parameter) from [NOAA National Centers for Environmental Information, 2026](#data-sources). 
+Download and save contiguous_US_avg_monthly_precipitation_data_1999_2025.csv (select Precipitation as Parameter) and contiguous_US_avg_monthly_temp_data_1999_2025.csv (select Average Temperature as Parameter) from [NOAA National Centers for Environmental Information, 2026](#data-sources). 
 
 In `westnile/`:
 
