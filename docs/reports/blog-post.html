@@ -28,6 +28,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -127,38 +162,2363 @@ window.Quarto = {
 </section>
 </section>
 <section id="what-influences-reported-west-nile-virus-human-disease-cases" class="level2">
-<h2 class="anchored" data-anchor-id="what-influences-reported-west-nile-virus-human-disease-cases">What influences reported West Nile Virus human disease cases?</h2>
+<h2 class="anchored" data-anchor-id="what-influences-reported-west-nile-virus-human-disease-cases">What Influences Reported West Nile Virus Human Disease Cases?</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../figs/westnile_dag.png" class="img-fluid figure-img"></p>
 <figcaption>Westnile Causal Diagram</figcaption>
 </figure>
 </div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 89%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Relationship Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Temperature</td>
+<td>Mosquitoes are ectothermic. Warmer weather accelerates their development, which increases the number of mosquitoes that are available to vector West Nile Virus to birds and humans.</td>
+</tr>
+<tr class="even">
+<td>Water Availability</td>
+<td>Mosquitoes require water to complete their egg, larva, and pupa stages. Available water allows mosquitoes to complete their life cycle, build a population, and transmit West Nile Virus to birds and humans.</td>
+</tr>
+<tr class="odd">
+<td>Climate Change</td>
+<td>Climate change impacts temperature and water availability (precipitation) over time.</td>
+</tr>
+<tr class="even">
+<td>Mosquitoes</td>
+<td>For mosquitoes to complete their life cycle, the temperature needs to be high enough and water needs to be available. Mosquitoes that carry West Nile Virus (WNV) can transmit it to birds and humans. Mosquitoes need to contract West Nile Virus from a WNV positive bird then feed on a human to transmit WNV to a human.</td>
+</tr>
+<tr class="odd">
+<td>West Nile Virus + Bird Hosts</td>
+<td>Birds are a primary host for West Nile Virus. The primary way for mosquitoes to contract WNV is by feeding on a WNV positive bird. A WNV positive mosquito can transmit WNV to additional birds.</td>
+</tr>
+<tr class="even">
+<td>Disease Awareness</td>
+<td>Disease awareness impacts mosquito populations and the number of West Nile Virus human disease cases reported. Mosquito control districts may tailor their control programs based on disease presence. Healthcare providers may be more likely to test for WNV when they are aware that it is present in an area.</td>
+</tr>
+<tr class="odd">
+<td>West Nile Virus Human Cases Reported</td>
+<td>The number of human West Nile Virus cases that are reported depends on WNV positive mosquitoes being present in the environment and awareness of the disease. Mild WNV symptoms can be similar to other illnesses.</td>
+</tr>
+</tbody>
+</table>
+<section id="relationships-included-in-the-model" class="level3">
+<h3 class="anchored" data-anchor-id="relationships-included-in-the-model">Relationships Included In the Model</h3>
+<p><strong>The following predictors will be included in the model:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 73%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Reasoning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Temperature</td>
+<td>Temperature influences mosquito populations, which impacts the number of West Nile virus positive mosquitoes that are available to vector the disease to humans.</td>
+</tr>
+<tr class="even">
+<td>Water Availability (simplified in the data as precipitation)</td>
+<td>Water availability also influences mosquito populations and impacts the number of West Nile virus positive mosquitoes that are available to vector the disease to humans.</td>
+</tr>
+</tbody>
+</table>
+<p>According to the causal diagram, climate change is a confounder and should be accounted for in the statistical model. Including both temperature and precipitation for each month as predictors is accounting for the influence of climate change.</p>
+</section>
+<section id="relationships-excluded-from-the-model" class="level3">
+<h3 class="anchored" data-anchor-id="relationships-excluded-from-the-model">Relationships Excluded From the Model</h3>
+<p><strong>The following will be excluded from the model:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 91%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Reasoning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Climate Change</td>
+<td>Climate change will be accounted for in the model by including temperature and water availability.</td>
+</tr>
+<tr class="even">
+<td>Mosquitoes</td>
+<td>Mosquitoes are mediators along causal paths to West Nile Virus human cases reported (from temperature and water availability). Because this analysis is interested in the total effect, mosquitoes are excluded.</td>
+</tr>
+<tr class="odd">
+<td>West Nile + Bird Hosts</td>
+<td>While the number of birds infected with West Nile Virus impacts the number of mosquitoes that will harbor the virus and transmit it to humans, mosquitoes are excluded from the model. This breaks the path from West Nile + bird hosts to West Nile Virus human cases reported.</td>
+</tr>
+<tr class="even">
+<td>Disease Awareness</td>
+<td>While disease awareness is a confounder according to the causal diagram, it is challenging to quantify and will be excluded from the model.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="notes-and-limitations" class="level3">
+<h3 class="anchored" data-anchor-id="notes-and-limitations">Notes and Limitations</h3>
+<p><strong>Location:</strong></p>
+<p>Location was omitted from the causal diagram for this analysis. While each variable in the causal diagram is impacted by location and habitat availability, it is not possible to account for different locations within the United States using the available data. The available data covers the entire United States and does not break out monthly reported cases by state or region. Additionally, the species of mosquitoes that are able to vector West Nile Virus and the species of birds that are hosts for West Nile Virus are widespread throughout the United States and are not limited to only certain locations.</p>
+<p><strong>Disease Awareness:</strong></p>
+<p>Disease awareness has impacts on mosquito control efforts and the number of cases that are identified as West Nile Virus. Excluding disease awareness as a variable may bias results to appear less impactful during years when disease awareness is lower.</p>
+</section>
 <section id="hypotheses" class="level3">
 <h3 class="anchored" data-anchor-id="hypotheses">Hypotheses</h3>
+<p>Null hypothesis: There is no relationship between temperature and precipitation and the number of reported West Nile Virus human disease cases per month.</p>
+<p>Alternative hypothesis: There is a relationship between temperature and precipitation and the number of reported West Nile Virus human disease cases per month.</p>
 </section>
 </section>
 <section id="data-and-methods" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-methods">Data and Methods</h2>
+<p><strong>The following data sources were used in this analysis:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 24%">
+<col style="width: 34%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>Source</th>
+<th>Variable(s)</th>
+<th>Date Range</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reported West Nile disease cases (reported by month of illness onset)</td>
+<td>Centers for Disease Control and Prevention, 2026</td>
+<td>Reported West Nile virus cases in the contiguous United States</td>
+<td>Monthly from 1999 - 2025</td>
+</tr>
+<tr class="even">
+<td>Average Monthly Temperature (degrees Fahrenheit)</td>
+<td>NOAA National Centers for Environmental Information, 2026</td>
+<td>Average Monthly Temperature in degrees Fahrenheit for the contiguous United States</td>
+<td>Monthly from 1999 - 2025</td>
+</tr>
+<tr class="odd">
+<td>Average Monthly Precipitation (inches)</td>
+<td>NOAA National Centers for Environmental Information, 2026</td>
+<td>Average Monthly Precipitation in inches for the contiguous United States</td>
+<td>Monthly from 1999 - 2025</td>
+</tr>
+</tbody>
+</table>
+<p><strong>About the data sources:</strong></p>
+<p>The Centers for Disease Control and Prevention West Nile data were compiled by ArboNET, which is a national surveillance system for viruses spread to humans, animals, and plants by bites of arthropod vectors (including mosquitoes). ArboNET is managed by the CDC and state health departments to monitor viral diseases spread by arthropods.</p>
+<p>The NOAA weather data are sourced from NOAA’s U.S. Climate Divisional Database maintained by NOAA’s National Centers for Environmental Information. <a href="https://www.ncei.noaa.gov/access/monitoring/dyk/us-climate-divisions">It was originally developed for climate division, statewide, regional, and national monitoring of drought, temperature, precipitation, and heating/cooling degree day values</a>.</p>
+<section id="data-limitations" class="level3">
+<h3 class="anchored" data-anchor-id="data-limitations">Data Limitations</h3>
+<p>There are a few limits to using the Centers for Disease Control and Prevention West Nile data. First, the data includes reported West Nile Virus cases in the entire United States by month, so the analysis will be limited by location (can only perform country-wide analysis) and time (can only narrow down time to month and year). Second, the data is limited only to reported cases of West Nile Virus. Since mild symptoms can be mistaken for other common illnesses, more people are likely to be infected each year than what is reported.</p>
+<p>The NOAA weather data are limited by the Centers for Disease Control and Prevention West Nile data: since the West Nile data covers the entire United States by month and year, the NOAA average temperature and precipitation information for the United States must also be limited to month and year. Additionally, the NOAA weather data only covers the contiguous United States. Because there were only six total reported West Nile virus disease cases reported from Alaska, Hawaii, and Puerto Rico from 1999 to 2025, it was determined that the NOAA data’s coverage of only the contiguous United States was acceptable for the scope of this project.</p>
+</section>
+<section id="r-packages" class="level3">
+<h3 class="anchored" data-anchor-id="r-packages">R Packages</h3>
+<p>To clean the data and perform the analysis, the following R packages were used:</p>
+<ul>
+<li><code>MASS</code>: used in this analysis to perform negative binomial regression</li>
+<li><code>tidyverse</code>: for data manipulation and plotting</li>
+<li><code>performance</code>: used in this analysis to check for overdispersion</li>
+<li><code>gt</code>: for table formatting</li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load packages</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MASS) </span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(performance) </span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="preparing-data-for-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="preparing-data-for-analysis">Preparing Data for Analysis</h3>
+<p>West Nile virus disease case data for each month from 1999 to 2025 were downloaded from the Center for Disease Control and Prevention’s <em>Historic data (1999–2025): West Nile virus human disease cases reported by month of illness onset, all disease cases</em><a href="#references">(Centers for Disease Control and Prevention, 2026)</a> and combined into one dataframe.</p>
+<p>Average monthly precipitation and average monthly temperature data from 1999 to 2025 were downloaded from NOAA’s <em>Climate at a Glance: National time series</em> tool <a href="#references">(NOAA National Centers for Environmental Information, 2026)</a>, then year and month columns were added.</p>
+<p>Dataframes were cleaned for readability and then joined together into one dataframe. One row represents a month, year, number of reported West Nile virus human disease cases in the United States, average temperature in degrees Fahrenheit for the contiguous United States, and average precipiation in inches for the contiguous United States.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read data -------------------------------------------------------------</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in monthly weather data for 1999 to 2025</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>temperature <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/weather/contiguous_US_avg_monthly_temp_data_1999_2025.csv'</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>precip <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/weather/contiguous_US_avg_monthly_precipiation_data_1999_2025.csv'</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in West Nile virus reported illness onset data for 1999 to 2025</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>wv1999 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_1999.csv'</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>wv2000 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2000.csv'</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>wv2001 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2001.csv'</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>wv2002 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2002.csv'</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>wv2003 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2003.csv'</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>wv2004 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2004.csv'</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>wv2005 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2005.csv'</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>wv2006 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2006.csv'</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>wv2007 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2007.csv'</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>wv2008 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2008.csv'</span>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>wv2009 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2009.csv'</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>wv2010 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2010.csv'</span>)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>wv2011 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2011.csv'</span>)</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>wv2012 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2012.csv'</span>)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>wv2013 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2013.csv'</span>)</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>wv2014 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2014.csv'</span>)</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>wv2015 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2015.csv'</span>)</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>wv2016 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2016.csv'</span>)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>wv2017 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2017.csv'</span>)</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>wv2018 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2018.csv'</span>)</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>wv2019 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2019.csv'</span>)</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>wv2020 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2020.csv'</span>)</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>wv2021 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2021.csv'</span>)</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>wv2022 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2022.csv'</span>)</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>wv2023 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2023.csv'</span>)</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>wv2024 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2024.csv'</span>)</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>wv2025 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2025.csv'</span>)</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine all West Nile virus dataframes into one dataframe</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>westnile <span class="ot">&lt;-</span> <span class="fu">rbind</span>(wv1999, wv2000, wv2001, wv2002, wv2003, wv2004, wv2005, wv2006, wv2007, wv2008, wv2009, wv2010, wv2011, wv2012, wv2013, wv2014, wv2015, wv2016, wv2017, wv2018, wv2019, wv2020, wv2021, wv2022, wv2023, wv2024, wv2025)</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="co"># Update data types ---------------------------------------------------</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="co"># Change Year and Reported Cases columns from double to integer</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>westnile<span class="sc">$</span>Year <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(westnile<span class="sc">$</span>Year)</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>westnile<span class="sc">$</span><span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span> <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(westnile<span class="sc">$</span><span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span>)</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="co"># Refactor Month column</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>westnile<span class="sc">$</span>Month <span class="ot">&lt;-</span> <span class="fu">factor</span>(westnile<span class="sc">$</span>Month, <span class="at">levels =</span> month.abb)</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep only relevant columns ------------------------------------------</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop Type column</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>westnile <span class="ot">&lt;-</span> <span class="fu">select</span>(westnile, <span class="sc">-</span>Type)</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="co"># Create Year and Month columns for temperature using Date column</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>temp_f <span class="ot">&lt;-</span> temperature <span class="sc">|&gt;</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Year =</span> <span class="fu">as.integer</span>(<span class="fu">str_sub</span>(Date, <span class="dv">1</span>, <span class="dv">4</span>))) <span class="sc">|&gt;</span> <span class="co"># Pull out year and convert to integer </span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">as.integer</span>(<span class="fu">str_sub</span>(Date, <span class="dv">5</span>, <span class="dv">6</span>))) <span class="sc">|&gt;</span> <span class="co"># Pull out month and convert to integer </span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Month =</span> month.abb[Month]) <span class="sc">|&gt;</span> <span class="co"># Convert month number to abbreviated month name</span></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">factor</span>(Month, <span class="at">levels =</span> month.abb)) <span class="sc">|&gt;</span> <span class="co"># Refactor month</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">avg_temp_f =</span> Value) <span class="co"># Rename Value column to avg_temp_f</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop Date, Value, and Departure from Average columns</span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>temp_f <span class="ot">&lt;-</span> <span class="fu">select</span>(temp_f, <span class="fu">c</span>(<span class="sc">-</span>Date, <span class="sc">-</span>Value, <span class="sc">-</span><span class="st">`</span><span class="at">Departure from Average</span><span class="st">`</span>))</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="co"># Create Year and Month columns for precipitation using Date column</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>precip_in <span class="ot">&lt;-</span> precip <span class="sc">|&gt;</span></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Year =</span> <span class="fu">as.integer</span>(<span class="fu">str_sub</span>(Date, <span class="dv">1</span>, <span class="dv">4</span>))) <span class="sc">|&gt;</span> <span class="co"># Pull out year and convert to integer </span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">as.integer</span>(<span class="fu">str_sub</span>(Date, <span class="dv">5</span>, <span class="dv">6</span>))) <span class="sc">|&gt;</span> <span class="co"># Pull out month and convert to integer </span></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Month =</span> month.abb[Month]) <span class="sc">|&gt;</span> <span class="co"># Convert month number to abbreviated month name</span></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">factor</span>(Month, <span class="at">levels =</span> month.abb)) <span class="sc">|&gt;</span> <span class="co"># Refactor month</span></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">avg_precip_in =</span> Value) <span class="co"># Rename Value column to avg_precip_in</span></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop Date, Value, Departure from Average, and Percent of Average columns</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>precip_in <span class="ot">&lt;-</span> <span class="fu">select</span>(precip_in, <span class="fu">c</span>(<span class="sc">-</span>Date, <span class="sc">-</span>Value, <span class="sc">-</span><span class="st">`</span><span class="at">Departure from Average</span><span class="st">`</span>, <span class="sc">-</span><span class="st">`</span><span class="at">Percent of Average</span><span class="st">`</span>))</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="co"># Join data into one dataframe -----------------------------------------</span></span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="co"># Join westnile and temperture data</span></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a>westnile <span class="ot">&lt;-</span> westnile <span class="sc">|&gt;</span> </span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>    <span class="fu">inner_join</span>(temp_f, <span class="fu">join_by</span>(Year, Month))</span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a><span class="co"># Join precipitation data to westnile and temperature data</span></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>westnile <span class="ot">&lt;-</span> westnile <span class="sc">|&gt;</span> </span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>    <span class="fu">inner_join</span>(precip_in, <span class="fu">join_by</span>(Year, Month))</span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a><span class="co"># Write .csv for westnile dataframe --------------------------------------</span></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(westnile, <span class="st">"output/westnile.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
 </section>
 <section id="exploratory-data-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h2>
+<p>Since warm weather accellerates mosquito development, we would expect that West Nile virus disease cases would likely peak during warm summer months:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Determine average of number of cases by month for the entire year range</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>avg_cases_by_month <span class="ot">&lt;-</span> westnile <span class="sc">|&gt;</span> </span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">avg_cases_count =</span> <span class="fu">mean</span>(<span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span>), <span class="at">.by =</span> Month)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>avg_cases_by_month<span class="sc">$</span>Month <span class="ot">&lt;-</span> <span class="fu">as_factor</span>(avg_cases_by_month<span class="sc">$</span>Month)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(avg_cases_by_month, <span class="fu">aes</span>(<span class="at">x =</span> Month, <span class="at">y =</span> avg_cases_count)) <span class="sc">+</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Average Number of West Nile Cases Reported by Month,</span><span class="sc">\n</span><span class="st"> 1999 - 2025"</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Month"</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Average Number of Cases"</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/avg-cases-distribution-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The distribution of the average number of West Nile virus cases reported per month from 1999 to 2025 shows that there is a peak in reported cases during mid to late summer (July, August, September). There are very few cases reported from November through April.</p>
+<p>To visualize the relationship between average temperature and the average number of reported cases per month, let’s layer average temperature and average reported cases on the same plot:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Determine average temperature by month for the entire year range</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>avg_temp_by_month <span class="ot">&lt;-</span> westnile <span class="sc">|&gt;</span> </span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">avg_month_temp_f =</span> <span class="fu">mean</span>(avg_temp_f), <span class="at">.by =</span> Month)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Join average number of cases by month and average temperature by month </span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>resp_and_exp_avg <span class="ot">&lt;-</span> avg_cases_by_month <span class="sc">|&gt;</span> </span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">inner_join</span>(avg_temp_by_month, <span class="fu">join_by</span>(Month))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>resp_and_exp_avg<span class="sc">$</span>Month <span class="ot">&lt;-</span> <span class="fu">as_factor</span>(resp_and_exp_avg<span class="sc">$</span>Month)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Set coefficient to transform data</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>coef <span class="ot">&lt;-</span> <span class="dv">14</span> <span class="co"># largest avg cases value is approximately 14 times larger than largest temperature value</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(resp_and_exp_avg, <span class="fu">aes</span>(<span class="at">x =</span> Month, <span class="at">group =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> avg_month_temp_f), <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span> </span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">y=</span> avg_cases_count <span class="sc">/</span> coef)) <span class="sc">+</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># First axis title</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Average Temperature (F°)"</span>,</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add a second axis and specify its features</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">sec.axis =</span> <span class="fu">sec_axis</span>(<span class="sc">~</span>.<span class="sc">*</span>coef, <span class="at">name=</span><span class="st">"Average Number of Cases"</span>)) <span class="sc">+</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Average Temperature and Number of West Nile Cases</span><span class="sc">\n</span><span class="st"> Reported by Month, 1999 - 2025"</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/cases-and-temp-distribution-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Average temperature appears to peak in the summer months just before the peak in West Nile virus cases, which implies that there may be a relationship between temperature and West Nile virus illness onset.</p>
+<p>This relationship follows a pattern that is consistent with mosquito development. Peak temperature would likely correspond with peak mosquito population growth. In the following month(s), mosquitoes would develop into adults and potentially spread West Nile virus, causing the peak of reported cases.</p>
+<section id="accounting-for-mosquito-development-time" class="level3">
+<h3 class="anchored" data-anchor-id="accounting-for-mosquito-development-time">Accounting for Mosquito Development Time</h3>
+<p>To account for mosquito development time, two new columns will be added to the dataframe to show the previous month’s average temperature and precipitation.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Lag temperature and precipitation by one month to account for time for mosquito development</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>westnile_lag <span class="ot">&lt;-</span> westnile <span class="sc">|&gt;</span> </span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">prev_month_avg_temp_f =</span> <span class="fu">lag</span>(avg_temp_f, <span class="at">n=</span><span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">prev_month_avg_precip_in =</span> <span class="fu">lag</span>(avg_precip_in, <span class="at">n=</span><span class="dv">1</span>)) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
 </section>
 <section id="statistical-analysis-negative-binomial-regression" class="level2">
 <h2 class="anchored" data-anchor-id="statistical-analysis-negative-binomial-regression">Statistical Analysis: Negative Binomial Regression</h2>
-<p><span class="math display">\[
+<p>The response variable in this analysis is the number of reported West Nile virus human disease cases per month. Because the response variable is strictly positive count data, two models were considered when developing this analysis: Poisson regression and negative binomial regression.</p>
+<section id="justification-for-negative-binomial-regression-model" class="level3">
+<h3 class="anchored" data-anchor-id="justification-for-negative-binomial-regression-model">Justification for Negative Binomial Regression Model</h3>
+<p>First, the model needs to be checked for overdispersion to determine if a Poisson or negative binomial regression model would be a better fit:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit westnile data to poisson regression model</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>westnile_poisson <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span> <span class="sc">~</span> prev_month_avg_temp_f <span class="sc">+</span> prev_month_avg_precip_in, <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">'log'</span>), <span class="at">data =</span> westnile_lag)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Check for overdispersion</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>performance<span class="sc">::</span><span class="fu">check_overdispersion</span>(westnile_poisson)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># Overdispersion test
+
+       dispersion ratio =   180.879
+  Pearson's Chi-Squared = 57881.236
+                p-value =   &lt; 0.001</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Overdispersion detected.</code></pre>
+</div>
+</div>
+<p>The data exhibits overdispersion. A negative binomial regression model will be more appropriate for the data because it includes a dispersion parameter that allows variance to exceed the mean.</p>
+</section>
+<section id="additive-or-interactive-model" class="level3">
+<h3 class="anchored" data-anchor-id="additive-or-interactive-model">Additive or Interactive Model?</h3>
+<p>For the purposes of this analysis, we are interested in how temperature and precipitation impact the number of reported West Nile virus cases through their effects on mosquito development.</p>
+<p>Mosquitoes require both warm weather and water to complete their life cycle. Let’s compare an additive model to an interactive model for this analysis:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Additive</th>
+<th>Interactive</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Reported Cases ~ prev_month_avg_temp_f + prev_month_avg_precip_in</code></td>
+<td><code>Reported Cases ~ prev_month_avg_temp_f * prev_month_avg_precip_in</code></td>
+</tr>
+<tr class="even">
+<td>The number of a month’s reported cases is influenced by the previous month’s average temperature and average precipitation independently.</td>
+<td>The number of a month’s reported cases depends on the effect of both average temperature and average precipitation from the previous month.</td>
+</tr>
+</tbody>
+</table>
+<p>Since mosquitoes require both warm weather <em>and</em> water to complete their life cycle, the interactive model seems most appropriate. Hot and wet weather conditions may cause mosquito populations to spike. Let’s compare the additive and interactive models using ANOVA:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Additive negative binomial regression model</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>westnile_nb_glm_add <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">glm.nb</span>(<span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span> <span class="sc">~</span> prev_month_avg_temp_f <span class="sc">+</span> prev_month_avg_precip_in, <span class="at">data =</span> westnile_lag)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Interactive negative binomial regression model</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>westnile_nb_glm_int <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">glm.nb</span>(<span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span> <span class="sc">~</span> prev_month_avg_temp_f <span class="sc">*</span> prev_month_avg_precip_in, <span class="at">data =</span> westnile_lag)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare additive and interactive</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>compare_models <span class="ot">&lt;-</span> <span class="fu">anova</span>(westnile_nb_glm_add, westnile_nb_glm_int)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract p-value</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>p_val <span class="ot">&lt;-</span> compare_models<span class="sc">$</span><span class="st">`</span><span class="at">Pr(Chi)</span><span class="st">`</span>[<span class="dv">2</span>]</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"The ANOVA p-value is: "</span>, p_val))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "The ANOVA p-value is:  0.00217982805738537"</code></pre>
+</div>
+</div>
+<p>Our p-value after using the ANOVA method to compare the additive and interactive negative binomial regression models is &lt; 0.05, indicating that the interaction between the previous month average temperature and previous month average precipitation variables is statistically significant. We will proceed with the interactive model.</p>
+</section>
+<section id="interactive-model-notation-and-interpretation" class="level3">
+<h3 class="anchored" data-anchor-id="interactive-model-notation-and-interpretation">Interactive Model Notation and Interpretation</h3>
+<p><strong>Statistical notation:</strong> <span class="math display">\[
 \begin{aligned}
 \text{Reported Cases} &amp;\sim \text{Negative Binomial}(\mu, \theta) \\
 \log(\mu) &amp;= \beta_0 + \beta_1 \text{Previous Month's Avg Temperature} + \beta_2 \text{Previous Month's Avg Precipitation} + \beta_3 \text{(Previous Month's Avg Temperature)(Previous Month's Avg Precipitation)} \
 \end{aligned}
 \]</span></p>
 <p>Where <span class="math inline">\(\theta\)</span> is the dispersion parameter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>beta</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>beta_0</td>
+<td>Expected log count of cases when previous month’s average temperature and precipitation are equal to zero. For expected number of cases, exponentiate beta_0.</td>
+</tr>
+<tr class="even">
+<td>beta_1</td>
+<td>Change in log count for each one degree Fahrenheit increase in previous month’s average temperature when precipitation is zero inches.</td>
+</tr>
+<tr class="odd">
+<td>beta_2</td>
+<td>Change in log count for each one inch increate in previous month’s average precipitation when temperature is zero degrees Fahrenheit.</td>
+</tr>
+<tr class="even">
+<td>beta_3</td>
+<td>How much the previous month’s average temperature slope changes for every one inch increase in precipitation.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notation in R:</strong></p>
+<p><code>glm.nb(Reported Cases ~ prev_month_avg_temp_f * prev_month_avg_precip_in, data = westnile_lag)</code></p>
+</section>
+<section id="model-summary" class="level3">
+<h3 class="anchored" data-anchor-id="model-summary">Model Summary</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Interactive model summary</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">summary</span>(westnile_nb_glm_int))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+MASS::glm.nb(formula = `Reported Cases` ~ prev_month_avg_temp_f * 
+    prev_month_avg_precip_in, data = westnile_lag, init.theta = 0.9909623374, 
+    link = log)
+
+Coefficients:
+                                                Estimate Std. Error z value
+(Intercept)                                    -1.913242   1.314149  -1.456
+prev_month_avg_temp_f                           0.095606   0.024186   3.953
+prev_month_avg_precip_in                       -1.635112   0.532555  -3.070
+prev_month_avg_temp_f:prev_month_avg_precip_in  0.028519   0.009423   3.027
+                                               Pr(&gt;|z|)    
+(Intercept)                                     0.14543    
+prev_month_avg_temp_f                          7.72e-05 ***
+prev_month_avg_precip_in                        0.00214 ** 
+prev_month_avg_temp_f:prev_month_avg_precip_in  0.00247 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for Negative Binomial(0.991) family taken to be 1)
+
+    Null deviance: 1685.26  on 322  degrees of freedom
+Residual deviance:  363.43  on 319  degrees of freedom
+  (1 observation deleted due to missingness)
+AIC: 2732.6
+
+Number of Fisher Scoring iterations: 1
+
+              Theta:  0.9910 
+          Std. Err.:  0.0877 
+
+ 2 x log-likelihood:  -2722.5680 </code></pre>
+</div>
+</div>
+<p><strong>Based on the model’s summary, we can conclude the following:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Coefficient</th>
+<th>p-value</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Previous Month’s Avg Temp (F)</td>
+<td>&lt; 0.05</td>
+<td>We can conclude that there is evidence that the previous month’s average temperature has an effect on the count of reported West Nile virus cases.</td>
+</tr>
+<tr class="even">
+<td>Previous Month’s Avg Precip (in)</td>
+<td>&lt; 0.05</td>
+<td>We can conclude that there is evidence that the previous month’s average precipitation has an effect on the count of reported West Nile virus cases.</td>
+</tr>
+<tr class="odd">
+<td>(Previous Month’s Avg Temp F)(Previous Month’s Avg Precip in)</td>
+<td>&lt; 0.05</td>
+<td>We can conclude that there is evidence that the previous month’s average temperature slope changes depending on the previous month’s average precipitation.</td>
+</tr>
+</tbody>
+</table>
+<p>The coefficients from the negative binomial regression model are on the log count scale. To get the estimated effect, we need to exponentiate the coefficients:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>coef_table <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">Coefficients =</span> <span class="fu">c</span>(<span class="st">"Intercept"</span>, <span class="st">"Previous Month's Avg Temp F"</span>, <span class="st">"Previous Month's Avg Precip in"</span>, <span class="st">"(Previous Month's Avg Temp F)(Previous Month's Avg Precip in)"</span>),</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Exponentiated =</span> <span class="fu">c</span>(<span class="fu">exp</span>(<span class="fu">coef</span>(westnile_nb_glm_int))[[<span class="dv">1</span>]],</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">exp</span>(<span class="fu">coef</span>(westnile_nb_glm_int))[[<span class="dv">2</span>]], <span class="fu">exp</span>(<span class="fu">coef</span>(westnile_nb_glm_int))[[<span class="dv">3</span>]],</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">exp</span>(<span class="fu">coef</span>(westnile_nb_glm_int))[[<span class="dv">4</span>]])</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>coef_table <span class="sc">|&gt;</span> </span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>   <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="wcownowbbs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wcownowbbs table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#wcownowbbs thead, #wcownowbbs tbody, #wcownowbbs tfoot, #wcownowbbs tr, #wcownowbbs td, #wcownowbbs th {
+  border-style: none;
+}
+
+#wcownowbbs p {
+  margin: 0;
+  padding: 0;
+}
+
+#wcownowbbs .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#wcownowbbs .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#wcownowbbs .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#wcownowbbs .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#wcownowbbs .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#wcownowbbs .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wcownowbbs .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#wcownowbbs .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#wcownowbbs .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#wcownowbbs .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#wcownowbbs .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#wcownowbbs .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#wcownowbbs .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#wcownowbbs .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#wcownowbbs .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#wcownowbbs .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#wcownowbbs .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#wcownowbbs .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#wcownowbbs .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wcownowbbs .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#wcownowbbs .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#wcownowbbs .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#wcownowbbs .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wcownowbbs .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#wcownowbbs .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#wcownowbbs .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wcownowbbs .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wcownowbbs .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#wcownowbbs .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wcownowbbs .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#wcownowbbs .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wcownowbbs .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#wcownowbbs .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wcownowbbs .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#wcownowbbs .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wcownowbbs .gt_left {
+  text-align: left;
+}
+
+#wcownowbbs .gt_center {
+  text-align: center;
+}
+
+#wcownowbbs .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#wcownowbbs .gt_font_normal {
+  font-weight: normal;
+}
+
+#wcownowbbs .gt_font_bold {
+  font-weight: bold;
+}
+
+#wcownowbbs .gt_font_italic {
+  font-style: italic;
+}
+
+#wcownowbbs .gt_super {
+  font-size: 65%;
+}
+
+#wcownowbbs .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#wcownowbbs .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#wcownowbbs .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#wcownowbbs .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#wcownowbbs .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#wcownowbbs .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#wcownowbbs .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#wcownowbbs .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#wcownowbbs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Coefficients" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Coefficients</th>
+<th id="Exponentiated" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Exponentiated</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Intercept</td>
+<td class="gt_row gt_right" headers="Exponentiated">0.1476011</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Previous Month's Avg Temp F</td>
+<td class="gt_row gt_right" headers="Exponentiated">1.1003255</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Previous Month's Avg Precip in</td>
+<td class="gt_row gt_right" headers="Exponentiated">0.1949305</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">(Previous Month's Avg Temp F)(Previous Month's Avg Precip in)</td>
+<td class="gt_row gt_right" headers="Exponentiated">1.0289299</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>For every one degree Fahrenheit increase in the previous month’s average temperature, we can expect an <em>increase</em> in count of West Nile virus cases of approximately 10% (when precipitation is zero inches).</p>
+<p>For every one inch increase in the previous month’s average precipitation, we can expect a <em>decrease</em> in count of West Nile virus cases of approximately 80.5% (when temperature is zero degrees Fahrenheit).</p>
+<p>For every one inch increase in the previous month’s average precipitation, we can expect the multiplicative effect of a one degree Fahrenheit <em>increase</em> in the previous month’s average temperature on expected count of West Nile virus cases to be approximately 3%.</p>
+</section>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
+<p>To show the relationship between number of reported cases per month and previous month’s temp and precipitation, the model predictions are visualized against the observed counts of reported cases:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prediction grid for westnile interactive negative binomial model</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>predict_cases <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">prev_month_avg_temp_f =</span> <span class="fu">seq</span>(</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">min</span>(westnile_lag<span class="sc">$</span>prev_month_avg_temp_f, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">max</span>(westnile_lag<span class="sc">$</span>prev_month_avg_temp_f, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">length.out =</span> <span class="dv">101</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">prev_month_avg_precip_in =</span> <span class="fu">seq</span>(</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">min</span>(westnile_lag<span class="sc">$</span>prev_month_avg_precip_in, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">max</span>(westnile_lag<span class="sc">$</span>prev_month_avg_precip_in, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">length.out =</span> <span class="dv">101</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Predict estimated count of reported cases</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>predict_cases<span class="sc">$</span>estimated_count <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>  westnile_nb_glm_int,</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> predict_cases,</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"response"</span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Organize results into bins of high, moderate, and low precipitation</span></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>predict_cases <span class="ot">&lt;-</span> predict_cases <span class="sc">|&gt;</span> </span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">precip_bin =</span> <span class="fu">case_when</span>(</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>    prev_month_avg_precip_in <span class="sc">&gt;=</span> <span class="fu">min</span>(prev_month_avg_precip_in) <span class="sc">&amp;</span> prev_month_avg_precip_in <span class="sc">&lt;</span> <span class="fl">2.0</span> <span class="sc">~</span> <span class="st">"Low (0.9 - 1.99 in)"</span>,</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>    prev_month_avg_precip_in <span class="sc">&gt;=</span> <span class="fl">2.0</span> <span class="sc">&amp;</span> prev_month_avg_precip_in <span class="sc">&lt;</span> <span class="fl">3.5</span> <span class="sc">~</span> <span class="st">"Moderate (2.0 - 3.49 in)"</span>,</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>    prev_month_avg_precip_in <span class="sc">&gt;=</span> <span class="fl">3.5</span> <span class="sc">&amp;</span> prev_month_avg_precip_in <span class="sc">&lt;=</span> <span class="fu">max</span>(prev_month_avg_precip_in) <span class="sc">~</span> <span class="st">"High (3.5 - 4.47 in)"</span></span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Group data for plotting </span></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>plot_predictions <span class="ot">&lt;-</span> predict_cases <span class="sc">|&gt;</span> </span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(prev_month_avg_temp_f, precip_bin) <span class="sc">|&gt;</span></span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">estimated_count =</span> <span class="fu">mean</span>(estimated_count), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Previous Month Precipitation</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(precip_bin, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"High (3.5 - 4.47 in)"</span>, <span class="st">"Moderate (2.0 - 3.49 in)"</span>, <span class="st">"Low (0.9 - 1.99 in)"</span>)))</span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot predictions</span></span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(plot_predictions, <span class="fu">aes</span>(<span class="at">x =</span> prev_month_avg_temp_f, <span class="at">y =</span> estimated_count)) <span class="sc">+</span></span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> prev_month_avg_temp_f, <span class="at">y =</span> <span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span>), <span class="at">data =</span> westnile_lag, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">color =</span> <span class="st">`</span><span class="at">Previous Month Precipitation</span><span class="st">`</span>)) <span class="sc">+</span> </span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">'Previous Month Avg Temp, Degrees F'</span>,</span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="st">'Reported West Nile Cases'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/plot-predictions-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The model demonstrates that higher precipiation and higher average temperatures in the previous month are associated with higher counts of reported West Nile virus cases the following month. While the model demonstrates a relationship between temperature, precipitation, and number of reported cases, it does not address if the peak of reported cases has shifted over time from 1999 to 2025.</p>
+<section id="predict-year-and-month-trends-from-1999-to-2025" class="level3">
+<h3 class="anchored" data-anchor-id="predict-year-and-month-trends-from-1999-to-2025">Predict Year and Month Trends from 1999 to 2025</h3>
+<p>To determine year and month reported disease case trends, the model is used to create a column of predicted number of reported cases along with the original observed reported case data. The months with the highest observed and predicted counts of reported cases for each year are summarized in a table:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create predictions using westnile data to show year and month trends</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>westnile_predictions <span class="ot">&lt;-</span> westnile_lag <span class="sc">|&gt;</span> </span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">predicted_cases =</span> <span class="fu">predict</span>(</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>        westnile_nb_glm_int,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">newdata =</span> westnile_lag,</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">type =</span> <span class="st">'response'</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    ))</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Month with highest predicted cases per year</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>est_peak_cases_summary <span class="ot">&lt;-</span> westnile_predictions <span class="sc">|&gt;</span> </span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice_max</span>(<span class="at">order_by =</span> predicted_cases, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">by =</span> Year) <span class="sc">|&gt;</span> </span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">factor</span>(Month, <span class="at">levels =</span> month.abb))</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Month with highest reported cases per year</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>true_peak_cases_summary <span class="ot">&lt;-</span> westnile_predictions<span class="sc">|&gt;</span> </span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice_max</span>(<span class="at">order_by =</span> <span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span>, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">by =</span> Year) <span class="sc">|&gt;</span>  </span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">factor</span>(Month, <span class="at">levels =</span> month.abb))</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Create table showing estimated and observed peak month</span></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>est_peak_cases_summary<span class="sc">$</span><span class="st">`</span><span class="at">Estimated Peak Month</span><span class="st">`</span> <span class="ot">&lt;-</span> est_peak_cases_summary<span class="sc">$</span>Month</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>true_peak_cases_summary<span class="sc">$</span><span class="st">`</span><span class="at">Observed Peak Month</span><span class="st">`</span> <span class="ot">&lt;-</span> true_peak_cases_summary<span class="sc">$</span>Month</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>peak_month_obs_and_est <span class="ot">&lt;-</span> true_peak_cases_summary <span class="sc">|&gt;</span> </span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">inner_join</span>(est_peak_cases_summary, <span class="fu">join_by</span>(Year)) <span class="sc">|&gt;</span> </span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(Year, <span class="st">`</span><span class="at">Observed Peak Month</span><span class="st">`</span>, <span class="st">`</span><span class="at">Estimated Peak Month</span><span class="st">`</span>)</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>peak_month_obs_and_est <span class="sc">|&gt;</span> </span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="wasmlqegwr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wasmlqegwr table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#wasmlqegwr thead, #wasmlqegwr tbody, #wasmlqegwr tfoot, #wasmlqegwr tr, #wasmlqegwr td, #wasmlqegwr th {
+  border-style: none;
+}
+
+#wasmlqegwr p {
+  margin: 0;
+  padding: 0;
+}
+
+#wasmlqegwr .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#wasmlqegwr .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#wasmlqegwr .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#wasmlqegwr .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#wasmlqegwr .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#wasmlqegwr .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wasmlqegwr .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#wasmlqegwr .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#wasmlqegwr .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#wasmlqegwr .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#wasmlqegwr .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#wasmlqegwr .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#wasmlqegwr .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#wasmlqegwr .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#wasmlqegwr .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#wasmlqegwr .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#wasmlqegwr .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#wasmlqegwr .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#wasmlqegwr .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wasmlqegwr .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#wasmlqegwr .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#wasmlqegwr .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#wasmlqegwr .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wasmlqegwr .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#wasmlqegwr .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#wasmlqegwr .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wasmlqegwr .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wasmlqegwr .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#wasmlqegwr .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wasmlqegwr .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#wasmlqegwr .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wasmlqegwr .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#wasmlqegwr .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wasmlqegwr .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#wasmlqegwr .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wasmlqegwr .gt_left {
+  text-align: left;
+}
+
+#wasmlqegwr .gt_center {
+  text-align: center;
+}
+
+#wasmlqegwr .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#wasmlqegwr .gt_font_normal {
+  font-weight: normal;
+}
+
+#wasmlqegwr .gt_font_bold {
+  font-weight: bold;
+}
+
+#wasmlqegwr .gt_font_italic {
+  font-style: italic;
+}
+
+#wasmlqegwr .gt_super {
+  font-size: 65%;
+}
+
+#wasmlqegwr .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#wasmlqegwr .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#wasmlqegwr .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#wasmlqegwr .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#wasmlqegwr .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#wasmlqegwr .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#wasmlqegwr .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#wasmlqegwr .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#wasmlqegwr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Year" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Year</th>
+<th id="Observed-Peak-Month" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Observed Peak Month</th>
+<th id="Estimated-Peak-Month" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Estimated Peak Month</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">1999</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2000</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2001</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Sep</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2002</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2003</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2004</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2005</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2006</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2007</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2008</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2009</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2010</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2011</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2012</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2013</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Sep</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2014</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Sep</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2015</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2016</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2017</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2018</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2019</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2020</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2021</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Sep</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2022</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2023</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="Year">2024</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Year">2025</td>
+<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
+<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The observed peaks in West Nile virus cases are in September and August. The model predicts August as the peak for most years, summarized below:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>obs_sept_peak <span class="ot">&lt;-</span> <span class="fu">sum</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Observed Peak Month</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Sep"</span>)<span class="sc">/</span><span class="fu">length</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Observed Peak Month</span><span class="st">`</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>obs_aug_peak <span class="ot">&lt;-</span> <span class="fu">sum</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Observed Peak Month</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Aug"</span>)<span class="sc">/</span><span class="fu">length</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Observed Peak Month</span><span class="st">`</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>est_sep_peak <span class="ot">&lt;-</span> <span class="fu">sum</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Estimated Peak Month</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Sep"</span>)<span class="sc">/</span><span class="fu">length</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Estimated Peak Month</span><span class="st">`</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>est_aug_peak <span class="ot">&lt;-</span> <span class="fu">sum</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Estimated Peak Month</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Aug"</span>)<span class="sc">/</span><span class="fu">length</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Estimated Peak Month</span><span class="st">`</span>)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>peak_case_months <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">Month =</span> <span class="fu">c</span>(<span class="st">"August"</span>, <span class="st">"September"</span>),</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Proportion Observed Peak</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="fu">round</span>(obs_aug_peak, <span class="at">digits =</span> <span class="dv">2</span>), <span class="fu">round</span>(obs_sept_peak, <span class="at">digits =</span> <span class="dv">2</span>)),</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Proportion Estimated Peak</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="fu">round</span>(est_aug_peak, <span class="at">digits =</span> <span class="dv">2</span>), <span class="fu">round</span>(est_sep_peak, <span class="at">digits =</span> <span class="dv">2</span>))</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>peak_case_months <span class="sc">|&gt;</span> </span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="cmotbpmvdr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#cmotbpmvdr table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#cmotbpmvdr thead, #cmotbpmvdr tbody, #cmotbpmvdr tfoot, #cmotbpmvdr tr, #cmotbpmvdr td, #cmotbpmvdr th {
+  border-style: none;
+}
+
+#cmotbpmvdr p {
+  margin: 0;
+  padding: 0;
+}
+
+#cmotbpmvdr .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#cmotbpmvdr .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#cmotbpmvdr .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#cmotbpmvdr .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#cmotbpmvdr .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#cmotbpmvdr .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#cmotbpmvdr .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#cmotbpmvdr .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#cmotbpmvdr .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#cmotbpmvdr .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#cmotbpmvdr .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#cmotbpmvdr .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#cmotbpmvdr .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#cmotbpmvdr .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#cmotbpmvdr .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#cmotbpmvdr .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#cmotbpmvdr .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#cmotbpmvdr .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#cmotbpmvdr .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cmotbpmvdr .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#cmotbpmvdr .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#cmotbpmvdr .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#cmotbpmvdr .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cmotbpmvdr .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#cmotbpmvdr .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#cmotbpmvdr .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#cmotbpmvdr .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cmotbpmvdr .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#cmotbpmvdr .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#cmotbpmvdr .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#cmotbpmvdr .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#cmotbpmvdr .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#cmotbpmvdr .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cmotbpmvdr .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#cmotbpmvdr .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cmotbpmvdr .gt_left {
+  text-align: left;
+}
+
+#cmotbpmvdr .gt_center {
+  text-align: center;
+}
+
+#cmotbpmvdr .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#cmotbpmvdr .gt_font_normal {
+  font-weight: normal;
+}
+
+#cmotbpmvdr .gt_font_bold {
+  font-weight: bold;
+}
+
+#cmotbpmvdr .gt_font_italic {
+  font-style: italic;
+}
+
+#cmotbpmvdr .gt_super {
+  font-size: 65%;
+}
+
+#cmotbpmvdr .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#cmotbpmvdr .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#cmotbpmvdr .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#cmotbpmvdr .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#cmotbpmvdr .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#cmotbpmvdr .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#cmotbpmvdr .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#cmotbpmvdr .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#cmotbpmvdr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Month" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Month</th>
+<th id="Proportion-Observed-Peak" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Proportion Observed Peak</th>
+<th id="Proportion-Estimated-Peak" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Proportion Estimated Peak</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Month">August</td>
+<td class="gt_row gt_right" headers="Proportion Observed Peak">0.89</td>
+<td class="gt_row gt_right" headers="Proportion Estimated Peak">0.96</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Month">September</td>
+<td class="gt_row gt_right" headers="Proportion Observed Peak">0.11</td>
+<td class="gt_row gt_right" headers="Proportion Estimated Peak">0.04</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Overall, the model predicts that the peak in the reported number of cases was expected to occur in August most years, while the observed data shows that the peak occurred in September for about 11% of years. This shows that for some years, the model predicts an earlier peak in reported cases.</p>
+</section>
+<section id="rate-of-change-in-annual-peaks-of-reported-cases" class="level3">
+<h3 class="anchored" data-anchor-id="rate-of-change-in-annual-peaks-of-reported-cases">Rate of Change In Annual Peaks of Reported Cases</h3>
+<p>Trends demonstrating the change in annual peaks of reported cases are challenging to visualize with table data alone. To estimate the rate of change in annual peaks of reported cases, a linear model is fit to estimated peak cases data:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>est_peak_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(predicted_cases <span class="sc">~</span> Year, <span class="at">data =</span> est_peak_cases_summary)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(est_peak_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = predicted_cases ~ Year, data = est_peak_cases_summary)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-281.13  -73.31   12.77   68.63  221.88 
+
+Coefficients:
+              Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept) -25642.927   5879.989  -4.361 0.000195 ***
+Year            13.147      2.922   4.499 0.000137 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 118.3 on 25 degrees of freedom
+Multiple R-squared:  0.4474,    Adjusted R-squared:  0.4253 
+F-statistic: 20.24 on 1 and 25 DF,  p-value: 0.0001366</code></pre>
+</div>
+</div>
+<p>The Year coefficient for this model has a p-value &lt; 0.05. We can conclude that there is evidence to support that year has an effect on the number of predicted reported West Nile virus cases. According to the model, we can expect an increase of 13 cases per year to occur during the peak, driven by temperature and precipitation changes over time.</p>
+<p>The relationship is visualized below.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot observed vs. predicted peaks</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>peak_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> est_peak_cases_summary, <span class="fu">aes</span>(<span class="at">x =</span> Year, <span class="at">y =</span> predicted_cases)) <span class="sc">+</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"red"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> <span class="st">"Estimated Peak"</span>)) <span class="sc">+</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">data =</span> true_peak_cases_summary, <span class="fu">aes</span>(<span class="at">x =</span> Year, <span class="at">y =</span> <span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span>, <span class="at">color =</span> <span class="st">"Observed Peak"</span>)) <span class="sc">+</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_abline</span>(</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">intercept =</span> <span class="fu">coef</span>(est_peak_lm)[<span class="dv">1</span>],</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">slope =</span> <span class="fu">coef</span>(est_peak_lm)[<span class="dv">2</span>],</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Year"</span>, <span class="at">y =</span> <span class="st">"Peak Number of West Nile Virus Cases"</span>) <span class="sc">+</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_manual</span>(</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Monthly Cases"</span>,</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Estimated Peak"</span> <span class="ot">=</span> <span class="st">"red"</span>, <span class="st">"Observed Peak"</span> <span class="ot">=</span> <span class="st">"blue"</span>)</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>peak_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/plot-annual-change-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
+<p><em>Summarize results here. Address limitations again. Provide a conclusion</em></p>
+<p><em>Examples of talking points: early count data may be low due to less disease awareness, skewing data. Clearer trends may have been more evident with more detailed temporal information (ex weekly data vs monthly). West Nile virus is complex and trends are unlikely to be clearly shown with only a couple of parameters. Many factors can influence West Nile virus disease spread. Many people have mild or no symptoms</em></p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
@@ -169,6 +2529,12 @@ window.Quarto = {
 </section>
 <section id="questions-for-feedback" class="level2">
 <h2 class="anchored" data-anchor-id="questions-for-feedback">Questions for feedback</h2>
+<ol type="1">
+<li><p>I attempted to address limitations and justify my analysis choices as best I could, are there any glaring areas I may have missed?</p></li>
+<li><p>This is my first time using negative binomial regression (I chose it based off of the recorded lecture on negative binomial regression). Does my model make sense and am I interpreting it well?</p></li>
+<li><p>I found it challenging to address if the peak of illness onset for reported West Nile virus human cases has shifted over time. I attempted to address it in a way I could understand in the Results section. Did I address it adequately? I’m also unsure if the Rate of Change in Annual Peaks of Reported Cases is meaningful enough to include.</p></li>
+</ol>
+<p>Note: I plan to make my figures more visually appealing. For now they are fairly basic.</p>
 </section>
 
 </main>
