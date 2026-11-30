@@ -1,0 +1,60 @@
+---
+title: "Case by Case"
+description: "Using negative binomial regression to understand weather-driven patterns of reported West Nile Virus human disease cases in the contiguous United States"
+date: 11-29-2026
+categories: [Quarto, R, MEDS, Statistics]
+#bibliography: references.bib
+#citation:
+   # url: https://pr-scilla.github.io/posts/2026-11-04-test-blog/
+# image: give path to an image
+draft: false
+code-fold: true
+---
+
+## Introduction
+
+West Nile virus is the leading cause of mosquito-borne disease in the contiguous United States, and no licensed vaccines or treatments exist to prevent or treat it ([Centers for Disease Control and Prevention, 2026](#References)). Humans most commonly contract West Nile virus through bites of infected mosquitoes. While not all people infected with West Nile Virus will become symptomatic, the virus can lead to severe illness resulting in hospitalization or death.
+
+Mosquitoes are ectothermic and rely on water sources to complete their development from egg to adult. Exploring the potential relationship between climate change driven shifts in temperature and precipitation patterns, mosquito development, and West Nile Virus disease illness onset would benefit public health agencies, healthcare providers, and people who are likely to be exposed to mosquitoes infected with West Nile Virus.
+
+### Research Question
+
+**Has the peak of illness onset for reported West Nile Virus human disease cases in the United States shifted over time from 1999 to 2025?**
+
+## What influences reported West Nile Virus human disease cases?
+
+![Westnile Causal Diagram](../figs/westnile_dag.png)
+
+### Hypotheses
+
+## Data and Methods
+
+## Exploratory Data Analysis
+
+## Statistical Analysis: Negative Binomial Regression
+
+$$
+\begin{aligned}
+\text{Reported Cases} &\sim \text{Negative Binomial}(\mu, \theta) \\
+\log(\mu) &= \beta_0 + \beta_1 \text{Previous Month's Avg Temperature} + \beta_2 \text{Previous Month's Avg Precipitation} + \beta_3 \text{(Previous Month's Avg Temperature)(Previous Month's Avg Precipitation)} \
+\end{aligned}
+$$
+
+Where $\theta$ is the dispersion parameter.
+
+
+## Results
+
+## Discussion
+
+## References {#references}
+
+Centers for Disease Control and Prevention. (2026, June 16). *About West Nile*. U.S. Department of Health and Human Services. <https://www.cdc.gov/west-nile-virus/about/index.html>
+
+Centers for Disease Control and Prevention. (2026, September 16). Historic data (1999–2025): West Nile virus human disease cases reported by month of illness onset, all disease cases \[Dataset/Dashboard\]. U.S. Department of Health and Human Services. Retrieved November 2026 from https://www.cdc.gov/west-nile-virus/data-maps/historic-data.html
+
+NOAA National Centers for Environmental Information. (2026, November). Climate at a Glance: National time series \[Dataset\]. Retrieved November 2026 from https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/national/time-series/110/tavg/1/8/1999-2025?base_prd=true&begbaseyear=1999&endbaseyear=2025
+
+Van Beusekom, M. (2026, July 2). US sees earliest start to West Nile virus season and most cases by late June since 2004. Center for Infectious Disease Research and Policy (CIDRAP). https://www.cidrap.umn.edu/west-nile/us-sees-earliest-start-west-nile-virus-season-and-most-cases-late-june-2004
+
+## Questions for feedback
