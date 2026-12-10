@@ -155,10 +155,10 @@ window.Quarto = {
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>West Nile virus is the leading cause of mosquito-borne disease in the contiguous United States, and no licensed vaccines or treatments exist to prevent or treat it (<a href="#References">Centers for Disease Control and Prevention, 2026</a>). Humans most commonly contract West Nile virus through bites of infected mosquitoes. While not all people infected with West Nile Virus will become symptomatic, the virus can lead to severe illness resulting in hospitalization or death.</p>
-<p>Mosquitoes are ectothermic and rely on water sources to complete their development from egg to adult. Exploring the potential relationship between climate change driven shifts in temperature and precipitation patterns, mosquito development, and West Nile Virus disease illness onset would benefit public health agencies, healthcare providers, and people who are likely to be exposed to mosquitoes infected with West Nile Virus.</p>
+<p>Mosquitoes are ectothermic and rely on water sources to complete their development from egg to adult. Exploring the potential relationship between temperature and precipitation patterns, mosquito development, and West Nile Virus disease illness onset would benefit public health agencies, healthcare providers, and people who are likely to be exposed to mosquitoes infected with West Nile Virus.</p>
 <section id="research-question" class="level3">
 <h3 class="anchored" data-anchor-id="research-question">Research Question</h3>
-<p><strong>Has the peak of illness onset for reported West Nile Virus human disease cases in the United States shifted over time from 1999 to 2025?</strong></p>
+<p><strong>How do temperature and precipitation relate to monthly reported West Nile Virus human disease cases in the United States?</strong></p>
 </section>
 </section>
 <section id="what-influences-reported-west-nile-virus-human-disease-cases" class="level2">
@@ -363,64 +363,64 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read data -------------------------------------------------------------</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in monthly weather data for 1999 to 2025</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>temperature <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/weather/contiguous_US_avg_monthly_temp_data_1999_2025.csv'</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>temperature <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/weather/contiguous_US_avg_monthly_temp_data_1999_2025.csv'</span>)</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>precip <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/weather/contiguous_US_avg_monthly_precipiation_data_1999_2025.csv'</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>precip <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/weather/contiguous_US_avg_monthly_precipiation_data_1999_2025.csv'</span>)</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in West Nile virus reported illness onset data for 1999 to 2025</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>wv1999 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_1999.csv'</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>wv1999 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_1999.csv'</span>)</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>wv2000 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2000.csv'</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>wv2000 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2000.csv'</span>)</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>wv2001 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2001.csv'</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>wv2001 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2001.csv'</span>)</span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>wv2002 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2002.csv'</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>wv2002 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2002.csv'</span>)</span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>wv2003 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2003.csv'</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>wv2003 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2003.csv'</span>)</span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>wv2004 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2004.csv'</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>wv2004 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2004.csv'</span>)</span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>wv2005 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2005.csv'</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>wv2005 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2005.csv'</span>)</span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>wv2006 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2006.csv'</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>wv2006 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2006.csv'</span>)</span>
 <span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>wv2007 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2007.csv'</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>wv2007 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2007.csv'</span>)</span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>wv2008 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2008.csv'</span>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>wv2008 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2008.csv'</span>)</span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>wv2009 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2009.csv'</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>wv2009 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2009.csv'</span>)</span>
 <span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>wv2010 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2010.csv'</span>)</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>wv2010 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2010.csv'</span>)</span>
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>wv2011 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2011.csv'</span>)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>wv2011 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2011.csv'</span>)</span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>wv2012 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2012.csv'</span>)</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>wv2012 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2012.csv'</span>)</span>
 <span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>wv2013 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2013.csv'</span>)</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>wv2013 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2013.csv'</span>)</span>
 <span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>wv2014 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2014.csv'</span>)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>wv2014 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2014.csv'</span>)</span>
 <span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>wv2015 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2015.csv'</span>)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>wv2015 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2015.csv'</span>)</span>
 <span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>wv2016 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2016.csv'</span>)</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>wv2016 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2016.csv'</span>)</span>
 <span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>wv2017 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2017.csv'</span>)</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>wv2017 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2017.csv'</span>)</span>
 <span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>wv2018 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2018.csv'</span>)</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>wv2018 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2018.csv'</span>)</span>
 <span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>wv2019 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2019.csv'</span>)</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>wv2019 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2019.csv'</span>)</span>
 <span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>wv2020 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2020.csv'</span>)</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>wv2020 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2020.csv'</span>)</span>
 <span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>wv2021 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2021.csv'</span>)</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>wv2021 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2021.csv'</span>)</span>
 <span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>wv2022 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2022.csv'</span>)</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>wv2022 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2022.csv'</span>)</span>
 <span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>wv2023 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2023.csv'</span>)</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>wv2023 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2023.csv'</span>)</span>
 <span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>wv2024 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2024.csv'</span>)</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>wv2024 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2024.csv'</span>)</span>
 <span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>wv2025 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'~/eds222/final_proj_data/westnile/wnv_hum_historic_Year and Month_2025.csv'</span>)</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>wv2025 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'data/westnile/wnv_hum_historic_Year and Month_2025.csv'</span>)</span>
 <span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine all West Nile virus dataframes into one dataframe</span></span>
 <span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>westnile <span class="ot">&lt;-</span> <span class="fu">rbind</span>(wv1999, wv2000, wv2001, wv2002, wv2003, wv2004, wv2005, wv2006, wv2007, wv2008, wv2009, wv2010, wv2011, wv2012, wv2013, wv2014, wv2015, wv2016, wv2017, wv2018, wv2019, wv2020, wv2021, wv2022, wv2023, wv2024, wv2025)</span>
@@ -565,7 +565,7 @@ window.Quarto = {
 </section>
 <section id="statistical-analysis-negative-binomial-regression" class="level2">
 <h2 class="anchored" data-anchor-id="statistical-analysis-negative-binomial-regression">Statistical Analysis: Negative Binomial Regression</h2>
-<p>The response variable in this analysis is the number of reported West Nile virus human disease cases per month. Because the response variable is strictly positive count data, two models were considered when developing this analysis: Poisson regression and negative binomial regression.</p>
+<p>The response variable in this analysis is the number of reported West Nile virus human disease cases per month. Because the response variable is nonnegative count data that includes zeroes, two models were considered when developing this analysis: Poisson regression and negative binomial regression.</p>
 <section id="justification-for-negative-binomial-regression-model" class="level3">
 <h3 class="anchored" data-anchor-id="justification-for-negative-binomial-regression-model">Justification for Negative Binomial Regression Model</h3>
 <p>First, the model needs to be checked for overdispersion to determine if a Poisson or negative binomial regression model would be a better fit:</p>
@@ -774,23 +774,23 @@ Number of Fisher Scoring iterations: 1
 <span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>   <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="wcownowbbs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wcownowbbs table {
+<div id="wxllopzdbz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wxllopzdbz table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wcownowbbs thead, #wcownowbbs tbody, #wcownowbbs tfoot, #wcownowbbs tr, #wcownowbbs td, #wcownowbbs th {
+#wxllopzdbz thead, #wxllopzdbz tbody, #wxllopzdbz tfoot, #wxllopzdbz tr, #wxllopzdbz td, #wxllopzdbz th {
   border-style: none;
 }
 
-#wcownowbbs p {
+#wxllopzdbz p {
   margin: 0;
   padding: 0;
 }
 
-#wcownowbbs .gt_table {
+#wxllopzdbz .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -816,12 +816,12 @@ Number of Fisher Scoring iterations: 1
   border-left-color: #D3D3D3;
 }
 
-#wcownowbbs .gt_caption {
+#wxllopzdbz .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wcownowbbs .gt_title {
+#wxllopzdbz .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -833,7 +833,7 @@ Number of Fisher Scoring iterations: 1
   border-bottom-width: 0;
 }
 
-#wcownowbbs .gt_subtitle {
+#wxllopzdbz .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -845,7 +845,7 @@ Number of Fisher Scoring iterations: 1
   border-top-width: 0;
 }
 
-#wcownowbbs .gt_heading {
+#wxllopzdbz .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -857,13 +857,13 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#wcownowbbs .gt_bottom_border {
+#wxllopzdbz .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wcownowbbs .gt_col_headings {
+#wxllopzdbz .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -878,7 +878,7 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#wcownowbbs .gt_col_heading {
+#wxllopzdbz .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -898,7 +898,7 @@ Number of Fisher Scoring iterations: 1
   overflow-x: hidden;
 }
 
-#wcownowbbs .gt_column_spanner_outer {
+#wxllopzdbz .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -910,15 +910,15 @@ Number of Fisher Scoring iterations: 1
   padding-right: 4px;
 }
 
-#wcownowbbs .gt_column_spanner_outer:first-child {
+#wxllopzdbz .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wcownowbbs .gt_column_spanner_outer:last-child {
+#wxllopzdbz .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wcownowbbs .gt_column_spanner {
+#wxllopzdbz .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -930,11 +930,11 @@ Number of Fisher Scoring iterations: 1
   width: 100%;
 }
 
-#wcownowbbs .gt_spanner_row {
+#wxllopzdbz .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wcownowbbs .gt_group_heading {
+#wxllopzdbz .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -960,7 +960,7 @@ Number of Fisher Scoring iterations: 1
   text-align: left;
 }
 
-#wcownowbbs .gt_empty_group_heading {
+#wxllopzdbz .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -975,15 +975,15 @@ Number of Fisher Scoring iterations: 1
   vertical-align: middle;
 }
 
-#wcownowbbs .gt_from_md > :first-child {
+#wxllopzdbz .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wcownowbbs .gt_from_md > :last-child {
+#wxllopzdbz .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wcownowbbs .gt_row {
+#wxllopzdbz .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1002,7 +1002,7 @@ Number of Fisher Scoring iterations: 1
   overflow-x: hidden;
 }
 
-#wcownowbbs .gt_stub {
+#wxllopzdbz .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1015,7 +1015,7 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wcownowbbs .gt_stub_row_group {
+#wxllopzdbz .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1029,15 +1029,15 @@ Number of Fisher Scoring iterations: 1
   vertical-align: top;
 }
 
-#wcownowbbs .gt_row_group_first td {
+#wxllopzdbz .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wcownowbbs .gt_row_group_first th {
+#wxllopzdbz .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wcownowbbs .gt_summary_row {
+#wxllopzdbz .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1047,16 +1047,16 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wcownowbbs .gt_first_summary_row {
+#wxllopzdbz .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wcownowbbs .gt_first_summary_row.thick {
+#wxllopzdbz .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wcownowbbs .gt_last_summary_row {
+#wxllopzdbz .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1066,7 +1066,7 @@ Number of Fisher Scoring iterations: 1
   border-bottom-color: #D3D3D3;
 }
 
-#wcownowbbs .gt_grand_summary_row {
+#wxllopzdbz .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1076,7 +1076,7 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wcownowbbs .gt_first_grand_summary_row {
+#wxllopzdbz .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1086,7 +1086,7 @@ Number of Fisher Scoring iterations: 1
   border-top-color: #D3D3D3;
 }
 
-#wcownowbbs .gt_last_grand_summary_row_top {
+#wxllopzdbz .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1096,11 +1096,11 @@ Number of Fisher Scoring iterations: 1
   border-bottom-color: #D3D3D3;
 }
 
-#wcownowbbs .gt_striped {
+#wxllopzdbz .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wcownowbbs .gt_table_body {
+#wxllopzdbz .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1109,7 +1109,7 @@ Number of Fisher Scoring iterations: 1
   border-bottom-color: #D3D3D3;
 }
 
-#wcownowbbs .gt_footnotes {
+#wxllopzdbz .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1123,7 +1123,7 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#wcownowbbs .gt_footnote {
+#wxllopzdbz .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1132,7 +1132,7 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wcownowbbs .gt_sourcenotes {
+#wxllopzdbz .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1146,7 +1146,7 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#wcownowbbs .gt_sourcenote {
+#wxllopzdbz .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1154,72 +1154,72 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wcownowbbs .gt_left {
+#wxllopzdbz .gt_left {
   text-align: left;
 }
 
-#wcownowbbs .gt_center {
+#wxllopzdbz .gt_center {
   text-align: center;
 }
 
-#wcownowbbs .gt_right {
+#wxllopzdbz .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wcownowbbs .gt_font_normal {
+#wxllopzdbz .gt_font_normal {
   font-weight: normal;
 }
 
-#wcownowbbs .gt_font_bold {
+#wxllopzdbz .gt_font_bold {
   font-weight: bold;
 }
 
-#wcownowbbs .gt_font_italic {
+#wxllopzdbz .gt_font_italic {
   font-style: italic;
 }
 
-#wcownowbbs .gt_super {
+#wxllopzdbz .gt_super {
   font-size: 65%;
 }
 
-#wcownowbbs .gt_footnote_marks {
+#wxllopzdbz .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wcownowbbs .gt_asterisk {
+#wxllopzdbz .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wcownowbbs .gt_indent_1 {
+#wxllopzdbz .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wcownowbbs .gt_indent_2 {
+#wxllopzdbz .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wcownowbbs .gt_indent_3 {
+#wxllopzdbz .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wcownowbbs .gt_indent_4 {
+#wxllopzdbz .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wcownowbbs .gt_indent_5 {
+#wxllopzdbz .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wcownowbbs .katex-display {
+#wxllopzdbz .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wcownowbbs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#wxllopzdbz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1256,7 +1256,7 @@ Number of Fisher Scoring iterations: 1
 </div>
 <p>For every one degree Fahrenheit increase in the previous month’s average temperature, we can expect an <em>increase</em> in count of West Nile virus cases of approximately 10% (when precipitation is zero inches).</p>
 <p>For every one inch increase in the previous month’s average precipitation, we can expect a <em>decrease</em> in count of West Nile virus cases of approximately 80.5% (when temperature is zero degrees Fahrenheit).</p>
-<p>For every one inch increase in the previous month’s average precipitation, we can expect the multiplicative effect of a one degree Fahrenheit <em>increase</em> in the previous month’s average temperature on expected count of West Nile virus cases to be approximately 3%.</p>
+<p>For every one inch increase in the previous month’s average precipitation, the temperature multiplier increases by about 2.9%.</p>
 </section>
 </section>
 <section id="results" class="level2">
@@ -1352,23 +1352,23 @@ Number of Fisher Scoring iterations: 1
 <span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="wasmlqegwr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wasmlqegwr table {
+<div id="geafqqzzyg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#geafqqzzyg table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wasmlqegwr thead, #wasmlqegwr tbody, #wasmlqegwr tfoot, #wasmlqegwr tr, #wasmlqegwr td, #wasmlqegwr th {
+#geafqqzzyg thead, #geafqqzzyg tbody, #geafqqzzyg tfoot, #geafqqzzyg tr, #geafqqzzyg td, #geafqqzzyg th {
   border-style: none;
 }
 
-#wasmlqegwr p {
+#geafqqzzyg p {
   margin: 0;
   padding: 0;
 }
 
-#wasmlqegwr .gt_table {
+#geafqqzzyg .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1394,12 +1394,12 @@ Number of Fisher Scoring iterations: 1
   border-left-color: #D3D3D3;
 }
 
-#wasmlqegwr .gt_caption {
+#geafqqzzyg .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wasmlqegwr .gt_title {
+#geafqqzzyg .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1411,7 +1411,7 @@ Number of Fisher Scoring iterations: 1
   border-bottom-width: 0;
 }
 
-#wasmlqegwr .gt_subtitle {
+#geafqqzzyg .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1423,7 +1423,7 @@ Number of Fisher Scoring iterations: 1
   border-top-width: 0;
 }
 
-#wasmlqegwr .gt_heading {
+#geafqqzzyg .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1435,13 +1435,13 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#wasmlqegwr .gt_bottom_border {
+#geafqqzzyg .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wasmlqegwr .gt_col_headings {
+#geafqqzzyg .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1456,7 +1456,7 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#wasmlqegwr .gt_col_heading {
+#geafqqzzyg .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1476,7 +1476,7 @@ Number of Fisher Scoring iterations: 1
   overflow-x: hidden;
 }
 
-#wasmlqegwr .gt_column_spanner_outer {
+#geafqqzzyg .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1488,15 +1488,15 @@ Number of Fisher Scoring iterations: 1
   padding-right: 4px;
 }
 
-#wasmlqegwr .gt_column_spanner_outer:first-child {
+#geafqqzzyg .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wasmlqegwr .gt_column_spanner_outer:last-child {
+#geafqqzzyg .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wasmlqegwr .gt_column_spanner {
+#geafqqzzyg .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1508,11 +1508,11 @@ Number of Fisher Scoring iterations: 1
   width: 100%;
 }
 
-#wasmlqegwr .gt_spanner_row {
+#geafqqzzyg .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wasmlqegwr .gt_group_heading {
+#geafqqzzyg .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1538,7 +1538,7 @@ Number of Fisher Scoring iterations: 1
   text-align: left;
 }
 
-#wasmlqegwr .gt_empty_group_heading {
+#geafqqzzyg .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1553,15 +1553,15 @@ Number of Fisher Scoring iterations: 1
   vertical-align: middle;
 }
 
-#wasmlqegwr .gt_from_md > :first-child {
+#geafqqzzyg .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wasmlqegwr .gt_from_md > :last-child {
+#geafqqzzyg .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wasmlqegwr .gt_row {
+#geafqqzzyg .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1580,7 +1580,7 @@ Number of Fisher Scoring iterations: 1
   overflow-x: hidden;
 }
 
-#wasmlqegwr .gt_stub {
+#geafqqzzyg .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1593,7 +1593,7 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wasmlqegwr .gt_stub_row_group {
+#geafqqzzyg .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1607,15 +1607,15 @@ Number of Fisher Scoring iterations: 1
   vertical-align: top;
 }
 
-#wasmlqegwr .gt_row_group_first td {
+#geafqqzzyg .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wasmlqegwr .gt_row_group_first th {
+#geafqqzzyg .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wasmlqegwr .gt_summary_row {
+#geafqqzzyg .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1625,16 +1625,16 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wasmlqegwr .gt_first_summary_row {
+#geafqqzzyg .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wasmlqegwr .gt_first_summary_row.thick {
+#geafqqzzyg .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wasmlqegwr .gt_last_summary_row {
+#geafqqzzyg .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1644,7 +1644,7 @@ Number of Fisher Scoring iterations: 1
   border-bottom-color: #D3D3D3;
 }
 
-#wasmlqegwr .gt_grand_summary_row {
+#geafqqzzyg .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1654,7 +1654,7 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wasmlqegwr .gt_first_grand_summary_row {
+#geafqqzzyg .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1664,7 +1664,7 @@ Number of Fisher Scoring iterations: 1
   border-top-color: #D3D3D3;
 }
 
-#wasmlqegwr .gt_last_grand_summary_row_top {
+#geafqqzzyg .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1674,11 +1674,11 @@ Number of Fisher Scoring iterations: 1
   border-bottom-color: #D3D3D3;
 }
 
-#wasmlqegwr .gt_striped {
+#geafqqzzyg .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wasmlqegwr .gt_table_body {
+#geafqqzzyg .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1687,7 +1687,7 @@ Number of Fisher Scoring iterations: 1
   border-bottom-color: #D3D3D3;
 }
 
-#wasmlqegwr .gt_footnotes {
+#geafqqzzyg .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1701,7 +1701,7 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#wasmlqegwr .gt_footnote {
+#geafqqzzyg .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1710,7 +1710,7 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wasmlqegwr .gt_sourcenotes {
+#geafqqzzyg .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1724,7 +1724,7 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#wasmlqegwr .gt_sourcenote {
+#geafqqzzyg .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1732,72 +1732,72 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wasmlqegwr .gt_left {
+#geafqqzzyg .gt_left {
   text-align: left;
 }
 
-#wasmlqegwr .gt_center {
+#geafqqzzyg .gt_center {
   text-align: center;
 }
 
-#wasmlqegwr .gt_right {
+#geafqqzzyg .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wasmlqegwr .gt_font_normal {
+#geafqqzzyg .gt_font_normal {
   font-weight: normal;
 }
 
-#wasmlqegwr .gt_font_bold {
+#geafqqzzyg .gt_font_bold {
   font-weight: bold;
 }
 
-#wasmlqegwr .gt_font_italic {
+#geafqqzzyg .gt_font_italic {
   font-style: italic;
 }
 
-#wasmlqegwr .gt_super {
+#geafqqzzyg .gt_super {
   font-size: 65%;
 }
 
-#wasmlqegwr .gt_footnote_marks {
+#geafqqzzyg .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wasmlqegwr .gt_asterisk {
+#geafqqzzyg .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wasmlqegwr .gt_indent_1 {
+#geafqqzzyg .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wasmlqegwr .gt_indent_2 {
+#geafqqzzyg .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wasmlqegwr .gt_indent_3 {
+#geafqqzzyg .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wasmlqegwr .gt_indent_4 {
+#geafqqzzyg .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wasmlqegwr .gt_indent_5 {
+#geafqqzzyg .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wasmlqegwr .katex-display {
+#geafqqzzyg .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wasmlqegwr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#geafqqzzyg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1974,23 +1974,23 @@ Number of Fisher Scoring iterations: 1
 <span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="cmotbpmvdr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#cmotbpmvdr table {
+<div id="raperdszmx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#raperdszmx table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#cmotbpmvdr thead, #cmotbpmvdr tbody, #cmotbpmvdr tfoot, #cmotbpmvdr tr, #cmotbpmvdr td, #cmotbpmvdr th {
+#raperdszmx thead, #raperdszmx tbody, #raperdszmx tfoot, #raperdszmx tr, #raperdszmx td, #raperdszmx th {
   border-style: none;
 }
 
-#cmotbpmvdr p {
+#raperdszmx p {
   margin: 0;
   padding: 0;
 }
 
-#cmotbpmvdr .gt_table {
+#raperdszmx .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2016,12 +2016,12 @@ Number of Fisher Scoring iterations: 1
   border-left-color: #D3D3D3;
 }
 
-#cmotbpmvdr .gt_caption {
+#raperdszmx .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#cmotbpmvdr .gt_title {
+#raperdszmx .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2033,7 +2033,7 @@ Number of Fisher Scoring iterations: 1
   border-bottom-width: 0;
 }
 
-#cmotbpmvdr .gt_subtitle {
+#raperdszmx .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2045,7 +2045,7 @@ Number of Fisher Scoring iterations: 1
   border-top-width: 0;
 }
 
-#cmotbpmvdr .gt_heading {
+#raperdszmx .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2057,13 +2057,13 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#cmotbpmvdr .gt_bottom_border {
+#raperdszmx .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#cmotbpmvdr .gt_col_headings {
+#raperdszmx .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2078,7 +2078,7 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#cmotbpmvdr .gt_col_heading {
+#raperdszmx .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2098,7 +2098,7 @@ Number of Fisher Scoring iterations: 1
   overflow-x: hidden;
 }
 
-#cmotbpmvdr .gt_column_spanner_outer {
+#raperdszmx .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2110,15 +2110,15 @@ Number of Fisher Scoring iterations: 1
   padding-right: 4px;
 }
 
-#cmotbpmvdr .gt_column_spanner_outer:first-child {
+#raperdszmx .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#cmotbpmvdr .gt_column_spanner_outer:last-child {
+#raperdszmx .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#cmotbpmvdr .gt_column_spanner {
+#raperdszmx .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2130,11 +2130,11 @@ Number of Fisher Scoring iterations: 1
   width: 100%;
 }
 
-#cmotbpmvdr .gt_spanner_row {
+#raperdszmx .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#cmotbpmvdr .gt_group_heading {
+#raperdszmx .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2160,7 +2160,7 @@ Number of Fisher Scoring iterations: 1
   text-align: left;
 }
 
-#cmotbpmvdr .gt_empty_group_heading {
+#raperdszmx .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2175,15 +2175,15 @@ Number of Fisher Scoring iterations: 1
   vertical-align: middle;
 }
 
-#cmotbpmvdr .gt_from_md > :first-child {
+#raperdszmx .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#cmotbpmvdr .gt_from_md > :last-child {
+#raperdszmx .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#cmotbpmvdr .gt_row {
+#raperdszmx .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2202,7 +2202,7 @@ Number of Fisher Scoring iterations: 1
   overflow-x: hidden;
 }
 
-#cmotbpmvdr .gt_stub {
+#raperdszmx .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2215,7 +2215,7 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#cmotbpmvdr .gt_stub_row_group {
+#raperdszmx .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2229,15 +2229,15 @@ Number of Fisher Scoring iterations: 1
   vertical-align: top;
 }
 
-#cmotbpmvdr .gt_row_group_first td {
+#raperdszmx .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#cmotbpmvdr .gt_row_group_first th {
+#raperdszmx .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#cmotbpmvdr .gt_summary_row {
+#raperdszmx .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2247,16 +2247,16 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#cmotbpmvdr .gt_first_summary_row {
+#raperdszmx .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#cmotbpmvdr .gt_first_summary_row.thick {
+#raperdszmx .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#cmotbpmvdr .gt_last_summary_row {
+#raperdszmx .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2266,7 +2266,7 @@ Number of Fisher Scoring iterations: 1
   border-bottom-color: #D3D3D3;
 }
 
-#cmotbpmvdr .gt_grand_summary_row {
+#raperdszmx .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2276,7 +2276,7 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#cmotbpmvdr .gt_first_grand_summary_row {
+#raperdszmx .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2286,7 +2286,7 @@ Number of Fisher Scoring iterations: 1
   border-top-color: #D3D3D3;
 }
 
-#cmotbpmvdr .gt_last_grand_summary_row_top {
+#raperdszmx .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2296,11 +2296,11 @@ Number of Fisher Scoring iterations: 1
   border-bottom-color: #D3D3D3;
 }
 
-#cmotbpmvdr .gt_striped {
+#raperdszmx .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#cmotbpmvdr .gt_table_body {
+#raperdszmx .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2309,7 +2309,7 @@ Number of Fisher Scoring iterations: 1
   border-bottom-color: #D3D3D3;
 }
 
-#cmotbpmvdr .gt_footnotes {
+#raperdszmx .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2323,7 +2323,7 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#cmotbpmvdr .gt_footnote {
+#raperdszmx .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2332,7 +2332,7 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#cmotbpmvdr .gt_sourcenotes {
+#raperdszmx .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2346,7 +2346,7 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#cmotbpmvdr .gt_sourcenote {
+#raperdszmx .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2354,72 +2354,72 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#cmotbpmvdr .gt_left {
+#raperdszmx .gt_left {
   text-align: left;
 }
 
-#cmotbpmvdr .gt_center {
+#raperdszmx .gt_center {
   text-align: center;
 }
 
-#cmotbpmvdr .gt_right {
+#raperdszmx .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#cmotbpmvdr .gt_font_normal {
+#raperdszmx .gt_font_normal {
   font-weight: normal;
 }
 
-#cmotbpmvdr .gt_font_bold {
+#raperdszmx .gt_font_bold {
   font-weight: bold;
 }
 
-#cmotbpmvdr .gt_font_italic {
+#raperdszmx .gt_font_italic {
   font-style: italic;
 }
 
-#cmotbpmvdr .gt_super {
+#raperdszmx .gt_super {
   font-size: 65%;
 }
 
-#cmotbpmvdr .gt_footnote_marks {
+#raperdszmx .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#cmotbpmvdr .gt_asterisk {
+#raperdszmx .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#cmotbpmvdr .gt_indent_1 {
+#raperdszmx .gt_indent_1 {
   text-indent: 5px;
 }
 
-#cmotbpmvdr .gt_indent_2 {
+#raperdszmx .gt_indent_2 {
   text-indent: 10px;
 }
 
-#cmotbpmvdr .gt_indent_3 {
+#raperdszmx .gt_indent_3 {
   text-indent: 15px;
 }
 
-#cmotbpmvdr .gt_indent_4 {
+#raperdszmx .gt_indent_4 {
   text-indent: 20px;
 }
 
-#cmotbpmvdr .gt_indent_5 {
+#raperdszmx .gt_indent_5 {
   text-indent: 25px;
 }
 
-#cmotbpmvdr .katex-display {
+#raperdszmx .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#cmotbpmvdr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#raperdszmx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2450,69 +2450,6 @@ Number of Fisher Scoring iterations: 1
 </div>
 </div>
 <p>Overall, the model predicts that the peak in the reported number of cases was expected to occur in August most years, while the observed data shows that the peak occurred in September for about 11% of years. This shows that for some years, the model predicts an earlier peak in reported cases.</p>
-</section>
-<section id="rate-of-change-in-annual-peaks-of-reported-cases" class="level3">
-<h3 class="anchored" data-anchor-id="rate-of-change-in-annual-peaks-of-reported-cases">Rate of Change In Annual Peaks of Reported Cases</h3>
-<p>Trends demonstrating the change in annual peaks of reported cases are challenging to visualize with table data alone. To estimate the rate of change in annual peaks of reported cases, a linear model is fit to estimated peak cases data:</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>est_peak_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(predicted_cases <span class="sc">~</span> Year, <span class="at">data =</span> est_peak_cases_summary)</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(est_peak_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = predicted_cases ~ Year, data = est_peak_cases_summary)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--281.13  -73.31   12.77   68.63  221.88 
-
-Coefficients:
-              Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept) -25642.927   5879.989  -4.361 0.000195 ***
-Year            13.147      2.922   4.499 0.000137 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 118.3 on 25 degrees of freedom
-Multiple R-squared:  0.4474,    Adjusted R-squared:  0.4253 
-F-statistic: 20.24 on 1 and 25 DF,  p-value: 0.0001366</code></pre>
-</div>
-</div>
-<p>The Year coefficient for this model has a p-value &lt; 0.05. We can conclude that there is evidence to support that year has an effect on the number of predicted reported West Nile virus cases. According to the model, we can expect an increase of 13 cases per year to occur during the peak, driven by temperature and precipitation changes over time.</p>
-<p>The relationship is visualized below.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot observed vs. predicted peaks</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>peak_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> est_peak_cases_summary, <span class="fu">aes</span>(<span class="at">x =</span> Year, <span class="at">y =</span> predicted_cases)) <span class="sc">+</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"red"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> <span class="st">"Estimated Peak"</span>)) <span class="sc">+</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">data =</span> true_peak_cases_summary, <span class="fu">aes</span>(<span class="at">x =</span> Year, <span class="at">y =</span> <span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span>, <span class="at">color =</span> <span class="st">"Observed Peak"</span>)) <span class="sc">+</span></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_abline</span>(</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">intercept =</span> <span class="fu">coef</span>(est_peak_lm)[<span class="dv">1</span>],</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">slope =</span> <span class="fu">coef</span>(est_peak_lm)[<span class="dv">2</span>],</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Year"</span>, <span class="at">y =</span> <span class="st">"Peak Number of West Nile Virus Cases"</span>) <span class="sc">+</span></span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_manual</span>(</span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Monthly Cases"</span>,</span>
-<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Estimated Peak"</span> <span class="ot">=</span> <span class="st">"red"</span>, <span class="st">"Observed Peak"</span> <span class="ot">=</span> <span class="st">"blue"</span>)</span>
-<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>peak_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="blog-post_files/figure-html/plot-annual-change-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
 </section>
 </section>
 <section id="discussion" class="level2">

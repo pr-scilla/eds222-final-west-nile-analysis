@@ -15,11 +15,11 @@ code-fold: true
 
 West Nile virus is the leading cause of mosquito-borne disease in the contiguous United States, and no licensed vaccines or treatments exist to prevent or treat it ([Centers for Disease Control and Prevention, 2026](#References)). Humans most commonly contract West Nile virus through bites of infected mosquitoes. While not all people infected with West Nile Virus will become symptomatic, the virus can lead to severe illness resulting in hospitalization or death.
 
-Mosquitoes are ectothermic and rely on water sources to complete their development from egg to adult. Exploring the potential relationship between climate change driven shifts in temperature and precipitation patterns, mosquito development, and West Nile Virus disease illness onset would benefit public health agencies, healthcare providers, and people who are likely to be exposed to mosquitoes infected with West Nile Virus.
+Mosquitoes are ectothermic and rely on water sources to complete their development from egg to adult. Exploring the potential relationship between temperature and precipitation patterns, mosquito development, and West Nile Virus disease illness onset would benefit public health agencies, healthcare providers, and people who are likely to be exposed to mosquitoes infected with West Nile Virus.
 
 ### Research Question
 
-**Has the peak of illness onset for reported West Nile Virus human disease cases in the United States shifted over time from 1999 to 2025?**
+**How do temperature and precipitation relate to monthly reported West Nile Virus human disease cases in the United States?**
 
 ## What Influences Reported West Nile Virus Human Disease Cases?
 
@@ -340,7 +340,7 @@ westnile_lag <- westnile |>
 
 ## Statistical Analysis: Negative Binomial Regression
 
-The response variable in this analysis is the number of reported West Nile virus human disease cases per month. Because the response variable is strictly positive count data, two models were considered when developing this analysis: Poisson regression and negative binomial regression.
+The response variable in this analysis is the number of reported West Nile virus human disease cases per month. Because the response variable is nonnegative count data that includes zeroes, two models were considered when developing this analysis: Poisson regression and negative binomial regression.
 
 ### Justification for Negative Binomial Regression Model
 
@@ -451,7 +451,7 @@ For every one degree Fahrenheit increase in the previous month's average tempera
 
 For every one inch increase in the previous month's average precipitation, we can expect a *decrease* in count of West Nile virus cases of approximately 80.5% (when temperature is zero degrees Fahrenheit).
 
-For every one inch increase in the previous month's average precipitation, we can expect the multiplicative effect of a one degree Fahrenheit *increase* in the previous month's average temperature on expected count of West Nile virus cases to be approximately 3%.
+For every one inch increase in the previous month's average precipitation, the temperature multiplier increases by about 2.9%.
 
 ## Results
 
@@ -566,44 +566,6 @@ peak_case_months |>
 
 Overall, the model predicts that the peak in the reported number of cases was expected to occur in August most years, while the observed data shows that the peak occurred in September for about 11% of years. This shows that for some years, the model predicts an earlier peak in reported cases.
 
-### Rate of Change In Annual Peaks of Reported Cases
-
-Trends demonstrating the change in annual peaks of reported cases are challenging to visualize with table data alone. To estimate the rate of change in annual peaks of reported cases, a linear model is fit to estimated peak cases data:
-
-```{r}
-#| label: change-annually
-
-est_peak_lm <- lm(predicted_cases ~ Year, data = est_peak_cases_summary)
-summary(est_peak_lm)
-```
-
-The Year coefficient for this model has a p-value < 0.05. We can conclude that there is evidence to support that year has an effect on the number of predicted reported West Nile virus cases. According to the model, we can expect an increase of 13 cases per year to occur during the peak, driven by temperature and precipitation changes over time. 
-
-The relationship is visualized below.
-
-```{r}
-#| label: plot-annual-change
-
-# Plot observed vs. predicted peaks
-peak_plot <- ggplot(data = est_peak_cases_summary, aes(x = Year, y = predicted_cases)) +
-    geom_line(color = "red", linetype = "dashed") +
-    geom_point(aes(color = "Estimated Peak")) +
-    geom_point(data = true_peak_cases_summary, aes(x = Year, y = `Reported Cases`, color = "Observed Peak")) +
-    geom_abline(
-    intercept = coef(est_peak_lm)[1],
-    slope = coef(est_peak_lm)[2],
-    color = "black",
-    linewidth = 1
-    ) +
-    labs(x = "Year", y = "Peak Number of West Nile Virus Cases") +
-    scale_color_manual(
-    name = "Monthly Cases",
-    values = c("Estimated Peak" = "red", "Observed Peak" = "blue")
-    )
-
-peak_plot
-```
-
 ## Discussion
 
 *Summarize results here. Address limitations again. Provide a conclusion*
@@ -619,13 +581,3 @@ Centers for Disease Control and Prevention. (2026, September 16). Historic data 
 NOAA National Centers for Environmental Information. (2026, November). Climate at a Glance: National time series \[Dataset\]. Retrieved November 2026 from https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/national/time-series/110/tavg/1/8/1999-2025?base_prd=true&begbaseyear=1999&endbaseyear=2025
 
 Van Beusekom, M. (2026, July 2). US sees earliest start to West Nile virus season and most cases by late June since 2004. Center for Infectious Disease Research and Policy (CIDRAP). https://www.cidrap.umn.edu/west-nile/us-sees-earliest-start-west-nile-virus-season-and-most-cases-late-june-2004
-
-## Questions for feedback
-
-1.  I attempted to address limitations and justify my analysis choices as best I could, are there any glaring areas I may have missed?
-
-2.  This is my first time using negative binomial regression (I chose it based off of the recorded lecture on negative binomial regression). Does my model make sense and am I interpreting it well?
-
-3. I found it challenging to address if the peak of illness onset for reported West Nile virus human cases has shifted over time. I attempted to address it in a way I could understand in the Results section. Did I address it adequately? I'm also unsure if the Rate of Change in Annual Peaks of Reported Cases is meaningful enough to include.
-
-Note: I plan to make my figures more visually appealing. For now they are fairly basic.
