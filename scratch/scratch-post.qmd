@@ -367,6 +367,9 @@ westnile_lag$centered_prev_mnth_avg_temp_f <- westnile_lag$prev_month_avg_temp_f
 
 westnile_lag$centered_prev_mnth_avg_precip_in <-westnile_lag$prev_month_avg_precip_in - mean(westnile_lag$prev_month_avg_precip_in, na.rm = TRUE)
 
+print(paste("The mean previous month average temperature is", round(mean(westnile_lag$prev_month_avg_temp_f, na.rm = TRUE), digits = 2),"degrees Fahrenheit"))
+print(paste("The mean previous month average precipitation is", round(mean(westnile_lag$prev_month_avg_precip_in, na.rm = TRUE), digits = 2),"inches"))
+
 ```
 
 ### Justification for Negative Binomial Regression Model
@@ -554,24 +557,25 @@ To show the relationship between number of reported cases per month and previous
 
 ```{r}
 #| label: plot-predictions
-
-# Prediction grid for westnile interactive negative binomial model
+# Prediction grid for westnile interactive negative binomial model temp and precip relationship
 predict_cases <- expand.grid(
-  prev_month_avg_temp_f = seq(
-    min(westnile_lag$prev_month_avg_temp_f, na.rm = TRUE),
-    max(westnile_lag$prev_month_avg_temp_f, na.rm = TRUE),
+  centered_prev_mnth_avg_temp_f = seq(
+    min(westnile_lag$centered_prev_mnth_avg_temp_f, na.rm = TRUE),
+    max(westnile_lag$centered_prev_mnth_avg_temp_f, na.rm = TRUE),
     length.out = 101
   ),
-  prev_month_avg_precip_in = seq(
-    min(westnile_lag$prev_month_avg_precip_in, na.rm = TRUE),
-    max(westnile_lag$prev_month_avg_precip_in, na.rm = TRUE),
+  centered_prev_mnth_avg_precip_in = seq(
+    min(westnile_lag$centered_prev_mnth_avg_precip_in, na.rm = TRUE),
+    max(westnile_lag$centered_prev_mnth_avg_precip_in, na.rm = TRUE),
     length.out = 101
-  )
+  ),
+  Month = as.factor("Aug"), # Set month to typical peak case month
+  Year = as.factor(2012) # Set year to year in the middle of year range
 )
 
 # Predict estimated count of reported cases
 predict_cases$estimated_count <- predict(
-  westnile_nb_glm_int,
+  westnile_nb_glm_int_month_yr,
   newdata = predict_cases,
   type = "response"
 )
@@ -579,87 +583,30 @@ predict_cases$estimated_count <- predict(
 # Organize results into bins of high, moderate, and low precipitation
 predict_cases <- predict_cases |> 
     mutate(precip_bin = case_when(
-    prev_month_avg_precip_in >= min(prev_month_avg_precip_in) & prev_month_avg_precip_in < 2.0 ~ "Low (0.9 - 1.99 in)",
-    prev_month_avg_precip_in >= 2.0 & prev_month_avg_precip_in < 3.5 ~ "Moderate (2.0 - 3.49 in)",
-    prev_month_avg_precip_in >= 3.5 & prev_month_avg_precip_in <= max(prev_month_avg_precip_in) ~ "High (3.5 - 4.47 in)"
+    centered_prev_mnth_avg_precip_in >= min(centered_prev_mnth_avg_precip_in) & centered_prev_mnth_avg_precip_in < -0.16 ~ "Lower than Average (0.96 to 2.4 in)",
+    centered_prev_mnth_avg_precip_in >= -0.16 & centered_prev_mnth_avg_precip_in < 0.04 ~ "Average (~ 2.5 in)",
+    centered_prev_mnth_avg_precip_in >= 0.04 & centered_prev_mnth_avg_precip_in <= max(centered_prev_mnth_avg_precip_in) ~ "Higher than Average (2.6 to 4.46 in)"
   ))
 
 # Group data for plotting 
 plot_predictions <- predict_cases |> 
-    group_by(prev_month_avg_temp_f, precip_bin) |>
+    group_by(centered_prev_mnth_avg_temp_f, precip_bin) |>
     summarise(estimated_count = mean(estimated_count), .groups = "drop") |> 
-    mutate(`Previous Month Precipitation` = factor(precip_bin, levels = c("High (3.5 - 4.47 in)", "Moderate (2.0 - 3.49 in)", "Low (0.9 - 1.99 in)")))
+    mutate(`Previous Month Precipitation` = factor(precip_bin, levels = c("Lower than Average (0.96 to 2.4 in)", "Average (~ 2.5 in)", "Higher than Average (2.6 to 4.46 in)")))
+
 
 # Plot predictions
-ggplot(plot_predictions, aes(x = prev_month_avg_temp_f, y = estimated_count)) +
-    geom_point(aes(x = prev_month_avg_temp_f, y = `Reported Cases`), data = westnile_lag, na.rm = TRUE) +
+ggplot(plot_predictions, aes(x = centered_prev_mnth_avg_temp_f, y = estimated_count)) +
+    geom_point(aes(x = centered_prev_mnth_avg_temp_f, y = `Reported Cases`), data = westnile_lag, na.rm = TRUE) +
     geom_line(aes(color = `Previous Month Precipitation`)) + 
-    labs(x = 'Previous Month Avg Temp, Degrees F',
-         y = 'Reported West Nile Cases')
+  scale_x_continuous(breaks = c(-20, -10, 0, 10, 20), labels = c(33.7, 43.7, 53.7, 63.7, 73.7)) +
+    labs(title = 'Relationship Between Temperature, Precipitation, and West Nile Virus Cases', 
+      x = 'Previous Month Average Temperature, °F', 
+      y = 'Reported West Nile Cases')
 ```
 
 The model demonstrates that higher precipiation and higher average temperatures in the previous month are associated with higher counts of reported West Nile virus cases the following month. While the model demonstrates a relationship between temperature, precipitation, and number of reported cases, it does not address if the peak of reported cases has shifted over time from 1999 to 2025.
 
-### Predict Year and Month Trends from 1999 to 2025
-
-To determine year and month reported disease case trends, the model is used to create a column of predicted number of reported cases along with the original observed reported case data. The months with the highest observed and predicted counts of reported cases for each year are summarized in a table:
-```{r}
-#| label: month-and-year-trends
-
-# Create predictions using westnile data to show year and month trends
-westnile_predictions <- westnile_lag |> 
-    mutate(predicted_cases = predict(
-        westnile_nb_glm_int,
-        newdata = westnile_lag,
-        type = 'response'
-    ))
-
-# Month with highest predicted cases per year
-est_peak_cases_summary <- westnile_predictions |> 
-    slice_max(order_by = predicted_cases, n = 1, by = Year) |> 
-    mutate(Month = factor(Month, levels = month.abb))
-
-# Month with highest reported cases per year
-true_peak_cases_summary <- westnile_predictions|> 
-    slice_max(order_by = `Reported Cases`, n = 1, by = Year) |>  
-    mutate(Month = factor(Month, levels = month.abb))
-
-# Create table showing estimated and observed peak month
-est_peak_cases_summary$`Estimated Peak Month` <- est_peak_cases_summary$Month
-true_peak_cases_summary$`Observed Peak Month` <- true_peak_cases_summary$Month
-
-peak_month_obs_and_est <- true_peak_cases_summary |> 
-    inner_join(est_peak_cases_summary, join_by(Year)) |> 
-    select(Year, `Observed Peak Month`, `Estimated Peak Month`)
-
-peak_month_obs_and_est |> 
-    gt()
-```
-
-The observed peaks in West Nile virus cases are in September and August. The model predicts August as the peak for most years, summarized below: 
-
-```{r}
-#| label: peak-months-summary
-
-obs_sept_peak <- sum(peak_month_obs_and_est$`Observed Peak Month` == "Sep")/length(peak_month_obs_and_est$`Observed Peak Month`)
-
-obs_aug_peak <- sum(peak_month_obs_and_est$`Observed Peak Month` == "Aug")/length(peak_month_obs_and_est$`Observed Peak Month`)
-
-est_sep_peak <- sum(peak_month_obs_and_est$`Estimated Peak Month` == "Sep")/length(peak_month_obs_and_est$`Estimated Peak Month`)
-
-est_aug_peak <- sum(peak_month_obs_and_est$`Estimated Peak Month` == "Aug")/length(peak_month_obs_and_est$`Estimated Peak Month`)
-
-peak_case_months <- tibble(
-    Month = c("August", "September"),
-    `Proportion Observed Peak` = c(round(obs_aug_peak, digits = 2), round(obs_sept_peak, digits = 2)),
-    `Proportion Estimated Peak` = c(round(est_aug_peak, digits = 2), round(est_sep_peak, digits = 2))
-)
-
-peak_case_months |> 
-    gt()
-```
-
-Overall, the model predicts that the peak in the reported number of cases was expected to occur in August most years, while the observed data shows that the peak occurred in September for about 11% of years. This shows that for some years, the model predicts an earlier peak in reported cases.
 
 ## Discussion
 

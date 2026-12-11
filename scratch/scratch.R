@@ -283,6 +283,60 @@ coef_table |>
 # Plot interaction, similar to existing plot. Note lack of significance for precipitation
 # Include a curve showing relationship only, no precipitation. 
 
+
+# Prediction grid for westnile interactive negative binomial model temp and precip relationship
+predict_cases <- expand.grid(
+  centered_prev_mnth_avg_temp_f = seq(
+    min(westnile_lag$centered_prev_mnth_avg_temp_f, na.rm = TRUE),
+    max(westnile_lag$centered_prev_mnth_avg_temp_f, na.rm = TRUE),
+    length.out = 101
+  ),
+  centered_prev_mnth_avg_precip_in = seq(
+    min(westnile_lag$centered_prev_mnth_avg_precip_in, na.rm = TRUE),
+    max(westnile_lag$centered_prev_mnth_avg_precip_in, na.rm = TRUE),
+    length.out = 101
+  ),
+  Month = as.factor("Aug"), # Set month to typical peak case month
+  Year = as.factor(2012) # Set year to year in the middle of year range
+)
+
+# Predict estimated count of reported cases
+predict_cases$estimated_count <- predict(
+  westnile_nb_glm_int_month_yr,
+  newdata = predict_cases,
+  type = "response"
+)
+
+# Organize results into bins of high, moderate, and low precipitation
+predict_cases <- predict_cases |> 
+    mutate(precip_bin = case_when(
+    centered_prev_mnth_avg_precip_in >= min(centered_prev_mnth_avg_precip_in) & centered_prev_mnth_avg_precip_in < -0.16 ~ "Lower than Average (0.96 to 2.4 in)",
+    centered_prev_mnth_avg_precip_in >= -0.16 & centered_prev_mnth_avg_precip_in < 0.04 ~ "Average (~ 2.5 in)",
+    centered_prev_mnth_avg_precip_in >= 0.04 & centered_prev_mnth_avg_precip_in <= max(centered_prev_mnth_avg_precip_in) ~ "Higher than Average (2.6 to 4.46 in)"
+  ))
+
+# Group data for plotting 
+plot_predictions <- predict_cases |> 
+    group_by(centered_prev_mnth_avg_temp_f, precip_bin) |>
+    summarise(estimated_count = mean(estimated_count), .groups = "drop") |> 
+    mutate(`Previous Month Precipitation` = factor(precip_bin, levels = c("Lower than Average (0.96 to 2.4 in)", "Average (~ 2.5 in)", "Higher than Average (2.6 to 4.46 in)")))
+
+
+# Plot predictions
+ggplot(plot_predictions, aes(x = centered_prev_mnth_avg_temp_f, y = estimated_count)) +
+    geom_point(aes(x = centered_prev_mnth_avg_temp_f, y = `Reported Cases`), data = westnile_lag, na.rm = TRUE) +
+    geom_line(aes(color = `Previous Month Precipitation`)) + 
+  scale_x_continuous(breaks = c(-20, -10, 0, 10, 20), labels = c(33.7, 43.7, 53.7, 63.7, 73.7)) +
+    labs(title = 'Relationship Between Temperature, Precipitation, and West Nile Virus Cases', 
+      x = 'Previous Month Average Temperature, °F', 
+      y = 'Reported West Nile Cases')
+
+
+
+
+
+
+
 # Plot Seasonality: Expected cases across all 12 months for select years, arrange plots together
 
 # Plot Annual Trend: Expected (month) cases from 1999 to 2025. Do for every month and arrange plots together by season (winter, spring, summer, fall)

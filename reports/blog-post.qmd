@@ -25,37 +25,29 @@ Mosquitoes are ectothermic and rely on water sources to complete their developme
 
 ![Westnile Causal Diagram](../figs/westnile_dag.png)
 
-+--------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Variable                             | Relationship Description                                                                                                                                                                                                                                                                                                     |
-+======================================+==============================================================================================================================================================================================================================================================================================================================+
-| Temperature                          | Mosquitoes are ectothermic. Warmer weather accelerates their development, which increases the number of mosquitoes that are available to vector West Nile Virus to birds and humans.                                                                                                                                         |
-+--------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Water Availability                   | Mosquitoes require water to complete their egg, larva, and pupa stages. Available water allows mosquitoes to complete their life cycle, build a population, and transmit West Nile Virus to birds and humans.                                                                                                                |
-+--------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Climate Change                       | Climate change impacts temperature and water availability (precipitation) over time.                                                                                                                                                                                                                                         |
-+--------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Mosquitoes                           | For mosquitoes to complete their life cycle, the temperature needs to be high enough and water needs to be available. Mosquitoes that carry West Nile Virus (WNV) can transmit it to birds and humans. Mosquitoes need to contract West Nile Virus from a WNV positive bird then feed on a human to transmit WNV to a human. |
-+--------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| West Nile Virus + Bird Hosts         | Birds are a primary host for West Nile Virus. The primary way for mosquitoes to contract WNV is by feeding on a WNV positive bird. A WNV positive mosquito can transmit WNV to additional birds.                                                                                                                             |
-+--------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Disease Awareness                    | Disease awareness impacts mosquito populations and the number of West Nile Virus human disease cases reported. Mosquito control districts may tailor their control programs based on disease presence. Healthcare providers may be more likely to test for WNV when they are aware that it is present in an area.            |
-+--------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| West Nile Virus Human Cases Reported | The number of human West Nile Virus cases that are reported depends on WNV positive mosquitoes being present in the environment and awareness of the disease. Mild WNV symptoms can be similar to other illnesses.                                                                                                           |
-+--------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+| Variable  | Relationship Description |
+|-----|-----|
+| Temperature  | Mosquitoes are ectothermic. Warmer weather accelerates their development, which increases the number of mosquitoes that are available to vector West Nile Virus to birds and humans. |
+| Water Availability | Mosquitoes require water to complete their egg, larva, and pupa stages. Available water allows mosquitoes to complete their life cycle, build a population, and transmit West Nile Virus to birds and humans.  |
+| Season | Time of year impacts temperature, bird breeding, mosquito development, and human outdoor activity.  |
+| Mosquitoes | For mosquitoes to complete their life cycle, the temperature needs to be high enough and water needs to be available. Mosquitoes that carry West Nile Virus (WNV) can transmit it to birds and humans. Mosquitoes need to contract West Nile Virus from a WNV positive bird then feed on a human to transmit WNV to a human. |
+| West Nile Virus + Bird Hosts  | Birds are a primary host for West Nile Virus. The primary way for mosquitoes to contract WNV is by feeding on a WNV positive bird. A WNV positive mosquito can transmit WNV to additional birds.                                                                                                                             |
+| Disease Awareness | Disease awareness impacts mosquito populations and the number of West Nile Virus human disease cases reported. Mosquito control districts may tailor their control programs based on disease presence. Healthcare providers may be more likely to test for WNV when they are aware that it is present in an area. |
+| West Nile Virus Human Cases Reported | The number of human West Nile Virus cases that are reported depends on WNV positive mosquitoes being present in the environment and awareness of the disease. Mild WNV symptoms can be similar to other illnesses.|
 
 ### Relationships Included In the Model
 
 **The following predictors will be included in the model:**
 
-+--------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Variable                                                     | Reasoning                                                                                                                                                                 |
-+==============================================================+===========================================================================================================================================================================+
-| Temperature                                                  | Temperature influences mosquito populations, which impacts the number of West Nile virus positive mosquitoes that are available to vector the disease to humans.          |
-+--------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Water Availability (simplified in the data as precipitation) | Water availability also influences mosquito populations and impacts the number of West Nile virus positive mosquitoes that are available to vector the disease to humans. |
-+--------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
-According to the causal diagram, climate change is a confounder and should be accounted for in the statistical model. Including both temperature and precipitation for each month as predictors is accounting for the influence of climate change.
+| Variable   | Reasoning  |
+|-----|-----|
+| Temperature | Temperature influences mosquito populations, which impacts the number of West Nile virus positive mosquitoes that are available to vector the disease to humans. |
+| Water Availability (simplified in the data as precipitation) | Water availability also influences mosquito populations and impacts the number of West Nile virus positive mosquitoes that are available to vector the disease to humans. |
+| Season (month) | Time of year is a confounder that impacts temperature, bird breeding, mosquito development, and likelyhood of human exposure to West Nile virus. Depending on the month, people are more or less likely to spend time outdoors and potentially become exposed to mosquitoes carrying the virus. |
+| Year | West Nile virus human illness cases were first detected and tracked in the United States beginning in 1999. The disease spread across the United States in the following years and reached continental establishment by 2003. Including year in the model will help to absorb annual differences in reported cases caused by changes in awareness, testing availability, and other unmeasured factors.|
+
 
 ### Relationships Excluded From the Model
 
@@ -64,8 +56,6 @@ According to the causal diagram, climate change is a confounder and should be ac
 +------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Variable               | Reasoning                                                                                                                                                                                                                                                                        |
 +========================+==================================================================================================================================================================================================================================================================================+
-| Climate Change         | Climate change will be accounted for in the model by including temperature and water availability.                                                                                                                                                                               |
-+------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Mosquitoes             | Mosquitoes are mediators along causal paths to West Nile Virus human cases reported (from temperature and water availability). Because this analysis is interested in the total effect, mosquitoes are excluded.                                                                 |
 +------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | West Nile + Bird Hosts | While the number of birds infected with West Nile Virus impacts the number of mosquitoes that will harbor the virus and transmit it to humans, mosquitoes are excluded from the model. This breaks the path from West Nile + bird hosts to West Nile Virus human cases reported. |
@@ -83,6 +73,10 @@ Location was omitted from the causal diagram for this analysis. While each varia
 
 Disease awareness has impacts on mosquito control efforts and the number of cases that are identified as West Nile Virus. Excluding disease awareness as a variable may bias results to appear less impactful during years when disease awareness is lower.
 
+**Precipitation:**
+
+Average precipitation across the contiguous United States acts as a rough simplification for aquatic habitat availability for mosquito eggs, larvae, and pupae in this analysis. Depending on the region, in some cases drought may increase the availability of stagnant water suitable for mosquito development. 
+
 ### Hypotheses
 
 Null hypothesis: There is no relationship between temperature and precipitation and the number of reported West Nile Virus human disease cases per month.
@@ -91,7 +85,7 @@ Alternative hypothesis: There is a relationship between temperature and precipit
 
 ## Data and Methods
 
-**The following data sources were used in this analysis:**
+**The following data sources are used in this analysis:**
 
 +-----------------------------------------------------------------------+-----------------------------------------------------------+------------------------------------------------------------------------------------+--------------------------+
 | Data                                                                  | Source                                                    | Variable(s)                                                                        | Date Range               |
@@ -342,6 +336,31 @@ westnile_lag <- westnile |>
 
 The response variable in this analysis is the number of reported West Nile virus human disease cases per month. Because the response variable is nonnegative count data that includes zeroes, two models were considered when developing this analysis: Poisson regression and negative binomial regression.
 
+### Prepare Data for Modeling
+
+Before modeling, the previous month's average temperature and precipitation data will be centered on their means and the year variable will be converted to a factor.
+
+- **Centering predictors:** Centering the previous month's average temperature and precipitation on their means will make their effects more clearly interpretable later in the analysis. Without centering the predictors, their effects would be compared to 0 degrees Fahrenheit and 0 inches of precipitation baselines.
+
+- **Treating year as a factor:** Modeling year as a continuous variable would fit a linear slope across all years from 1999 to 2025, which assumes a constant effect on reported cases. Factorizing year treats year as a categorical variable, which will help to absorb annual differences in reported cases caused by changes in awareness, testing availability, and other unmeasured factors. Month is also a categorical variable (months are already stored as factors). 
+
+```{r}
+#| label: prepare-model-data
+
+# Update Year to factor
+westnile_lag$Year <- as.factor(westnile_lag$Year)
+
+# Center temperature and precipitation predictors
+
+westnile_lag$centered_prev_mnth_avg_temp_f <- westnile_lag$prev_month_avg_temp_f - mean(westnile_lag$prev_month_avg_temp_f, na.rm = TRUE)
+
+westnile_lag$centered_prev_mnth_avg_precip_in <-westnile_lag$prev_month_avg_precip_in - mean(westnile_lag$prev_month_avg_precip_in, na.rm = TRUE)
+
+print(paste("The mean previous month average temperature is", round(mean(westnile_lag$prev_month_avg_temp_f, na.rm = TRUE), digits = 2),"degrees Fahrenheit"))
+print(paste("The mean previous month average precipitation is", round(mean(westnile_lag$prev_month_avg_precip_in, na.rm = TRUE), digits = 2),"inches"))
+
+```
+
 ### Justification for Negative Binomial Regression Model
 
 First, the model needs to be checked for overdispersion to determine if a Poisson or negative binomial regression model would be a better fit:
@@ -350,7 +369,7 @@ First, the model needs to be checked for overdispersion to determine if a Poisso
 #| label: overdispersion-check
 
 # Fit westnile data to poisson regression model
-westnile_poisson <- glm(`Reported Cases` ~ prev_month_avg_temp_f + prev_month_avg_precip_in, family = poisson(link = 'log'), data = westnile_lag)
+westnile_poisson <- glm(`Reported Cases` ~ centered_prev_mnth_avg_temp_f + centered_prev_mnth_avg_precip_in + Month + Year, family = poisson(link = 'log'), data = westnile_lag)
 
 # Check for overdispersion
 performance::check_overdispersion(westnile_poisson)
@@ -362,12 +381,12 @@ The data exhibits overdispersion. A negative binomial regression model will be m
 
 For the purposes of this analysis, we are interested in how temperature and precipitation impact the number of reported West Nile virus cases through their effects on mosquito development.
 
-Mosquitoes require both warm weather and water to complete their life cycle. Let's compare an additive model to an interactive model for this analysis:
+Mosquitoes require both warm weather and water to complete their life cycle. First, let's compare an additive model to an interactive model for this analysis, excluding month and year for now (to clearly discern the effect of the interactive term):
 
 | Additive | Interactive|
 |-----|-----|
-| `Reported Cases ~ prev_month_avg_temp_f + prev_month_avg_precip_in`                                                                       | `Reported Cases ~ prev_month_avg_temp_f * prev_month_avg_precip_in`                                                                         |
-| The number of a month's reported cases is influenced by the previous month's average temperature and average precipitation independently. | The number of a month's reported cases depends on the effect of both average temperature and average precipitation from the previous month. |
+| `Reported Cases ~ centered_prev_mnth_avg_temp_f + centered_prev_mnth_avg_precip_in`                 | `Reported Cases ~ centered_prev_mnth_avg_temp_f * centered_prev_mnth_avg_precip_in`                                                                         |
+| The number of a month's reported cases is associated with the previous month's average temperature and average precipitation independently. | The number of a month's reported cases depends on the effect of both average temperature and average precipitation from the previous month. |
 
 Since mosquitoes require both warm weather *and* water to complete their life cycle, the interactive model seems most appropriate. Hot and wet weather conditions may cause mosquito populations to spike. Let's compare the additive and interactive models using ANOVA:
 
@@ -375,10 +394,10 @@ Since mosquitoes require both warm weather *and* water to complete their life cy
 #| label: anova
 
 # Additive negative binomial regression model
-westnile_nb_glm_add <- MASS::glm.nb(`Reported Cases` ~ prev_month_avg_temp_f + prev_month_avg_precip_in, data = westnile_lag)
+westnile_nb_glm_add <- MASS::glm.nb(`Reported Cases` ~ centered_prev_mnth_avg_temp_f + centered_prev_mnth_avg_precip_in, data = westnile_lag)
 
 # Interactive negative binomial regression model
-westnile_nb_glm_int <- MASS::glm.nb(`Reported Cases` ~ prev_month_avg_temp_f * prev_month_avg_precip_in, data = westnile_lag)
+westnile_nb_glm_int <- MASS::glm.nb(`Reported Cases` ~ centered_prev_mnth_avg_temp_f * centered_prev_mnth_avg_precip_in, data = westnile_lag)
 
 # Compare additive and interactive
 compare_models <- anova(westnile_nb_glm_add, westnile_nb_glm_int)
@@ -391,60 +410,129 @@ print(paste("The ANOVA p-value is: ", p_val))
 
 Our p-value after using the ANOVA method to compare the additive and interactive negative binomial regression models is < 0.05, indicating that the interaction between the previous month average temperature and previous month average precipitation variables is statistically significant. We will proceed with the interactive model.
 
+**Including Month and Year in the Model**
+
+Including month and year as predictors in the model spends several degrees of freedom, however reveiw of the variable relationships suggested that month and year should be included in the model to account for seasonality (month) and year-to-year changes (year). Let’s use ANOVA to determine whether the data supports including month and year in the model: 
+
+```{r}
+#| label: anova-2
+
+# Interactive negative binomial regression model with month and year
+westnile_nb_glm_int_month_yr <- MASS::glm.nb(`Reported Cases` ~ centered_prev_mnth_avg_temp_f * centered_prev_mnth_avg_precip_in + Month + Year, data = westnile_lag)
+
+compare_month_yr <- anova(westnile_nb_glm_int, westnile_nb_glm_int_month_yr)
+
+# Extract p-value
+p_val <- compare_month_yr$`Pr(Chi)`[2]
+
+print(paste("The ANOVA p-value is: ", p_val))
+```
+
+Our p-value after using the ANOVA method to compare the simple interactive model to the interactive model including month and year is < 0.05. Spending additional degrees of freedom to include month and year is worth it, because there is evidence that month and year have an effect on the reported number of cases. We will proceed with the interactive model that includes month and year.
+
 ### Interactive Model Notation and Interpretation
 
 
 **Statistical notation:**
 $$
-\begin{aligned}
+\begin{align*}
 \text{Reported Cases} &\sim \text{Negative Binomial}(\mu, \theta) \\
-\log(\mu) &= \beta_0 + \beta_1 \text{Previous Month's Avg Temperature} + \beta_2 \text{Previous Month's Avg Precipitation} + \beta_3 \text{(Previous Month's Avg Temperature)(Previous Month's Avg Precipitation)} \
-\end{aligned}
+\log(\mu) &= \beta_0 + \beta_1\text{Centered Previous Month's Avg Temperature} + \beta_2\text{Centered Previous Month's Avg Precipitation} \\
+&\quad + \beta_3(\text{Centered Previous Month's Avg Temperature})(\text{Centered Previous Month's Avg Precipitation}) \\
+&\quad + \sum_{m=\text{Feb}}^{\text{Dec}} \beta_m\text{Month}_m + \sum_{y=2000}^{2025} \beta_y\text{Year}_y
+\end{align*}
 $$
 
 Where $\theta$ is the dispersion parameter.
 
 | beta | Interpretation |
 |-----|-----|
-| beta_0 |Expected log count of cases when previous month's average temperature and precipitation are equal to zero. For expected number of cases, exponentiate beta_0.|
-|beta_1| Change in log count for each one degree Fahrenheit increase in previous month's average temperature when precipitation is zero inches. |
-|beta_2| Change in log count for each one inch increate in previous month's average precipitation when temperature is zero degrees Fahrenheit.    |
+| beta_0 |Expected log count of cases when previous month's average temperature and precipitation are equal to their means. For expected number of cases, exponentiate beta_0.|
+|beta_1| Change in log count for each one degree Fahrenheit increase in previous month's average temperature when precipitation is equal to its mean (inches). |
+|beta_2| Change in log count for each one inch increate in previous month's average precipitation when temperature is equal to its mean (degrees Fahrenheit).    |
 |beta_3| How much the previous month's average temperature slope changes for every one inch increase in precipitation.    |
+|beta_m| A given month's expected difference in log count of cases compared to January (reference level), holding year constant, and holding the previous month's average temperature and precipitation equal to their means.    |
+|beta_y| A given year's expected difference in log count of cases compared to 1999 (reference level), holding month constant, and holding the previous month's average temperature and precipitation equal to their means. |
 
 **Notation in R:**
 
-`glm.nb(Reported Cases ~ prev_month_avg_temp_f * prev_month_avg_precip_in, data = westnile_lag)`
+`glm.nb(Reported Cases ~ centered_prev_mnth_avg_temp_f * centered_prev_mnth_avg_precip_in + Month + Year, data = westnile_lag)`
 
 ### Model Summary
 
+**Model Summary:**
 ```{r}
 #| label: model-summary
 
 # Interactive model summary
-print(summary(westnile_nb_glm_int))
+print(summary(westnile_nb_glm_int_month_yr))
 ```
+
+**95% Confidence Intervals:**
+
+```{r}
+#| label: CI
+print(confint(westnile_nb_glm_int_month_yr))
+```
+
+The 95% confidence intervals for each of the coefficients provides a likely range of values that may contain the true population parameter for each coefficient based on the available data. If we were to collect new samples 100 times, repeat the analysis, and calculate 95% confidence intervals, we would expect the true population parameter to be captured in 95 of those confidence intervals.
 
 **Based on the model's summary, we can conclude the following:**
 
-| Coefficient | p-value | Interpretation |
-|------|------|------|
-| Previous Month's Avg Temp (F) |  < 0.05    | We can conclude that there is evidence that the previous month's average temperature has an effect on the count of reported West Nile virus cases.    |
-| Previous Month's Avg Precip (in)   |  < 0.05  |We can conclude that there is evidence that the previous month's average precipitation has an effect on the count of reported West Nile virus cases.    |
-| (Previous Month's Avg Temp F)(Previous Month's Avg Precip in)  | < 0.05 | We can conclude that there is evidence that the previous month's average temperature slope changes depending on the previous month's average precipitation.  |
+| Coefficient | p-value | 95% Confidence Interval (log count scale) |Interpretation |
+|------|------|------|------|
+| Centered Previous Month's Avg Temp (F) |  0.07    | (-0.0061, 0.092)   | Based on the available data, there is not enough evidence to conclude that the previous month's average temperature has an effect on the count of reported West Nile virus cases *at the 5% level*. The p-value *does* indicate significance at the 10% level.|
+| Centered Previous Month's Avg Precip (in)   |  0.22 | (-0.29, 0.068) | Based on the available data, there is not enough evidence to conclude that the previous month’s average precipitation has an effect on the count of reported West Nile virus cases. |
+| (Centered Previous Month's Avg Temp F)(Centered Previous Month's Avg Precip in)  | 0.48 | (-0.19, 0.0090)  | Based on the available data, the relationship between the previous month's average temperature slope and the previous month's precipitation is not statistically significant. |
+| Month: February, March, April  | > 0.05 | February: (-0.95, 0.31), March: (-0.53, 0.60), April: (-0.42, 0.90)| There is not evidence to support statisically significant differences in the log counts of cases during these months compared to January (reference month), holding year constant, and holding the previous month's average temperature and precipitation equal to their means.|
+| Month: May, June, July, August, September, October, November, December  | < 0.05 | May: (0.38, 2.3), June: (1.3, 4.0), July: (2.3, 5.9), August: (3.0, 7.0), September: (2.7, 6.5), October: (1.6, 4.8), November: (0.87, 3.0), December: (0.26, 1.5) | There is evidence to support statisically significant differences in the log counts of cases during these months compared to January (reference month), holding year constant, and holding the previous month's average temperature and precipitation equal to their means. |
+| Year: 2000 | 0.047 | (-1.7, -0.069) | There is evidence to support a statistically significant difference in the log count of cases during 2000 compared to 1999 (reference month), holding month constant, and holding the previous month's average temperature and precipitation equal to their means. |
+| Year: 2001 | 0.17 | (-0.20, 1.3) | There is not evidence to support a statistically significant difference in the log count of cases during 2001 compared to 1999 (reference month), holding month constant, and holding the previous month's average temperature and precipitation equal to their means. |
+| Year: 2002 through 2025 | < 0.001 | 2002: (3.4, 4.7) ... 2025: (3.5, 4.8)| There is evidence to support statistically significant differences in the log counts of cases from 2002 to 2025 compared to 1999 (reference month), holding month constant, and holding the previous month's average temperature and precipitation equal to their means. |
 
 The coefficients from the negative binomial regression model are on the log count scale. To get the estimated effect, we need to exponentiate the coefficients:
 ```{r}
 #| label: coefficients-exp
 
+# Assign exponentiated coefficient values and CI values
+coef_exp <- exp(coef(westnile_nb_glm_int_month_yr))
+ci_lower_bound_exp <- exp(confint(westnile_nb_glm_int_month_yr)[, "2.5 %"])
+ci_upper_bound_exp <- exp(confint(westnile_nb_glm_int_month_yr)[, "97.5 %"])
+
+# Create coefficients table for each model coefficient
 coef_table <- tibble(
-    Coefficients = c("Intercept", "Previous Month's Avg Temp F", "Previous Month's Avg Precip in", "(Previous Month's Avg Temp F)(Previous Month's Avg Precip in)"),
-    Exponentiated = c(exp(coef(westnile_nb_glm_int))[[1]],
-    exp(coef(westnile_nb_glm_int))[[2]], exp(coef(westnile_nb_glm_int))[[3]],
-    exp(coef(westnile_nb_glm_int))[[4]])
+  Coefficients = c(
+    "(Intercept)",
+    "Centered Previous Month's Avg Temp (F)",
+    "Centered Previous Month's Avg Precip (in)",
+    "Centered Previous Month's Avg Temp (F) * Centered Previous Month's Avg Precip (in)",
+    "Month: Feb", "Month: Mar", "Month: Apr", "Month: May", "Month: Jun",
+    "Month: Jul", "Month: Aug", "Month: Sep", "Month: Oct", "Month: Nov", "Month: Dec",
+    paste0("Year: ", 2000:2025)
+  ),
+  Exponentiated = c(
+    coef_exp[1:3],
+    coef_exp[41],
+    coef_exp[4:40]
+  ),
+  `95% Confidence Interval, Lower Bound` = c(
+    ci_lower_bound_exp[1:3],
+    ci_lower_bound_exp[41],
+    ci_lower_bound_exp[4:40]
+  ),
+  `95% Confidence Interval, Upper Bound` = c(
+    ci_upper_bound_exp[1:3],
+    ci_upper_bound_exp[41],
+    ci_upper_bound_exp[4:40]
+  )
 )
 
 coef_table |> 
-   gt()
+   gt() |> 
+  fmt_number(
+    columns = where(is.numeric), # Round numbers to two decimal places
+    decimals = 2
+  )
 ```
 
 For every one degree Fahrenheit increase in the previous month's average temperature, we can expect an *increase* in count of West Nile virus cases of approximately 10% (when precipitation is zero inches).
@@ -455,28 +543,33 @@ For every one inch increase in the previous month's average precipitation, the t
 
 ## Results
 
-To show the relationship between number of reported cases per month and previous month's temp and precipitation, the model predictions are visualized against the observed counts of reported cases:
+**Plot Relationship Between Temperature, Precipitation, and West Nile Virus Human Disease Cases**
+
+To show the relationship between number of reported cases per month and previous month's temperature and precipitation, the model predictions are visualized against the observed counts of reported cases. As indicated in the model summary, it is important to note that there was not enough evidence to conclude that there was a relationship between the previous month's average temperature slope and the previous month's precipitation. There also was not enough evidence to conclude that the previous month's average precipitation has an effect on the count of reported cases. The following plot is for model visualization purposes only. Interpretation of results based on this visualization should be done with caution.
+
+For the prediction grid, the month is set to August (month associated with the highest count of cases compared to January reference month, based on the model summary) and the year is set to 2012 (in the middle of 1999 to 2025 year range):
 
 ```{r}
 #| label: plot-predictions
-
-# Prediction grid for westnile interactive negative binomial model
+# Prediction grid for westnile interactive negative binomial model temp and precip relationship
 predict_cases <- expand.grid(
-  prev_month_avg_temp_f = seq(
-    min(westnile_lag$prev_month_avg_temp_f, na.rm = TRUE),
-    max(westnile_lag$prev_month_avg_temp_f, na.rm = TRUE),
+  centered_prev_mnth_avg_temp_f = seq(
+    min(westnile_lag$centered_prev_mnth_avg_temp_f, na.rm = TRUE),
+    max(westnile_lag$centered_prev_mnth_avg_temp_f, na.rm = TRUE),
     length.out = 101
   ),
-  prev_month_avg_precip_in = seq(
-    min(westnile_lag$prev_month_avg_precip_in, na.rm = TRUE),
-    max(westnile_lag$prev_month_avg_precip_in, na.rm = TRUE),
+  centered_prev_mnth_avg_precip_in = seq(
+    min(westnile_lag$centered_prev_mnth_avg_precip_in, na.rm = TRUE),
+    max(westnile_lag$centered_prev_mnth_avg_precip_in, na.rm = TRUE),
     length.out = 101
-  )
+  ),
+  Month = as.factor("Aug"), # Set month to typical peak case month
+  Year = as.factor(2012) # Set year to year in the middle of year range
 )
 
 # Predict estimated count of reported cases
 predict_cases$estimated_count <- predict(
-  westnile_nb_glm_int,
+  westnile_nb_glm_int_month_yr,
   newdata = predict_cases,
   type = "response"
 )
@@ -484,87 +577,37 @@ predict_cases$estimated_count <- predict(
 # Organize results into bins of high, moderate, and low precipitation
 predict_cases <- predict_cases |> 
     mutate(precip_bin = case_when(
-    prev_month_avg_precip_in >= min(prev_month_avg_precip_in) & prev_month_avg_precip_in < 2.0 ~ "Low (0.9 - 1.99 in)",
-    prev_month_avg_precip_in >= 2.0 & prev_month_avg_precip_in < 3.5 ~ "Moderate (2.0 - 3.49 in)",
-    prev_month_avg_precip_in >= 3.5 & prev_month_avg_precip_in <= max(prev_month_avg_precip_in) ~ "High (3.5 - 4.47 in)"
+    centered_prev_mnth_avg_precip_in >= min(centered_prev_mnth_avg_precip_in) & centered_prev_mnth_avg_precip_in < -0.16 ~ "Lower than Average (0.96 to 2.4 in)",
+    centered_prev_mnth_avg_precip_in >= -0.16 & centered_prev_mnth_avg_precip_in < 0.04 ~ "Average (~ 2.5 in)",
+    centered_prev_mnth_avg_precip_in >= 0.04 & centered_prev_mnth_avg_precip_in <= max(centered_prev_mnth_avg_precip_in) ~ "Higher than Average (2.6 to 4.46 in)"
   ))
 
 # Group data for plotting 
 plot_predictions <- predict_cases |> 
-    group_by(prev_month_avg_temp_f, precip_bin) |>
+    group_by(centered_prev_mnth_avg_temp_f, precip_bin) |>
     summarise(estimated_count = mean(estimated_count), .groups = "drop") |> 
-    mutate(`Previous Month Precipitation` = factor(precip_bin, levels = c("High (3.5 - 4.47 in)", "Moderate (2.0 - 3.49 in)", "Low (0.9 - 1.99 in)")))
+    mutate(`Previous Month Average Precipitation` = factor(precip_bin, levels = c("Lower than Average (0.96 to 2.4 in)", "Average (~ 2.5 in)", "Higher than Average (2.6 to 4.46 in)")))
+
 
 # Plot predictions
-ggplot(plot_predictions, aes(x = prev_month_avg_temp_f, y = estimated_count)) +
-    geom_point(aes(x = prev_month_avg_temp_f, y = `Reported Cases`), data = westnile_lag, na.rm = TRUE) +
-    geom_line(aes(color = `Previous Month Precipitation`)) + 
-    labs(x = 'Previous Month Avg Temp, Degrees F',
-         y = 'Reported West Nile Cases')
+ggplot(plot_predictions, aes(x = centered_prev_mnth_avg_temp_f, y = estimated_count)) +
+    geom_point(aes(x = centered_prev_mnth_avg_temp_f, y = `Reported Cases`), data = westnile_lag, na.rm = TRUE) +
+    geom_line(aes(color = `Previous Month Average Precipitation`)) + 
+  scale_x_continuous(breaks = c(-20, -10, 0, 10, 20), labels = c(33.7, 43.7, 53.7, 63.7, 73.7)) +
+    labs(title = 'Relationship Between Temperature, Precipitation, and West Nile Virus Cases', 
+      x = 'Previous Month Average Temperature, °F', 
+      y = 'Reported West Nile Cases')
 ```
 
-The model demonstrates that higher precipiation and higher average temperatures in the previous month are associated with higher counts of reported West Nile virus cases the following month. While the model demonstrates a relationship between temperature, precipitation, and number of reported cases, it does not address if the peak of reported cases has shifted over time from 1999 to 2025.
+Based on the p-value in our model summary for the Centered Previous Month's Average Temperature coefficient, there was evidence to conclude that the previous month's average temperature has an effect on the count of reported West Nile virus cases *at the 10% level*. This marginally signficant relationship between the previous month's average temperature and the reported number of West Nile virus cases is visualized in the above plot with the *Average (~ 2.5 in)* previous month precipitation line. For every 1 degree Fahrenheit increase in the previous month's average temperature (at average precipitation), the expected number of West Nile virus cases is expected to increase by approximately 4% when month and year are held constant.  
 
-### Predict Year and Month Trends from 1999 to 2025
 
-To determine year and month reported disease case trends, the model is used to create a column of predicted number of reported cases along with the original observed reported case data. The months with the highest observed and predicted counts of reported cases for each year are summarized in a table:
-```{r}
-#| label: month-and-year-trends
+**Plot Seasonality of West Nile Virues Human Disease Cases**
 
-# Create predictions using westnile data to show year and month trends
-westnile_predictions <- westnile_lag |> 
-    mutate(predicted_cases = predict(
-        westnile_nb_glm_int,
-        newdata = westnile_lag,
-        type = 'response'
-    ))
 
-# Month with highest predicted cases per year
-est_peak_cases_summary <- westnile_predictions |> 
-    slice_max(order_by = predicted_cases, n = 1, by = Year) |> 
-    mutate(Month = factor(Month, levels = month.abb))
+**Plot Annual West Nile Virus Human Disease Case Trends**
 
-# Month with highest reported cases per year
-true_peak_cases_summary <- westnile_predictions|> 
-    slice_max(order_by = `Reported Cases`, n = 1, by = Year) |>  
-    mutate(Month = factor(Month, levels = month.abb))
 
-# Create table showing estimated and observed peak month
-est_peak_cases_summary$`Estimated Peak Month` <- est_peak_cases_summary$Month
-true_peak_cases_summary$`Observed Peak Month` <- true_peak_cases_summary$Month
-
-peak_month_obs_and_est <- true_peak_cases_summary |> 
-    inner_join(est_peak_cases_summary, join_by(Year)) |> 
-    select(Year, `Observed Peak Month`, `Estimated Peak Month`)
-
-peak_month_obs_and_est |> 
-    gt()
-```
-
-The observed peaks in West Nile virus cases are in September and August. The model predicts August as the peak for most years, summarized below: 
-
-```{r}
-#| label: peak-months-summary
-
-obs_sept_peak <- sum(peak_month_obs_and_est$`Observed Peak Month` == "Sep")/length(peak_month_obs_and_est$`Observed Peak Month`)
-
-obs_aug_peak <- sum(peak_month_obs_and_est$`Observed Peak Month` == "Aug")/length(peak_month_obs_and_est$`Observed Peak Month`)
-
-est_sep_peak <- sum(peak_month_obs_and_est$`Estimated Peak Month` == "Sep")/length(peak_month_obs_and_est$`Estimated Peak Month`)
-
-est_aug_peak <- sum(peak_month_obs_and_est$`Estimated Peak Month` == "Aug")/length(peak_month_obs_and_est$`Estimated Peak Month`)
-
-peak_case_months <- tibble(
-    Month = c("August", "September"),
-    `Proportion Observed Peak` = c(round(obs_aug_peak, digits = 2), round(obs_sept_peak, digits = 2)),
-    `Proportion Estimated Peak` = c(round(est_aug_peak, digits = 2), round(est_sep_peak, digits = 2))
-)
-
-peak_case_months |> 
-    gt()
-```
-
-Overall, the model predicts that the peak in the reported number of cases was expected to occur in August most years, while the observed data shows that the peak occurred in September for about 11% of years. This shows that for some years, the model predicts an earlier peak in reported cases.
 
 ## Discussion
 

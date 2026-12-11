@@ -171,8 +171,8 @@ window.Quarto = {
 </div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 10%">
-<col style="width: 89%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -190,8 +190,8 @@ window.Quarto = {
 <td>Mosquitoes require water to complete their egg, larva, and pupa stages. Available water allows mosquitoes to complete their life cycle, build a population, and transmit West Nile Virus to birds and humans.</td>
 </tr>
 <tr class="odd">
-<td>Climate Change</td>
-<td>Climate change impacts temperature and water availability (precipitation) over time.</td>
+<td>Season</td>
+<td>Time of year impacts temperature, bird breeding, mosquito development, and human outdoor activity.</td>
 </tr>
 <tr class="even">
 <td>Mosquitoes</td>
@@ -216,8 +216,8 @@ window.Quarto = {
 <p><strong>The following predictors will be included in the model:</strong></p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 26%">
-<col style="width: 73%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -234,9 +234,16 @@ window.Quarto = {
 <td>Water Availability (simplified in the data as precipitation)</td>
 <td>Water availability also influences mosquito populations and impacts the number of West Nile virus positive mosquitoes that are available to vector the disease to humans.</td>
 </tr>
+<tr class="odd">
+<td>Season (month)</td>
+<td>Time of year is a confounder that impacts temperature, bird breeding, mosquito development, and likelyhood of human exposure to West Nile virus. Depending on the month, people are more or less likely to spend time outdoors and potentially become exposed to mosquitoes carrying the virus.</td>
+</tr>
+<tr class="even">
+<td>Year</td>
+<td>West Nile virus human illness cases were first detected and tracked in the United States beginning in 1999. The disease spread across the United States in the following years and reached continental establishment by 2003. Including year in the model will help to absorb annual differences in reported cases caused by changes in awareness, testing availability, and other unmeasured factors.</td>
+</tr>
 </tbody>
 </table>
-<p>According to the causal diagram, climate change is a confounder and should be accounted for in the statistical model. Including both temperature and precipitation for each month as predictors is accounting for the influence of climate change.</p>
 </section>
 <section id="relationships-excluded-from-the-model" class="level3">
 <h3 class="anchored" data-anchor-id="relationships-excluded-from-the-model">Relationships Excluded From the Model</h3>
@@ -254,18 +261,14 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td>Climate Change</td>
-<td>Climate change will be accounted for in the model by including temperature and water availability.</td>
-</tr>
-<tr class="even">
 <td>Mosquitoes</td>
 <td>Mosquitoes are mediators along causal paths to West Nile Virus human cases reported (from temperature and water availability). Because this analysis is interested in the total effect, mosquitoes are excluded.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>West Nile + Bird Hosts</td>
 <td>While the number of birds infected with West Nile Virus impacts the number of mosquitoes that will harbor the virus and transmit it to humans, mosquitoes are excluded from the model. This breaks the path from West Nile + bird hosts to West Nile Virus human cases reported.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Disease Awareness</td>
 <td>While disease awareness is a confounder according to the causal diagram, it is challenging to quantify and will be excluded from the model.</td>
 </tr>
@@ -278,6 +281,8 @@ window.Quarto = {
 <p>Location was omitted from the causal diagram for this analysis. While each variable in the causal diagram is impacted by location and habitat availability, it is not possible to account for different locations within the United States using the available data. The available data covers the entire United States and does not break out monthly reported cases by state or region. Additionally, the species of mosquitoes that are able to vector West Nile Virus and the species of birds that are hosts for West Nile Virus are widespread throughout the United States and are not limited to only certain locations.</p>
 <p><strong>Disease Awareness:</strong></p>
 <p>Disease awareness has impacts on mosquito control efforts and the number of cases that are identified as West Nile Virus. Excluding disease awareness as a variable may bias results to appear less impactful during years when disease awareness is lower.</p>
+<p><strong>Precipitation:</strong></p>
+<p>Average precipitation across the contiguous United States acts as a rough simplification for aquatic habitat availability for mosquito eggs, larvae, and pupae in this analysis. Depending on the region, in some cases drought may increase the availability of stagnant water suitable for mosquito development.</p>
 </section>
 <section id="hypotheses" class="level3">
 <h3 class="anchored" data-anchor-id="hypotheses">Hypotheses</h3>
@@ -287,7 +292,7 @@ window.Quarto = {
 </section>
 <section id="data-and-methods" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-methods">Data and Methods</h2>
-<p><strong>The following data sources were used in this analysis:</strong></p>
+<p><strong>The following data sources are used in this analysis:</strong></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 29%">
@@ -566,24 +571,57 @@ window.Quarto = {
 <section id="statistical-analysis-negative-binomial-regression" class="level2">
 <h2 class="anchored" data-anchor-id="statistical-analysis-negative-binomial-regression">Statistical Analysis: Negative Binomial Regression</h2>
 <p>The response variable in this analysis is the number of reported West Nile virus human disease cases per month. Because the response variable is nonnegative count data that includes zeroes, two models were considered when developing this analysis: Poisson regression and negative binomial regression.</p>
+<section id="prepare-data-for-modeling" class="level3">
+<h3 class="anchored" data-anchor-id="prepare-data-for-modeling">Prepare Data for Modeling</h3>
+<p>Before modeling, the previous month’s average temperature and precipitation data will be centered on their means and the year variable will be converted to a factor.</p>
+<ul>
+<li><p><strong>Centering predictors:</strong> Centering the previous month’s average temperature and precipitation on their means will make their effects more clearly interpretable later in the analysis. Without centering the predictors, their effects would be compared to 0 degrees Fahrenheit and 0 inches of precipitation baselines.</p></li>
+<li><p><strong>Treating year as a factor:</strong> Modeling year as a continuous variable would fit a linear slope across all years from 1999 to 2025, which assumes a constant effect on reported cases. Factorizing year treats year as a categorical variable, which will help to absorb annual differences in reported cases caused by changes in awareness, testing availability, and other unmeasured factors. Month is also a categorical variable (months are already stored as factors).</p></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Update Year to factor</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>westnile_lag<span class="sc">$</span>Year <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(westnile_lag<span class="sc">$</span>Year)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Center temperature and precipitation predictors</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>westnile_lag<span class="sc">$</span>centered_prev_mnth_avg_temp_f <span class="ot">&lt;-</span> westnile_lag<span class="sc">$</span>prev_month_avg_temp_f <span class="sc">-</span> <span class="fu">mean</span>(westnile_lag<span class="sc">$</span>prev_month_avg_temp_f, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>westnile_lag<span class="sc">$</span>centered_prev_mnth_avg_precip_in <span class="ot">&lt;-</span>westnile_lag<span class="sc">$</span>prev_month_avg_precip_in <span class="sc">-</span> <span class="fu">mean</span>(westnile_lag<span class="sc">$</span>prev_month_avg_precip_in, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"The mean previous month average temperature is"</span>, <span class="fu">round</span>(<span class="fu">mean</span>(westnile_lag<span class="sc">$</span>prev_month_avg_temp_f, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digits =</span> <span class="dv">2</span>),<span class="st">"degrees Fahrenheit"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "The mean previous month average temperature is 53.74 degrees Fahrenheit"</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"The mean previous month average precipitation is"</span>, <span class="fu">round</span>(<span class="fu">mean</span>(westnile_lag<span class="sc">$</span>prev_month_avg_precip_in, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digits =</span> <span class="dv">2</span>),<span class="st">"inches"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "The mean previous month average precipitation is 2.56 inches"</code></pre>
+</div>
+</div>
+</section>
 <section id="justification-for-negative-binomial-regression-model" class="level3">
 <h3 class="anchored" data-anchor-id="justification-for-negative-binomial-regression-model">Justification for Negative Binomial Regression Model</h3>
 <p>First, the model needs to be checked for overdispersion to determine if a Poisson or negative binomial regression model would be a better fit:</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit westnile data to poisson regression model</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>westnile_poisson <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span> <span class="sc">~</span> prev_month_avg_temp_f <span class="sc">+</span> prev_month_avg_precip_in, <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">'log'</span>), <span class="at">data =</span> westnile_lag)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Check for overdispersion</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>performance<span class="sc">::</span><span class="fu">check_overdispersion</span>(westnile_poisson)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit westnile data to poisson regression model</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>westnile_poisson <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span> <span class="sc">~</span> centered_prev_mnth_avg_temp_f <span class="sc">+</span> centered_prev_mnth_avg_precip_in <span class="sc">+</span> Month <span class="sc">+</span> Year, <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">'log'</span>), <span class="at">data =</span> westnile_lag)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Check for overdispersion</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>performance<span class="sc">::</span><span class="fu">check_overdispersion</span>(westnile_poisson)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># Overdispersion test
 
-       dispersion ratio =   180.879
-  Pearson's Chi-Squared = 57881.236
-                p-value =   &lt; 0.001</code></pre>
+       dispersion ratio =   24.422
+  Pearson's Chi-Squared = 6911.335
+                p-value =  &lt; 0.001</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Overdispersion detected.</code></pre>
@@ -594,7 +632,7 @@ window.Quarto = {
 <section id="additive-or-interactive-model" class="level3">
 <h3 class="anchored" data-anchor-id="additive-or-interactive-model">Additive or Interactive Model?</h3>
 <p>For the purposes of this analysis, we are interested in how temperature and precipitation impact the number of reported West Nile virus cases through their effects on mosquito development.</p>
-<p>Mosquitoes require both warm weather and water to complete their life cycle. Let’s compare an additive model to an interactive model for this analysis:</p>
+<p>Mosquitoes require both warm weather and water to complete their life cycle. First, let’s compare an additive model to an interactive model for this analysis, excluding month and year for now (to clearly discern the effect of the interactive term):</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -608,8 +646,8 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>Reported Cases ~ prev_month_avg_temp_f + prev_month_avg_precip_in</code></td>
-<td><code>Reported Cases ~ prev_month_avg_temp_f * prev_month_avg_precip_in</code></td>
+<td><code>Reported Cases ~ centered_prev_mnth_avg_temp_f + centered_prev_mnth_avg_precip_in</code></td>
+<td><code>Reported Cases ~ centered_prev_mnth_avg_temp_f * centered_prev_mnth_avg_precip_in</code></td>
 </tr>
 <tr class="even">
 <td>The number of a month’s reported cases is influenced by the previous month’s average temperature and average precipitation independently.</td>
@@ -621,33 +659,55 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Additive negative binomial regression model</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>westnile_nb_glm_add <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">glm.nb</span>(<span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span> <span class="sc">~</span> prev_month_avg_temp_f <span class="sc">+</span> prev_month_avg_precip_in, <span class="at">data =</span> westnile_lag)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Interactive negative binomial regression model</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>westnile_nb_glm_int <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">glm.nb</span>(<span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span> <span class="sc">~</span> prev_month_avg_temp_f <span class="sc">*</span> prev_month_avg_precip_in, <span class="at">data =</span> westnile_lag)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare additive and interactive</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>compare_models <span class="ot">&lt;-</span> <span class="fu">anova</span>(westnile_nb_glm_add, westnile_nb_glm_int)</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract p-value</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>p_val <span class="ot">&lt;-</span> compare_models<span class="sc">$</span><span class="st">`</span><span class="at">Pr(Chi)</span><span class="st">`</span>[<span class="dv">2</span>]</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"The ANOVA p-value is: "</span>, p_val))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Additive negative binomial regression model</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>westnile_nb_glm_add <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">glm.nb</span>(<span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span> <span class="sc">~</span> centered_prev_mnth_avg_temp_f <span class="sc">+</span> centered_prev_mnth_avg_precip_in, <span class="at">data =</span> westnile_lag)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Interactive negative binomial regression model</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>westnile_nb_glm_int <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">glm.nb</span>(<span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span> <span class="sc">~</span> centered_prev_mnth_avg_temp_f <span class="sc">*</span> centered_prev_mnth_avg_precip_in, <span class="at">data =</span> westnile_lag)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare additive and interactive</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>compare_models <span class="ot">&lt;-</span> <span class="fu">anova</span>(westnile_nb_glm_add, westnile_nb_glm_int)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract p-value</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>p_val <span class="ot">&lt;-</span> compare_models<span class="sc">$</span><span class="st">`</span><span class="at">Pr(Chi)</span><span class="st">`</span>[<span class="dv">2</span>]</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"The ANOVA p-value is: "</span>, p_val))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "The ANOVA p-value is:  0.00217982805738537"</code></pre>
+<pre><code>[1] "The ANOVA p-value is:  0.00217982805737238"</code></pre>
 </div>
 </div>
 <p>Our p-value after using the ANOVA method to compare the additive and interactive negative binomial regression models is &lt; 0.05, indicating that the interaction between the previous month average temperature and previous month average precipitation variables is statistically significant. We will proceed with the interactive model.</p>
+<p><strong>Including Month and Year in the Model</strong></p>
+<p>Including month and year as predictors in the model spends several degrees of freedom, however reveiw of the variable relationships suggested that month and year should be included in the model. Let’s use ANOVA to help determine if the choice to add month and year to the model should be supported:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Interactive negative binomial regression model with month and year</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>westnile_nb_glm_int_month_yr <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">glm.nb</span>(<span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span> <span class="sc">~</span> centered_prev_mnth_avg_temp_f <span class="sc">*</span> centered_prev_mnth_avg_precip_in <span class="sc">+</span> Month <span class="sc">+</span> Year, <span class="at">data =</span> westnile_lag)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>compare_month_yr <span class="ot">&lt;-</span> <span class="fu">anova</span>(westnile_nb_glm_int, westnile_nb_glm_int_month_yr)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract p-value</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>p_val <span class="ot">&lt;-</span> compare_month_yr<span class="sc">$</span><span class="st">`</span><span class="at">Pr(Chi)</span><span class="st">`</span>[<span class="dv">2</span>]</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"The ANOVA p-value is: "</span>, p_val))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "The ANOVA p-value is:  0"</code></pre>
+</div>
+</div>
+<p>Our p-value after using the ANOVA method to compare the simple interactive model to the interactive negative binomial regression model including month and year is &lt; 0.05. Spending additional degrees of freedom to include month and year is worth it, because there is evidence that month and year have an effect on the reported number of cases. We will proceed with the interactive model that includes month and year.</p>
 </section>
 <section id="interactive-model-notation-and-interpretation" class="level3">
 <h3 class="anchored" data-anchor-id="interactive-model-notation-and-interpretation">Interactive Model Notation and Interpretation</h3>
 <p><strong>Statistical notation:</strong> <span class="math display">\[
-\begin{aligned}
+\begin{align*}
 \text{Reported Cases} &amp;\sim \text{Negative Binomial}(\mu, \theta) \\
-\log(\mu) &amp;= \beta_0 + \beta_1 \text{Previous Month's Avg Temperature} + \beta_2 \text{Previous Month's Avg Precipitation} + \beta_3 \text{(Previous Month's Avg Temperature)(Previous Month's Avg Precipitation)} \
-\end{aligned}
+\log(\mu) &amp;= \beta_0 + \beta_1\text{Centered Previous Month's Avg Temperature} + \beta_2\text{Centered Previous Month's Avg Precipitation} \\
+&amp;\quad + \beta_3(\text{Centered Previous Month's Avg Temperature})(\text{Centered Previous Month's Avg Precipitation}) \\
+&amp;\quad + \sum_{m=\text{Feb}}^{\text{Dec}} \beta_m\text{Month}_m + \sum_{y=2000}^{2025} \beta_y\text{Year}_y
+\end{align*}
 \]</span></p>
 <p>Where <span class="math inline">\(\theta\)</span> is the dispersion parameter.</p>
 <table class="caption-top table">
@@ -664,98 +724,397 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>beta_0</td>
-<td>Expected log count of cases when previous month’s average temperature and precipitation are equal to zero. For expected number of cases, exponentiate beta_0.</td>
+<td>Expected log count of cases when previous month’s average temperature and precipitation are equal to their means. For expected number of cases, exponentiate beta_0.</td>
 </tr>
 <tr class="even">
 <td>beta_1</td>
-<td>Change in log count for each one degree Fahrenheit increase in previous month’s average temperature when precipitation is zero inches.</td>
+<td>Change in log count for each one degree Fahrenheit increase in previous month’s average temperature when precipitation is equal to its mean (inches).</td>
 </tr>
 <tr class="odd">
 <td>beta_2</td>
-<td>Change in log count for each one inch increate in previous month’s average precipitation when temperature is zero degrees Fahrenheit.</td>
+<td>Change in log count for each one inch increate in previous month’s average precipitation when temperature is equal to its mean (degrees Fahrenheit).</td>
 </tr>
 <tr class="even">
 <td>beta_3</td>
 <td>How much the previous month’s average temperature slope changes for every one inch increase in precipitation.</td>
 </tr>
+<tr class="odd">
+<td>beta_m</td>
+<td>A given month’s expected difference in log count of cases compared to January (reference level), holding year constant, and holding the previous month’s average temperature and precipitation equal to their means.</td>
+</tr>
+<tr class="even">
+<td>beta_y</td>
+<td>A given year’s expected difference in log count of cases compared to 1999 (reference level), holding month constant, and holding the previous month’s average temperature and precipitation equal to their means.</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Notation in R:</strong></p>
-<p><code>glm.nb(Reported Cases ~ prev_month_avg_temp_f * prev_month_avg_precip_in, data = westnile_lag)</code></p>
+<p><code>glm.nb(Reported Cases ~ centered_prev_mnth_avg_temp_f * centered_prev_mnth_avg_precip_in + Month + Year, data = westnile_lag)</code></p>
 </section>
 <section id="model-summary" class="level3">
 <h3 class="anchored" data-anchor-id="model-summary">Model Summary</h3>
+<p><strong>Model Summary:</strong></p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Interactive model summary</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">summary</span>(westnile_nb_glm_int))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Interactive model summary</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">summary</span>(westnile_nb_glm_int_month_yr))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>
+<pre class="hscroll"><code>
 Call:
-MASS::glm.nb(formula = `Reported Cases` ~ prev_month_avg_temp_f * 
-    prev_month_avg_precip_in, data = westnile_lag, init.theta = 0.9909623374, 
-    link = log)
+MASS::glm.nb(formula = `Reported Cases` ~ centered_prev_mnth_avg_temp_f * 
+    centered_prev_mnth_avg_precip_in + Month + Year, data = westnile_lag, 
+    init.theta = 4.354973441, link = log)
 
 Coefficients:
-                                                Estimate Std. Error z value
-(Intercept)                                    -1.913242   1.314149  -1.456
-prev_month_avg_temp_f                           0.095606   0.024186   3.953
-prev_month_avg_precip_in                       -1.635112   0.532555  -3.070
-prev_month_avg_temp_f:prev_month_avg_precip_in  0.028519   0.009423   3.027
-                                               Pr(&gt;|z|)    
-(Intercept)                                     0.14543    
-prev_month_avg_temp_f                          7.72e-05 ***
-prev_month_avg_precip_in                        0.00214 ** 
-prev_month_avg_temp_f:prev_month_avg_precip_in  0.00247 ** 
+                                                                Estimate
+(Intercept)                                                    -2.903313
+centered_prev_mnth_avg_temp_f                                   0.042950
+centered_prev_mnth_avg_precip_in                               -0.109959
+MonthFeb                                                       -0.310602
+MonthMar                                                        0.034245
+MonthApr                                                        0.237644
+MonthMay                                                        1.311530
+MonthJun                                                        2.639993
+MonthJul                                                        4.122889
+MonthAug                                                        4.994028
+MonthSep                                                        4.602408
+MonthOct                                                        3.225282
+MonthNov                                                        1.927767
+MonthDec                                                        0.891249
+Year2000                                                       -0.892037
+Year2001                                                        0.532278
+Year2002                                                        4.049993
+Year2003                                                        4.726127
+Year2004                                                        4.533386
+Year2005                                                        4.043036
+Year2006                                                        4.264217
+Year2007                                                        4.356555
+Year2008                                                        3.812782
+Year2009                                                        2.937775
+Year2010                                                        3.272401
+Year2011                                                        2.602932
+Year2012                                                        4.589351
+Year2013                                                        4.027704
+Year2014                                                        3.955175
+Year2015                                                        4.111298
+Year2016                                                        4.351065
+Year2017                                                        4.306710
+Year2018                                                        4.090058
+Year2019                                                        3.929057
+Year2020                                                        3.350748
+Year2021                                                        4.906029
+Year2022                                                        3.635349
+Year2023                                                        4.080727
+Year2024                                                        4.049906
+Year2025                                                        4.123832
+centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in -0.004806
+                                                               Std. Error
+(Intercept)                                                      0.590101
+centered_prev_mnth_avg_temp_f                                    0.024108
+centered_prev_mnth_avg_precip_in                                 0.089783
+MonthFeb                                                         0.313537
+MonthMar                                                         0.285113
+MonthApr                                                         0.332663
+MonthMay                                                         0.467668
+MonthJun                                                         0.675788
+MonthJul                                                         0.882235
+MonthAug                                                         0.992037
+MonthSep                                                         0.950289
+MonthOct                                                         0.785141
+MonthNov                                                         0.526315
+MonthDec                                                         0.315441
+Year2000                                                         0.448415
+Year2001                                                         0.384435
+Year2002                                                         0.333636
+Year2003                                                         0.330402
+Year2004                                                         0.334031
+Year2005                                                         0.334333
+Year2006                                                         0.332681
+Year2007                                                         0.333283
+Year2008                                                         0.336320
+Year2009                                                         0.345636
+Year2010                                                         0.343486
+Year2011                                                         0.347830
+Year2012                                                         0.333285
+Year2013                                                         0.336998
+Year2014                                                         0.336908
+Year2015                                                         0.339567
+Year2016                                                         0.337971
+Year2017                                                         0.335881
+Year2018                                                         0.339625
+Year2019                                                         0.338531
+Year2020                                                         0.340246
+Year2021                                                         0.334321
+Year2022                                                         0.338623
+Year2023                                                         0.334460
+Year2024                                                         0.339649
+Year2025                                                         0.337828
+centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in   0.006849
+                                                               z value Pr(&gt;|z|)
+(Intercept)                                                     -4.920 8.65e-07
+centered_prev_mnth_avg_temp_f                                    1.782  0.07482
+centered_prev_mnth_avg_precip_in                                -1.225  0.22068
+MonthFeb                                                        -0.991  0.32186
+MonthMar                                                         0.120  0.90440
+MonthApr                                                         0.714  0.47500
+MonthMay                                                         2.804  0.00504
+MonthJun                                                         3.907 9.36e-05
+MonthJul                                                         4.673 2.96e-06
+MonthAug                                                         5.034 4.80e-07
+MonthSep                                                         4.843 1.28e-06
+MonthOct                                                         4.108 3.99e-05
+MonthNov                                                         3.663  0.00025
+MonthDec                                                         2.825  0.00472
+Year2000                                                        -1.989  0.04667
+Year2001                                                         1.385  0.16618
+Year2002                                                        12.139  &lt; 2e-16
+Year2003                                                        14.304  &lt; 2e-16
+Year2004                                                        13.572  &lt; 2e-16
+Year2005                                                        12.093  &lt; 2e-16
+Year2006                                                        12.818  &lt; 2e-16
+Year2007                                                        13.072  &lt; 2e-16
+Year2008                                                        11.337  &lt; 2e-16
+Year2009                                                         8.500  &lt; 2e-16
+Year2010                                                         9.527  &lt; 2e-16
+Year2011                                                         7.483 7.25e-14
+Year2012                                                        13.770  &lt; 2e-16
+Year2013                                                        11.952  &lt; 2e-16
+Year2014                                                        11.740  &lt; 2e-16
+Year2015                                                        12.107  &lt; 2e-16
+Year2016                                                        12.874  &lt; 2e-16
+Year2017                                                        12.822  &lt; 2e-16
+Year2018                                                        12.043  &lt; 2e-16
+Year2019                                                        11.606  &lt; 2e-16
+Year2020                                                         9.848  &lt; 2e-16
+Year2021                                                        14.675  &lt; 2e-16
+Year2022                                                        10.736  &lt; 2e-16
+Year2023                                                        12.201  &lt; 2e-16
+Year2024                                                        11.924  &lt; 2e-16
+Year2025                                                        12.207  &lt; 2e-16
+centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  -0.702  0.48290
+                                                                  
+(Intercept)                                                    ***
+centered_prev_mnth_avg_temp_f                                  .  
+centered_prev_mnth_avg_precip_in                                  
+MonthFeb                                                          
+MonthMar                                                          
+MonthApr                                                          
+MonthMay                                                       ** 
+MonthJun                                                       ***
+MonthJul                                                       ***
+MonthAug                                                       ***
+MonthSep                                                       ***
+MonthOct                                                       ***
+MonthNov                                                       ***
+MonthDec                                                       ** 
+Year2000                                                       *  
+Year2001                                                          
+Year2002                                                       ***
+Year2003                                                       ***
+Year2004                                                       ***
+Year2005                                                       ***
+Year2006                                                       ***
+Year2007                                                       ***
+Year2008                                                       ***
+Year2009                                                       ***
+Year2010                                                       ***
+Year2011                                                       ***
+Year2012                                                       ***
+Year2013                                                       ***
+Year2014                                                       ***
+Year2015                                                       ***
+Year2016                                                       ***
+Year2017                                                       ***
+Year2018                                                       ***
+Year2019                                                       ***
+Year2020                                                       ***
+Year2021                                                       ***
+Year2022                                                       ***
+Year2023                                                       ***
+Year2024                                                       ***
+Year2025                                                       ***
+centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-(Dispersion parameter for Negative Binomial(0.991) family taken to be 1)
+(Dispersion parameter for Negative Binomial(4.355) family taken to be 1)
 
-    Null deviance: 1685.26  on 322  degrees of freedom
-Residual deviance:  363.43  on 319  degrees of freedom
+    Null deviance: 6277.10  on 322  degrees of freedom
+Residual deviance:  352.74  on 282  degrees of freedom
   (1 observation deleted due to missingness)
-AIC: 2732.6
+AIC: 2451.2
 
 Number of Fisher Scoring iterations: 1
 
-              Theta:  0.9910 
-          Std. Err.:  0.0877 
+              Theta:  4.355 
+          Std. Err.:  0.496 
 
- 2 x log-likelihood:  -2722.5680 </code></pre>
+ 2 x log-likelihood:  -2367.220 </code></pre>
 </div>
 </div>
+<p><strong>95% Confidence Intervals:</strong></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">confint</span>(westnile_nb_glm_int_month_yr))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>Waiting for profiling to be done...</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre class="hscroll"><code>                                                                      2.5 %
+(Intercept)                                                    -4.069425631
+centered_prev_mnth_avg_temp_f                                  -0.006126645
+centered_prev_mnth_avg_precip_in                               -0.288062656
+MonthFeb                                                       -0.945852748
+MonthMar                                                       -0.529240526
+MonthApr                                                       -0.417364095
+MonthMay                                                        0.378317417
+MonthJun                                                        1.274072297
+MonthJul                                                        2.343467721
+MonthAug                                                        2.978810708
+MonthSep                                                        2.673680549
+MonthOct                                                        1.639433951
+MonthNov                                                        0.867891614
+MonthDec                                                        0.264743336
+Year2000                                                       -1.727136826
+Year2001                                                       -0.201500644
+Year2002                                                        3.434662561
+Year2003                                                        4.116506343
+Year2004                                                        3.905108424
+Year2005                                                        3.419489640
+Year2006                                                        3.644510622
+Year2007                                                        3.732530581
+Year2008                                                        3.170656234
+Year2009                                                        2.286293945
+Year2010                                                        2.624429185
+Year2011                                                        1.951668763
+Year2012                                                        3.972701401
+Year2013                                                        3.392929617
+Year2014                                                        3.321782055
+Year2015                                                        3.472217446
+Year2016                                                        3.709412534
+Year2017                                                        3.664597505
+Year2018                                                        3.448033038
+Year2019                                                        3.268170075
+Year2020                                                        2.695709974
+Year2021                                                        4.265196940
+Year2022                                                        2.980870838
+Year2023                                                        3.448935128
+Year2024                                                        3.405696294
+Year2025                                                        3.480755440
+centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in -0.018539522
+                                                                     97.5 %
+(Intercept)                                                    -1.739506801
+centered_prev_mnth_avg_temp_f                                   0.092022027
+centered_prev_mnth_avg_precip_in                                0.067839849
+MonthFeb                                                        0.309314708
+MonthMar                                                        0.598227270
+MonthApr                                                        0.898226435
+MonthMay                                                        2.253901261
+MonthJun                                                        4.014741346
+MonthJul                                                        5.909719855
+MonthAug                                                        7.016310608
+MonthSep                                                        6.539177566
+MonthOct                                                        4.819562216
+MonthNov                                                        2.997050825
+MonthDec                                                        1.527240012
+Year2000                                                       -0.068869942
+Year2001                                                        1.265419030
+Year2002                                                        4.651440526
+Year2003                                                        5.320527985
+Year2004                                                        5.148709512
+Year2005                                                        4.653993907
+Year2006                                                        4.870535502
+Year2007                                                        4.967861897
+Year2008                                                        4.444432308
+Year2009                                                        3.580614684
+Year2010                                                        3.910503452
+Year2011                                                        3.246435771
+Year2012                                                        5.192033463
+Year2013                                                        4.650720148
+Year2014                                                        4.577374086
+Year2015                                                        4.739035957
+Year2016                                                        4.981443305
+Year2017                                                        4.937758191
+Year2018                                                        4.720247403
+Year2019                                                        4.579744967
+Year2020                                                        3.996573530
+Year2021                                                        5.534988734
+Year2022                                                        4.280803523
+Year2023                                                        4.700609329
+Year2024                                                        4.683033968
+Year2025                                                        4.756378108
+centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</code></pre>
+</div>
+</div>
+<p>The 95% confidence intervals for each of the coefficients provides a likely range of values that may contain the true population parameter for each coefficient based on the available data. If we were to collect new samples 100 times, repeat the analysis, and calculate 95% confidence intervals, we would expect the true population parameter to be captured in 95 of those confidence intervals.</p>
 <p><strong>Based on the model’s summary, we can conclude the following:</strong></p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Coefficient</th>
 <th>p-value</th>
+<th>95% Confidence Interval (log count scale)</th>
 <th>Interpretation</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Previous Month’s Avg Temp (F)</td>
-<td>&lt; 0.05</td>
-<td>We can conclude that there is evidence that the previous month’s average temperature has an effect on the count of reported West Nile virus cases.</td>
+<td>Centered Previous Month’s Avg Temp (F)</td>
+<td>0.07</td>
+<td>(-0.0061, 0.092)</td>
+<td>Based on the available data, there is not enough evidence to conclude that the previous month’s average temperature has an effect on the count of reported West Nile virus cases <em>at the 5% level</em>. The p-value <em>does</em> indicate significance at the 10% level.</td>
 </tr>
 <tr class="even">
-<td>Previous Month’s Avg Precip (in)</td>
-<td>&lt; 0.05</td>
-<td>We can conclude that there is evidence that the previous month’s average precipitation has an effect on the count of reported West Nile virus cases.</td>
+<td>Centered Previous Month’s Avg Precip (in)</td>
+<td>0.22</td>
+<td>(-0.29, 0.068)</td>
+<td>Based on the available data, there is not enough evidence to conclude that the previous month’s average precipitation has an effect on the count of reported West Nile virus cases.</td>
 </tr>
 <tr class="odd">
-<td>(Previous Month’s Avg Temp F)(Previous Month’s Avg Precip in)</td>
+<td>(Centered Previous Month’s Avg Temp F)(Centered Previous Month’s Avg Precip in)</td>
+<td>0.48</td>
+<td>(-0.19, 0.0090)</td>
+<td>Based on the available data, the relationship between the previous month’s average temperature slope and the previous month’s precipitation is not statistically significant.</td>
+</tr>
+<tr class="even">
+<td>Month: February, March, April</td>
+<td>&gt; 0.05</td>
+<td>February: (-0.95, 0.31), March: (-0.53, 0.60), April: (-0.42, 0.90)</td>
+<td>There is not evidence to support statisically significant differences in the log counts of cases during these months compared to January (reference month), holding year constant, and holding the previous month’s average temperature and precipitation equal to their means.</td>
+</tr>
+<tr class="odd">
+<td>Month: May, June, July, August, September, October, November, December</td>
 <td>&lt; 0.05</td>
-<td>We can conclude that there is evidence that the previous month’s average temperature slope changes depending on the previous month’s average precipitation.</td>
+<td>May: (0.38, 2.3), June: (1.3, 4.0), July: (2.3, 5.9), August: (3.0, 7.0), September: (2.7, 6.5), October: (1.6, 4.8), November: (0.87, 3.0), December: (0.26, 1.5)</td>
+<td>There is evidence to support statisically significant differences in the log counts of cases during these months compared to January (reference month), holding year constant, and holding the previous month’s average temperature and precipitation equal to their means.</td>
+</tr>
+<tr class="even">
+<td>Year: 2000</td>
+<td>0.047</td>
+<td>(-1.7, -0.069)</td>
+<td>There is evidence to support a statistically significant difference in the log count of cases during 2000 compared to 1999 (reference month), holding month constant, and holding the previous month’s average temperature and precipitation equal to their means.</td>
+</tr>
+<tr class="odd">
+<td>Year: 2001</td>
+<td>0.17</td>
+<td>(-0.20, 1.3)</td>
+<td>There is not evidence to support a statistically significant difference in the log count of cases during 2001 compared to 1999 (reference month), holding month constant, and holding the previous month’s average temperature and precipitation equal to their means.</td>
+</tr>
+<tr class="even">
+<td>Year: 2002 through 2025</td>
+<td>&lt; 0.001</td>
+<td>2002: (3.4, 4.7) … 2025: (3.5, 4.8)</td>
+<td>There is evidence to support statistically significant differences in the log counts of cases from 2002 to 2025 compared to 1999 (reference month), holding month constant, and holding the previous month’s average temperature and precipitation equal to their means.</td>
 </tr>
 </tbody>
 </table>
@@ -763,34 +1122,75 @@ Number of Fisher Scoring iterations: 1
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>coef_table <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">Coefficients =</span> <span class="fu">c</span>(<span class="st">"Intercept"</span>, <span class="st">"Previous Month's Avg Temp F"</span>, <span class="st">"Previous Month's Avg Precip in"</span>, <span class="st">"(Previous Month's Avg Temp F)(Previous Month's Avg Precip in)"</span>),</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Exponentiated =</span> <span class="fu">c</span>(<span class="fu">exp</span>(<span class="fu">coef</span>(westnile_nb_glm_int))[[<span class="dv">1</span>]],</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">exp</span>(<span class="fu">coef</span>(westnile_nb_glm_int))[[<span class="dv">2</span>]], <span class="fu">exp</span>(<span class="fu">coef</span>(westnile_nb_glm_int))[[<span class="dv">3</span>]],</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">exp</span>(<span class="fu">coef</span>(westnile_nb_glm_int))[[<span class="dv">4</span>]])</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>coef_table <span class="sc">|&gt;</span> </span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>   <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign exponentiated coefficient values and CI values</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>coef_exp <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">coef</span>(westnile_nb_glm_int_month_yr))</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>ci_lower_bound_exp <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">confint</span>(westnile_nb_glm_int_month_yr)[, <span class="st">"2.5 %"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>Waiting for profiling to be done...</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>ci_upper_bound_exp <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">confint</span>(westnile_nb_glm_int_month_yr)[, <span class="st">"97.5 %"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>Waiting for profiling to be done...</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create coefficients table for each model coefficient</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>coef_table <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Coefficients =</span> <span class="fu">c</span>(</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"(Intercept)"</span>,</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Previous Month's Avg Temp (F)"</span>,</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Previous Month's Avg Precip (in)"</span>,</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Previous Month's Avg Temp (F) * Precip (in)"</span>,</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Month: Feb"</span>, <span class="st">"Month: Mar"</span>, <span class="st">"Month: Apr"</span>, <span class="st">"Month: May"</span>, <span class="st">"Month: Jun"</span>,</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Month: Jul"</span>, <span class="st">"Month: Aug"</span>, <span class="st">"Month: Sep"</span>, <span class="st">"Month: Oct"</span>, <span class="st">"Month: Nov"</span>, <span class="st">"Month: Dec"</span>,</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste0</span>(<span class="st">"Year: "</span>, <span class="dv">2000</span><span class="sc">:</span><span class="dv">2025</span>)</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Exponentiated =</span> <span class="fu">c</span>(</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>    coef_exp[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>],</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>    coef_exp[<span class="dv">41</span>],</span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>    coef_exp[<span class="dv">4</span><span class="sc">:</span><span class="dv">40</span>]</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">95% Confidence Interval, Lower Bound</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>    ci_lower_bound_exp[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>],</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>    ci_lower_bound_exp[<span class="dv">41</span>],</span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>    ci_lower_bound_exp[<span class="dv">4</span><span class="sc">:</span><span class="dv">40</span>]</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">95% Confidence Interval, Upper Bound</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>    ci_upper_bound_exp[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>],</span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a>    ci_upper_bound_exp[<span class="dv">41</span>],</span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a>    ci_upper_bound_exp[<span class="dv">4</span><span class="sc">:</span><span class="dv">40</span>]</span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a>coef_table <span class="sc">|&gt;</span> </span>
+<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a>   <span class="fu">gt</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(</span>
+<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">columns =</span> <span class="fu">where</span>(is.numeric), <span class="co"># Round numbers to two decimal places</span></span>
+<span id="cb26-33"><a href="#cb26-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">decimals =</span> <span class="dv">2</span></span>
+<span id="cb26-34"><a href="#cb26-34" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="wxllopzdbz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wxllopzdbz table {
+<div id="elgncdjhcv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#elgncdjhcv table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wxllopzdbz thead, #wxllopzdbz tbody, #wxllopzdbz tfoot, #wxllopzdbz tr, #wxllopzdbz td, #wxllopzdbz th {
+#elgncdjhcv thead, #elgncdjhcv tbody, #elgncdjhcv tfoot, #elgncdjhcv tr, #elgncdjhcv td, #elgncdjhcv th {
   border-style: none;
 }
 
-#wxllopzdbz p {
+#elgncdjhcv p {
   margin: 0;
   padding: 0;
 }
 
-#wxllopzdbz .gt_table {
+#elgncdjhcv .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -816,12 +1216,12 @@ Number of Fisher Scoring iterations: 1
   border-left-color: #D3D3D3;
 }
 
-#wxllopzdbz .gt_caption {
+#elgncdjhcv .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wxllopzdbz .gt_title {
+#elgncdjhcv .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -833,7 +1233,7 @@ Number of Fisher Scoring iterations: 1
   border-bottom-width: 0;
 }
 
-#wxllopzdbz .gt_subtitle {
+#elgncdjhcv .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -845,7 +1245,7 @@ Number of Fisher Scoring iterations: 1
   border-top-width: 0;
 }
 
-#wxllopzdbz .gt_heading {
+#elgncdjhcv .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -857,13 +1257,13 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#wxllopzdbz .gt_bottom_border {
+#elgncdjhcv .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wxllopzdbz .gt_col_headings {
+#elgncdjhcv .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -878,7 +1278,7 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#wxllopzdbz .gt_col_heading {
+#elgncdjhcv .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -898,7 +1298,7 @@ Number of Fisher Scoring iterations: 1
   overflow-x: hidden;
 }
 
-#wxllopzdbz .gt_column_spanner_outer {
+#elgncdjhcv .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -910,15 +1310,15 @@ Number of Fisher Scoring iterations: 1
   padding-right: 4px;
 }
 
-#wxllopzdbz .gt_column_spanner_outer:first-child {
+#elgncdjhcv .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wxllopzdbz .gt_column_spanner_outer:last-child {
+#elgncdjhcv .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wxllopzdbz .gt_column_spanner {
+#elgncdjhcv .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -930,11 +1330,11 @@ Number of Fisher Scoring iterations: 1
   width: 100%;
 }
 
-#wxllopzdbz .gt_spanner_row {
+#elgncdjhcv .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wxllopzdbz .gt_group_heading {
+#elgncdjhcv .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -960,7 +1360,7 @@ Number of Fisher Scoring iterations: 1
   text-align: left;
 }
 
-#wxllopzdbz .gt_empty_group_heading {
+#elgncdjhcv .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -975,15 +1375,15 @@ Number of Fisher Scoring iterations: 1
   vertical-align: middle;
 }
 
-#wxllopzdbz .gt_from_md > :first-child {
+#elgncdjhcv .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wxllopzdbz .gt_from_md > :last-child {
+#elgncdjhcv .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wxllopzdbz .gt_row {
+#elgncdjhcv .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1002,7 +1402,7 @@ Number of Fisher Scoring iterations: 1
   overflow-x: hidden;
 }
 
-#wxllopzdbz .gt_stub {
+#elgncdjhcv .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1015,7 +1415,7 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wxllopzdbz .gt_stub_row_group {
+#elgncdjhcv .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1029,15 +1429,15 @@ Number of Fisher Scoring iterations: 1
   vertical-align: top;
 }
 
-#wxllopzdbz .gt_row_group_first td {
+#elgncdjhcv .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wxllopzdbz .gt_row_group_first th {
+#elgncdjhcv .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wxllopzdbz .gt_summary_row {
+#elgncdjhcv .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1047,16 +1447,16 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wxllopzdbz .gt_first_summary_row {
+#elgncdjhcv .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wxllopzdbz .gt_first_summary_row.thick {
+#elgncdjhcv .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wxllopzdbz .gt_last_summary_row {
+#elgncdjhcv .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1066,7 +1466,7 @@ Number of Fisher Scoring iterations: 1
   border-bottom-color: #D3D3D3;
 }
 
-#wxllopzdbz .gt_grand_summary_row {
+#elgncdjhcv .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1076,7 +1476,7 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wxllopzdbz .gt_first_grand_summary_row {
+#elgncdjhcv .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1086,7 +1486,7 @@ Number of Fisher Scoring iterations: 1
   border-top-color: #D3D3D3;
 }
 
-#wxllopzdbz .gt_last_grand_summary_row_top {
+#elgncdjhcv .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1096,11 +1496,11 @@ Number of Fisher Scoring iterations: 1
   border-bottom-color: #D3D3D3;
 }
 
-#wxllopzdbz .gt_striped {
+#elgncdjhcv .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wxllopzdbz .gt_table_body {
+#elgncdjhcv .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1109,7 +1509,7 @@ Number of Fisher Scoring iterations: 1
   border-bottom-color: #D3D3D3;
 }
 
-#wxllopzdbz .gt_footnotes {
+#elgncdjhcv .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1123,7 +1523,7 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#wxllopzdbz .gt_footnote {
+#elgncdjhcv .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1132,7 +1532,7 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wxllopzdbz .gt_sourcenotes {
+#elgncdjhcv .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1146,7 +1546,7 @@ Number of Fisher Scoring iterations: 1
   border-right-color: #D3D3D3;
 }
 
-#wxllopzdbz .gt_sourcenote {
+#elgncdjhcv .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1154,72 +1554,72 @@ Number of Fisher Scoring iterations: 1
   padding-right: 5px;
 }
 
-#wxllopzdbz .gt_left {
+#elgncdjhcv .gt_left {
   text-align: left;
 }
 
-#wxllopzdbz .gt_center {
+#elgncdjhcv .gt_center {
   text-align: center;
 }
 
-#wxllopzdbz .gt_right {
+#elgncdjhcv .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wxllopzdbz .gt_font_normal {
+#elgncdjhcv .gt_font_normal {
   font-weight: normal;
 }
 
-#wxllopzdbz .gt_font_bold {
+#elgncdjhcv .gt_font_bold {
   font-weight: bold;
 }
 
-#wxllopzdbz .gt_font_italic {
+#elgncdjhcv .gt_font_italic {
   font-style: italic;
 }
 
-#wxllopzdbz .gt_super {
+#elgncdjhcv .gt_super {
   font-size: 65%;
 }
 
-#wxllopzdbz .gt_footnote_marks {
+#elgncdjhcv .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wxllopzdbz .gt_asterisk {
+#elgncdjhcv .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wxllopzdbz .gt_indent_1 {
+#elgncdjhcv .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wxllopzdbz .gt_indent_2 {
+#elgncdjhcv .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wxllopzdbz .gt_indent_3 {
+#elgncdjhcv .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wxllopzdbz .gt_indent_4 {
+#elgncdjhcv .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wxllopzdbz .gt_indent_5 {
+#elgncdjhcv .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wxllopzdbz .katex-display {
+#elgncdjhcv .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wxllopzdbz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#elgncdjhcv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1229,24 +1629,256 @@ Number of Fisher Scoring iterations: 1
 <tr class="gt_col_headings header">
 <th id="Coefficients" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Coefficients</th>
 <th id="Exponentiated" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Exponentiated</th>
+<th id="a95%-Confidence-Interval,-Lower-Bound" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">95% Confidence Interval, Lower Bound</th>
+<th id="a95%-Confidence-Interval,-Upper-Bound" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">95% Confidence Interval, Upper Bound</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_left" headers="Coefficients">Intercept</td>
-<td class="gt_row gt_right" headers="Exponentiated">0.1476011</td>
+<td class="gt_row gt_left" headers="Coefficients">(Intercept)</td>
+<td class="gt_row gt_right" headers="Exponentiated">0.05</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">0.02</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">0.18</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Coefficients">Previous Month's Avg Temp F</td>
-<td class="gt_row gt_right" headers="Exponentiated">1.1003255</td>
+<td class="gt_row gt_left" headers="Coefficients">Previous Month's Avg Temp (F)</td>
+<td class="gt_row gt_right" headers="Exponentiated">1.04</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">0.99</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">1.10</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Coefficients">Previous Month's Avg Precip in</td>
-<td class="gt_row gt_right" headers="Exponentiated">0.1949305</td>
+<td class="gt_row gt_left" headers="Coefficients">Previous Month's Avg Precip (in)</td>
+<td class="gt_row gt_right" headers="Exponentiated">0.90</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">0.75</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">1.07</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Coefficients">(Previous Month's Avg Temp F)(Previous Month's Avg Precip in)</td>
-<td class="gt_row gt_right" headers="Exponentiated">1.0289299</td>
+<td class="gt_row gt_left" headers="Coefficients">Previous Month's Avg Temp (F) * Precip (in)</td>
+<td class="gt_row gt_right" headers="Exponentiated">1.00</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">0.98</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">1.01</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Month: Feb</td>
+<td class="gt_row gt_right" headers="Exponentiated">0.73</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">0.39</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">1.36</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Month: Mar</td>
+<td class="gt_row gt_right" headers="Exponentiated">1.03</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">0.59</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">1.82</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Month: Apr</td>
+<td class="gt_row gt_right" headers="Exponentiated">1.27</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">0.66</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">2.46</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Month: May</td>
+<td class="gt_row gt_right" headers="Exponentiated">3.71</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">1.46</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">9.52</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Month: Jun</td>
+<td class="gt_row gt_right" headers="Exponentiated">14.01</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">3.58</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">55.41</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Month: Jul</td>
+<td class="gt_row gt_right" headers="Exponentiated">61.74</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">10.42</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">368.60</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Month: Aug</td>
+<td class="gt_row gt_right" headers="Exponentiated">147.53</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">19.66</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">1,114.67</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Month: Sep</td>
+<td class="gt_row gt_right" headers="Exponentiated">99.72</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">14.49</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">691.72</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Month: Oct</td>
+<td class="gt_row gt_right" headers="Exponentiated">25.16</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">5.15</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">123.91</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Month: Nov</td>
+<td class="gt_row gt_right" headers="Exponentiated">6.87</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">2.38</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">20.03</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Month: Dec</td>
+<td class="gt_row gt_right" headers="Exponentiated">2.44</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">1.30</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">4.61</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2000</td>
+<td class="gt_row gt_right" headers="Exponentiated">0.41</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">0.18</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">0.93</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2001</td>
+<td class="gt_row gt_right" headers="Exponentiated">1.70</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">0.82</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">3.54</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2002</td>
+<td class="gt_row gt_right" headers="Exponentiated">57.40</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">31.02</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">104.74</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2003</td>
+<td class="gt_row gt_right" headers="Exponentiated">112.86</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">61.34</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">204.49</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2004</td>
+<td class="gt_row gt_right" headers="Exponentiated">93.07</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">49.66</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">172.21</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2005</td>
+<td class="gt_row gt_right" headers="Exponentiated">57.00</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">30.55</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">105.00</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2006</td>
+<td class="gt_row gt_right" headers="Exponentiated">71.11</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">38.26</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">130.39</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2007</td>
+<td class="gt_row gt_right" headers="Exponentiated">77.99</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">41.78</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">143.72</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2008</td>
+<td class="gt_row gt_right" headers="Exponentiated">45.28</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">23.82</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">85.15</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2009</td>
+<td class="gt_row gt_right" headers="Exponentiated">18.87</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">9.84</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">35.90</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2010</td>
+<td class="gt_row gt_right" headers="Exponentiated">26.37</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">13.80</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">49.92</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2011</td>
+<td class="gt_row gt_right" headers="Exponentiated">13.50</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">7.04</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">25.70</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2012</td>
+<td class="gt_row gt_right" headers="Exponentiated">98.43</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">53.13</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">179.83</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2013</td>
+<td class="gt_row gt_right" headers="Exponentiated">56.13</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">29.75</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">104.66</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2014</td>
+<td class="gt_row gt_right" headers="Exponentiated">52.20</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">27.71</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">97.26</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2015</td>
+<td class="gt_row gt_right" headers="Exponentiated">61.03</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">32.21</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">114.32</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2016</td>
+<td class="gt_row gt_right" headers="Exponentiated">77.56</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">40.83</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">145.68</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2017</td>
+<td class="gt_row gt_right" headers="Exponentiated">74.20</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">39.04</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">139.46</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2018</td>
+<td class="gt_row gt_right" headers="Exponentiated">59.74</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">31.44</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">112.20</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2019</td>
+<td class="gt_row gt_right" headers="Exponentiated">50.86</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">26.26</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">97.49</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2020</td>
+<td class="gt_row gt_right" headers="Exponentiated">28.52</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">14.82</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">54.41</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2021</td>
+<td class="gt_row gt_right" headers="Exponentiated">135.10</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">71.18</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">253.40</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2022</td>
+<td class="gt_row gt_right" headers="Exponentiated">37.92</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">19.70</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">72.30</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2023</td>
+<td class="gt_row gt_right" headers="Exponentiated">59.19</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">31.47</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">110.01</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2024</td>
+<td class="gt_row gt_right" headers="Exponentiated">57.39</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">30.14</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">108.10</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Coefficients">Year: 2025</td>
+<td class="gt_row gt_right" headers="Exponentiated">61.80</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Lower Bound">32.48</td>
+<td class="gt_row gt_right" headers="95% Confidence Interval, Upper Bound">116.32</td>
 </tr>
 </tbody>
 </table>
@@ -1261,51 +1893,56 @@ Number of Fisher Scoring iterations: 1
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
-<p>To show the relationship between number of reported cases per month and previous month’s temp and precipitation, the model predictions are visualized against the observed counts of reported cases:</p>
+<p>To show the relationship between number of reported cases per month and previous month’s temperature and precipitation, the model predictions are visualized against the observed counts of reported cases:</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prediction grid for westnile interactive negative binomial model</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>predict_cases <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">prev_month_avg_temp_f =</span> <span class="fu">seq</span>(</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">min</span>(westnile_lag<span class="sc">$</span>prev_month_avg_temp_f, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">max</span>(westnile_lag<span class="sc">$</span>prev_month_avg_temp_f, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">length.out =</span> <span class="dv">101</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">prev_month_avg_precip_in =</span> <span class="fu">seq</span>(</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">min</span>(westnile_lag<span class="sc">$</span>prev_month_avg_precip_in, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">max</span>(westnile_lag<span class="sc">$</span>prev_month_avg_precip_in, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">length.out =</span> <span class="dv">101</span></span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Predict estimated count of reported cases</span></span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>predict_cases<span class="sc">$</span>estimated_count <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>  westnile_nb_glm_int,</span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> predict_cases,</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"response"</span></span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Organize results into bins of high, moderate, and low precipitation</span></span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>predict_cases <span class="ot">&lt;-</span> predict_cases <span class="sc">|&gt;</span> </span>
-<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">precip_bin =</span> <span class="fu">case_when</span>(</span>
-<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>    prev_month_avg_precip_in <span class="sc">&gt;=</span> <span class="fu">min</span>(prev_month_avg_precip_in) <span class="sc">&amp;</span> prev_month_avg_precip_in <span class="sc">&lt;</span> <span class="fl">2.0</span> <span class="sc">~</span> <span class="st">"Low (0.9 - 1.99 in)"</span>,</span>
-<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>    prev_month_avg_precip_in <span class="sc">&gt;=</span> <span class="fl">2.0</span> <span class="sc">&amp;</span> prev_month_avg_precip_in <span class="sc">&lt;</span> <span class="fl">3.5</span> <span class="sc">~</span> <span class="st">"Moderate (2.0 - 3.49 in)"</span>,</span>
-<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>    prev_month_avg_precip_in <span class="sc">&gt;=</span> <span class="fl">3.5</span> <span class="sc">&amp;</span> prev_month_avg_precip_in <span class="sc">&lt;=</span> <span class="fu">max</span>(prev_month_avg_precip_in) <span class="sc">~</span> <span class="st">"High (3.5 - 4.47 in)"</span></span>
-<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>  ))</span>
-<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Group data for plotting </span></span>
-<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>plot_predictions <span class="ot">&lt;-</span> predict_cases <span class="sc">|&gt;</span> </span>
-<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(prev_month_avg_temp_f, precip_bin) <span class="sc">|&gt;</span></span>
-<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">estimated_count =</span> <span class="fu">mean</span>(estimated_count), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Previous Month Precipitation</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(precip_bin, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"High (3.5 - 4.47 in)"</span>, <span class="st">"Moderate (2.0 - 3.49 in)"</span>, <span class="st">"Low (0.9 - 1.99 in)"</span>)))</span>
-<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot predictions</span></span>
-<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(plot_predictions, <span class="fu">aes</span>(<span class="at">x =</span> prev_month_avg_temp_f, <span class="at">y =</span> estimated_count)) <span class="sc">+</span></span>
-<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> prev_month_avg_temp_f, <span class="at">y =</span> <span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span>), <span class="at">data =</span> westnile_lag, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">color =</span> <span class="st">`</span><span class="at">Previous Month Precipitation</span><span class="st">`</span>)) <span class="sc">+</span> </span>
-<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">'Previous Month Avg Temp, Degrees F'</span>,</span>
-<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="st">'Reported West Nile Cases'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prediction grid for westnile interactive negative binomial model temp and precip relationship</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>predict_cases <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">centered_prev_mnth_avg_temp_f =</span> <span class="fu">seq</span>(</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">min</span>(westnile_lag<span class="sc">$</span>centered_prev_mnth_avg_temp_f, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">max</span>(westnile_lag<span class="sc">$</span>centered_prev_mnth_avg_temp_f, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">length.out =</span> <span class="dv">101</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">centered_prev_mnth_avg_precip_in =</span> <span class="fu">seq</span>(</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">min</span>(westnile_lag<span class="sc">$</span>centered_prev_mnth_avg_precip_in, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">max</span>(westnile_lag<span class="sc">$</span>centered_prev_mnth_avg_precip_in, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">length.out =</span> <span class="dv">101</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Month =</span> <span class="fu">as.factor</span>(<span class="st">"Aug"</span>), <span class="co"># Set month to typical peak case month</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">Year =</span> <span class="fu">as.factor</span>(<span class="dv">2012</span>) <span class="co"># Set year to year in the middle of year range</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Predict estimated count of reported cases</span></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>predict_cases<span class="sc">$</span>estimated_count <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>  westnile_nb_glm_int_month_yr,</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> predict_cases,</span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"response"</span></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Organize results into bins of high, moderate, and low precipitation</span></span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a>predict_cases <span class="ot">&lt;-</span> predict_cases <span class="sc">|&gt;</span> </span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">precip_bin =</span> <span class="fu">case_when</span>(</span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a>    centered_prev_mnth_avg_precip_in <span class="sc">&gt;=</span> <span class="fu">min</span>(centered_prev_mnth_avg_precip_in) <span class="sc">&amp;</span> centered_prev_mnth_avg_precip_in <span class="sc">&lt;</span> <span class="sc">-</span><span class="fl">0.16</span> <span class="sc">~</span> <span class="st">"Lower than Average (0.96 to 2.4 in)"</span>,</span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a>    centered_prev_mnth_avg_precip_in <span class="sc">&gt;=</span> <span class="sc">-</span><span class="fl">0.16</span> <span class="sc">&amp;</span> centered_prev_mnth_avg_precip_in <span class="sc">&lt;</span> <span class="fl">0.04</span> <span class="sc">~</span> <span class="st">"Average (~ 2.5 in)"</span>,</span>
+<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a>    centered_prev_mnth_avg_precip_in <span class="sc">&gt;=</span> <span class="fl">0.04</span> <span class="sc">&amp;</span> centered_prev_mnth_avg_precip_in <span class="sc">&lt;=</span> <span class="fu">max</span>(centered_prev_mnth_avg_precip_in) <span class="sc">~</span> <span class="st">"Higher than Average (2.6 to 4.46 in)"</span></span>
+<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-32"><a href="#cb27-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Group data for plotting </span></span>
+<span id="cb27-33"><a href="#cb27-33" aria-hidden="true" tabindex="-1"></a>plot_predictions <span class="ot">&lt;-</span> predict_cases <span class="sc">|&gt;</span> </span>
+<span id="cb27-34"><a href="#cb27-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(centered_prev_mnth_avg_temp_f, precip_bin) <span class="sc">|&gt;</span></span>
+<span id="cb27-35"><a href="#cb27-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">estimated_count =</span> <span class="fu">mean</span>(estimated_count), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb27-36"><a href="#cb27-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Previous Month Average Precipitation</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(precip_bin, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Lower than Average (0.96 to 2.4 in)"</span>, <span class="st">"Average (~ 2.5 in)"</span>, <span class="st">"Higher than Average (2.6 to 4.46 in)"</span>)))</span>
+<span id="cb27-37"><a href="#cb27-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-38"><a href="#cb27-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-39"><a href="#cb27-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot predictions</span></span>
+<span id="cb27-40"><a href="#cb27-40" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(plot_predictions, <span class="fu">aes</span>(<span class="at">x =</span> centered_prev_mnth_avg_temp_f, <span class="at">y =</span> estimated_count)) <span class="sc">+</span></span>
+<span id="cb27-41"><a href="#cb27-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> centered_prev_mnth_avg_temp_f, <span class="at">y =</span> <span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span>), <span class="at">data =</span> westnile_lag, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb27-42"><a href="#cb27-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">color =</span> <span class="st">`</span><span class="at">Previous Month Average Precipitation</span><span class="st">`</span>)) <span class="sc">+</span> </span>
+<span id="cb27-43"><a href="#cb27-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">20</span>, <span class="sc">-</span><span class="dv">10</span>, <span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">20</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="fl">33.7</span>, <span class="fl">43.7</span>, <span class="fl">53.7</span>, <span class="fl">63.7</span>, <span class="fl">73.7</span>)) <span class="sc">+</span></span>
+<span id="cb27-44"><a href="#cb27-44" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">'Relationship Between Temperature, Precipitation, and West Nile Virus Cases'</span>, </span>
+<span id="cb27-45"><a href="#cb27-45" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> <span class="st">'Previous Month Average Temperature, °F'</span>, </span>
+<span id="cb27-46"><a href="#cb27-46" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> <span class="st">'Reported West Nile Cases'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1316,1141 +1953,6 @@ Number of Fisher Scoring iterations: 1
 </div>
 </div>
 <p>The model demonstrates that higher precipiation and higher average temperatures in the previous month are associated with higher counts of reported West Nile virus cases the following month. While the model demonstrates a relationship between temperature, precipitation, and number of reported cases, it does not address if the peak of reported cases has shifted over time from 1999 to 2025.</p>
-<section id="predict-year-and-month-trends-from-1999-to-2025" class="level3">
-<h3 class="anchored" data-anchor-id="predict-year-and-month-trends-from-1999-to-2025">Predict Year and Month Trends from 1999 to 2025</h3>
-<p>To determine year and month reported disease case trends, the model is used to create a column of predicted number of reported cases along with the original observed reported case data. The months with the highest observed and predicted counts of reported cases for each year are summarized in a table:</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create predictions using westnile data to show year and month trends</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>westnile_predictions <span class="ot">&lt;-</span> westnile_lag <span class="sc">|&gt;</span> </span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">predicted_cases =</span> <span class="fu">predict</span>(</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>        westnile_nb_glm_int,</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">newdata =</span> westnile_lag,</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">type =</span> <span class="st">'response'</span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    ))</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Month with highest predicted cases per year</span></span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>est_peak_cases_summary <span class="ot">&lt;-</span> westnile_predictions <span class="sc">|&gt;</span> </span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice_max</span>(<span class="at">order_by =</span> predicted_cases, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">by =</span> Year) <span class="sc">|&gt;</span> </span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">factor</span>(Month, <span class="at">levels =</span> month.abb))</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Month with highest reported cases per year</span></span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>true_peak_cases_summary <span class="ot">&lt;-</span> westnile_predictions<span class="sc">|&gt;</span> </span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice_max</span>(<span class="at">order_by =</span> <span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span>, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">by =</span> Year) <span class="sc">|&gt;</span>  </span>
-<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">factor</span>(Month, <span class="at">levels =</span> month.abb))</span>
-<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Create table showing estimated and observed peak month</span></span>
-<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>est_peak_cases_summary<span class="sc">$</span><span class="st">`</span><span class="at">Estimated Peak Month</span><span class="st">`</span> <span class="ot">&lt;-</span> est_peak_cases_summary<span class="sc">$</span>Month</span>
-<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>true_peak_cases_summary<span class="sc">$</span><span class="st">`</span><span class="at">Observed Peak Month</span><span class="st">`</span> <span class="ot">&lt;-</span> true_peak_cases_summary<span class="sc">$</span>Month</span>
-<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>peak_month_obs_and_est <span class="ot">&lt;-</span> true_peak_cases_summary <span class="sc">|&gt;</span> </span>
-<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">inner_join</span>(est_peak_cases_summary, <span class="fu">join_by</span>(Year)) <span class="sc">|&gt;</span> </span>
-<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(Year, <span class="st">`</span><span class="at">Observed Peak Month</span><span class="st">`</span>, <span class="st">`</span><span class="at">Estimated Peak Month</span><span class="st">`</span>)</span>
-<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>peak_month_obs_and_est <span class="sc">|&gt;</span> </span>
-<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div id="geafqqzzyg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#geafqqzzyg table {
-  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-#geafqqzzyg thead, #geafqqzzyg tbody, #geafqqzzyg tfoot, #geafqqzzyg tr, #geafqqzzyg td, #geafqqzzyg th {
-  border-style: none;
-}
-
-#geafqqzzyg p {
-  margin: 0;
-  padding: 0;
-}
-
-#geafqqzzyg .gt_table {
-  display: table;
-  border-collapse: collapse;
-  line-height: normal;
-  margin-left: auto;
-  margin-right: auto;
-  color: #333333;
-  font-size: 16px;
-  font-weight: normal;
-  font-style: normal;
-  background-color: #FFFFFF;
-  width: auto;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #A8A8A8;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #A8A8A8;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-}
-
-#geafqqzzyg .gt_caption {
-  padding-top: 4px;
-  padding-bottom: 4px;
-}
-
-#geafqqzzyg .gt_title {
-  color: #333333;
-  font-size: 125%;
-  font-weight: initial;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-color: #FFFFFF;
-  border-bottom-width: 0;
-}
-
-#geafqqzzyg .gt_subtitle {
-  color: #333333;
-  font-size: 85%;
-  font-weight: initial;
-  padding-top: 3px;
-  padding-bottom: 5px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-color: #FFFFFF;
-  border-top-width: 0;
-}
-
-#geafqqzzyg .gt_heading {
-  background-color: #FFFFFF;
-  text-align: center;
-  border-bottom-color: #FFFFFF;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-
-#geafqqzzyg .gt_bottom_border {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#geafqqzzyg .gt_col_headings {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-
-#geafqqzzyg .gt_col_heading {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 6px;
-  padding-left: 5px;
-  padding-right: 5px;
-  overflow-x: hidden;
-}
-
-#geafqqzzyg .gt_column_spanner_outer {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  padding-top: 0;
-  padding-bottom: 0;
-  padding-left: 4px;
-  padding-right: 4px;
-}
-
-#geafqqzzyg .gt_column_spanner_outer:first-child {
-  padding-left: 0;
-}
-
-#geafqqzzyg .gt_column_spanner_outer:last-child {
-  padding-right: 0;
-}
-
-#geafqqzzyg .gt_column_spanner {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 5px;
-  overflow-x: hidden;
-  display: inline-block;
-  width: 100%;
-}
-
-#geafqqzzyg .gt_spanner_row {
-  border-bottom-style: hidden;
-}
-
-#geafqqzzyg .gt_group_heading {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  text-align: left;
-}
-
-#geafqqzzyg .gt_empty_group_heading {
-  padding: 0.5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: middle;
-}
-
-#geafqqzzyg .gt_from_md > :first-child {
-  margin-top: 0;
-}
-
-#geafqqzzyg .gt_from_md > :last-child {
-  margin-bottom: 0;
-}
-
-#geafqqzzyg .gt_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  margin: 10px;
-  border-top-style: solid;
-  border-top-width: 1px;
-  border-top-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  overflow-x: hidden;
-}
-
-#geafqqzzyg .gt_stub {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#geafqqzzyg .gt_stub_row_group {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-  vertical-align: top;
-}
-
-#geafqqzzyg .gt_row_group_first td {
-  border-top-width: 2px;
-}
-
-#geafqqzzyg .gt_row_group_first th {
-  border-top-width: 2px;
-}
-
-#geafqqzzyg .gt_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#geafqqzzyg .gt_first_summary_row {
-  border-top-style: solid;
-  border-top-color: #D3D3D3;
-}
-
-#geafqqzzyg .gt_first_summary_row.thick {
-  border-top-width: 2px;
-}
-
-#geafqqzzyg .gt_last_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#geafqqzzyg .gt_grand_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#geafqqzzyg .gt_first_grand_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-style: double;
-  border-top-width: 6px;
-  border-top-color: #D3D3D3;
-}
-
-#geafqqzzyg .gt_last_grand_summary_row_top {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: double;
-  border-bottom-width: 6px;
-  border-bottom-color: #D3D3D3;
-}
-
-#geafqqzzyg .gt_striped {
-  background-color: rgba(128, 128, 128, 0.05);
-}
-
-#geafqqzzyg .gt_table_body {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#geafqqzzyg .gt_footnotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-
-#geafqqzzyg .gt_footnote {
-  margin: 0px;
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#geafqqzzyg .gt_sourcenotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-
-#geafqqzzyg .gt_sourcenote {
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#geafqqzzyg .gt_left {
-  text-align: left;
-}
-
-#geafqqzzyg .gt_center {
-  text-align: center;
-}
-
-#geafqqzzyg .gt_right {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-#geafqqzzyg .gt_font_normal {
-  font-weight: normal;
-}
-
-#geafqqzzyg .gt_font_bold {
-  font-weight: bold;
-}
-
-#geafqqzzyg .gt_font_italic {
-  font-style: italic;
-}
-
-#geafqqzzyg .gt_super {
-  font-size: 65%;
-}
-
-#geafqqzzyg .gt_footnote_marks {
-  font-size: 75%;
-  vertical-align: 0.4em;
-  position: initial;
-}
-
-#geafqqzzyg .gt_asterisk {
-  font-size: 100%;
-  vertical-align: 0;
-}
-
-#geafqqzzyg .gt_indent_1 {
-  text-indent: 5px;
-}
-
-#geafqqzzyg .gt_indent_2 {
-  text-indent: 10px;
-}
-
-#geafqqzzyg .gt_indent_3 {
-  text-indent: 15px;
-}
-
-#geafqqzzyg .gt_indent_4 {
-  text-indent: 20px;
-}
-
-#geafqqzzyg .gt_indent_5 {
-  text-indent: 25px;
-}
-
-#geafqqzzyg .katex-display {
-  display: inline-flex !important;
-  margin-bottom: 0.75em !important;
-}
-
-#geafqqzzyg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
-  height: 0px !important;
-}
-</style>
-
-<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
-<thead>
-<tr class="gt_col_headings header">
-<th id="Year" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Year</th>
-<th id="Observed-Peak-Month" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Observed Peak Month</th>
-<th id="Estimated-Peak-Month" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Estimated Peak Month</th>
-</tr>
-</thead>
-<tbody class="gt_table_body">
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">1999</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_right" headers="Year">2000</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">2001</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Sep</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_right" headers="Year">2002</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">2003</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_right" headers="Year">2004</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">2005</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_right" headers="Year">2006</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">2007</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_right" headers="Year">2008</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">2009</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_right" headers="Year">2010</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">2011</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_right" headers="Year">2012</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">2013</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Sep</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_right" headers="Year">2014</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Sep</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">2015</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_right" headers="Year">2016</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">2017</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_right" headers="Year">2018</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">2019</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_right" headers="Year">2020</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">2021</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Sep</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_right" headers="Year">2022</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">2023</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_right" headers="Year">2024</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_right" headers="Year">2025</td>
-<td class="gt_row gt_center" headers="Observed Peak Month">Aug</td>
-<td class="gt_row gt_center" headers="Estimated Peak Month">Aug</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-<p>The observed peaks in West Nile virus cases are in September and August. The model predicts August as the peak for most years, summarized below:</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>obs_sept_peak <span class="ot">&lt;-</span> <span class="fu">sum</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Observed Peak Month</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Sep"</span>)<span class="sc">/</span><span class="fu">length</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Observed Peak Month</span><span class="st">`</span>)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>obs_aug_peak <span class="ot">&lt;-</span> <span class="fu">sum</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Observed Peak Month</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Aug"</span>)<span class="sc">/</span><span class="fu">length</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Observed Peak Month</span><span class="st">`</span>)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>est_sep_peak <span class="ot">&lt;-</span> <span class="fu">sum</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Estimated Peak Month</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Sep"</span>)<span class="sc">/</span><span class="fu">length</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Estimated Peak Month</span><span class="st">`</span>)</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>est_aug_peak <span class="ot">&lt;-</span> <span class="fu">sum</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Estimated Peak Month</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Aug"</span>)<span class="sc">/</span><span class="fu">length</span>(peak_month_obs_and_est<span class="sc">$</span><span class="st">`</span><span class="at">Estimated Peak Month</span><span class="st">`</span>)</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>peak_case_months <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">Month =</span> <span class="fu">c</span>(<span class="st">"August"</span>, <span class="st">"September"</span>),</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Proportion Observed Peak</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="fu">round</span>(obs_aug_peak, <span class="at">digits =</span> <span class="dv">2</span>), <span class="fu">round</span>(obs_sept_peak, <span class="at">digits =</span> <span class="dv">2</span>)),</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Proportion Estimated Peak</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="fu">round</span>(est_aug_peak, <span class="at">digits =</span> <span class="dv">2</span>), <span class="fu">round</span>(est_sep_peak, <span class="at">digits =</span> <span class="dv">2</span>))</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>peak_case_months <span class="sc">|&gt;</span> </span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div id="raperdszmx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#raperdszmx table {
-  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-#raperdszmx thead, #raperdszmx tbody, #raperdszmx tfoot, #raperdszmx tr, #raperdszmx td, #raperdszmx th {
-  border-style: none;
-}
-
-#raperdszmx p {
-  margin: 0;
-  padding: 0;
-}
-
-#raperdszmx .gt_table {
-  display: table;
-  border-collapse: collapse;
-  line-height: normal;
-  margin-left: auto;
-  margin-right: auto;
-  color: #333333;
-  font-size: 16px;
-  font-weight: normal;
-  font-style: normal;
-  background-color: #FFFFFF;
-  width: auto;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #A8A8A8;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #A8A8A8;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-}
-
-#raperdszmx .gt_caption {
-  padding-top: 4px;
-  padding-bottom: 4px;
-}
-
-#raperdszmx .gt_title {
-  color: #333333;
-  font-size: 125%;
-  font-weight: initial;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-color: #FFFFFF;
-  border-bottom-width: 0;
-}
-
-#raperdszmx .gt_subtitle {
-  color: #333333;
-  font-size: 85%;
-  font-weight: initial;
-  padding-top: 3px;
-  padding-bottom: 5px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-color: #FFFFFF;
-  border-top-width: 0;
-}
-
-#raperdszmx .gt_heading {
-  background-color: #FFFFFF;
-  text-align: center;
-  border-bottom-color: #FFFFFF;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-
-#raperdszmx .gt_bottom_border {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#raperdszmx .gt_col_headings {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-
-#raperdszmx .gt_col_heading {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 6px;
-  padding-left: 5px;
-  padding-right: 5px;
-  overflow-x: hidden;
-}
-
-#raperdszmx .gt_column_spanner_outer {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  padding-top: 0;
-  padding-bottom: 0;
-  padding-left: 4px;
-  padding-right: 4px;
-}
-
-#raperdszmx .gt_column_spanner_outer:first-child {
-  padding-left: 0;
-}
-
-#raperdszmx .gt_column_spanner_outer:last-child {
-  padding-right: 0;
-}
-
-#raperdszmx .gt_column_spanner {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 5px;
-  overflow-x: hidden;
-  display: inline-block;
-  width: 100%;
-}
-
-#raperdszmx .gt_spanner_row {
-  border-bottom-style: hidden;
-}
-
-#raperdszmx .gt_group_heading {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  text-align: left;
-}
-
-#raperdszmx .gt_empty_group_heading {
-  padding: 0.5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: middle;
-}
-
-#raperdszmx .gt_from_md > :first-child {
-  margin-top: 0;
-}
-
-#raperdszmx .gt_from_md > :last-child {
-  margin-bottom: 0;
-}
-
-#raperdszmx .gt_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  margin: 10px;
-  border-top-style: solid;
-  border-top-width: 1px;
-  border-top-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  overflow-x: hidden;
-}
-
-#raperdszmx .gt_stub {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#raperdszmx .gt_stub_row_group {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-  vertical-align: top;
-}
-
-#raperdszmx .gt_row_group_first td {
-  border-top-width: 2px;
-}
-
-#raperdszmx .gt_row_group_first th {
-  border-top-width: 2px;
-}
-
-#raperdszmx .gt_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#raperdszmx .gt_first_summary_row {
-  border-top-style: solid;
-  border-top-color: #D3D3D3;
-}
-
-#raperdszmx .gt_first_summary_row.thick {
-  border-top-width: 2px;
-}
-
-#raperdszmx .gt_last_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#raperdszmx .gt_grand_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#raperdszmx .gt_first_grand_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-style: double;
-  border-top-width: 6px;
-  border-top-color: #D3D3D3;
-}
-
-#raperdszmx .gt_last_grand_summary_row_top {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: double;
-  border-bottom-width: 6px;
-  border-bottom-color: #D3D3D3;
-}
-
-#raperdszmx .gt_striped {
-  background-color: rgba(128, 128, 128, 0.05);
-}
-
-#raperdszmx .gt_table_body {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#raperdszmx .gt_footnotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-
-#raperdszmx .gt_footnote {
-  margin: 0px;
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#raperdszmx .gt_sourcenotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-
-#raperdszmx .gt_sourcenote {
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#raperdszmx .gt_left {
-  text-align: left;
-}
-
-#raperdszmx .gt_center {
-  text-align: center;
-}
-
-#raperdszmx .gt_right {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-#raperdszmx .gt_font_normal {
-  font-weight: normal;
-}
-
-#raperdszmx .gt_font_bold {
-  font-weight: bold;
-}
-
-#raperdszmx .gt_font_italic {
-  font-style: italic;
-}
-
-#raperdszmx .gt_super {
-  font-size: 65%;
-}
-
-#raperdszmx .gt_footnote_marks {
-  font-size: 75%;
-  vertical-align: 0.4em;
-  position: initial;
-}
-
-#raperdszmx .gt_asterisk {
-  font-size: 100%;
-  vertical-align: 0;
-}
-
-#raperdszmx .gt_indent_1 {
-  text-indent: 5px;
-}
-
-#raperdszmx .gt_indent_2 {
-  text-indent: 10px;
-}
-
-#raperdszmx .gt_indent_3 {
-  text-indent: 15px;
-}
-
-#raperdszmx .gt_indent_4 {
-  text-indent: 20px;
-}
-
-#raperdszmx .gt_indent_5 {
-  text-indent: 25px;
-}
-
-#raperdszmx .katex-display {
-  display: inline-flex !important;
-  margin-bottom: 0.75em !important;
-}
-
-#raperdszmx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
-  height: 0px !important;
-}
-</style>
-
-<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
-<thead>
-<tr class="gt_col_headings header">
-<th id="Month" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Month</th>
-<th id="Proportion-Observed-Peak" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Proportion Observed Peak</th>
-<th id="Proportion-Estimated-Peak" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Proportion Estimated Peak</th>
-</tr>
-</thead>
-<tbody class="gt_table_body">
-<tr class="odd">
-<td class="gt_row gt_left" headers="Month">August</td>
-<td class="gt_row gt_right" headers="Proportion Observed Peak">0.89</td>
-<td class="gt_row gt_right" headers="Proportion Estimated Peak">0.96</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="Month">September</td>
-<td class="gt_row gt_right" headers="Proportion Observed Peak">0.11</td>
-<td class="gt_row gt_right" headers="Proportion Estimated Peak">0.04</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-<p>Overall, the model predicts that the peak in the reported number of cases was expected to occur in August most years, while the observed data shows that the peak occurred in September for about 11% of years. This shows that for some years, the model predicts an earlier peak in reported cases.</p>
-</section>
 </section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
@@ -2463,15 +1965,6 @@ Number of Fisher Scoring iterations: 1
 <p>Centers for Disease Control and Prevention. (2026, September 16). Historic data (1999–2025): West Nile virus human disease cases reported by month of illness onset, all disease cases [Dataset/Dashboard]. U.S. Department of Health and Human Services. Retrieved November 2026 from https://www.cdc.gov/west-nile-virus/data-maps/historic-data.html</p>
 <p>NOAA National Centers for Environmental Information. (2026, November). Climate at a Glance: National time series [Dataset]. Retrieved November 2026 from https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/national/time-series/110/tavg/1/8/1999-2025?base_prd=true&amp;begbaseyear=1999&amp;endbaseyear=2025</p>
 <p>Van Beusekom, M. (2026, July 2). US sees earliest start to West Nile virus season and most cases by late June since 2004. Center for Infectious Disease Research and Policy (CIDRAP). https://www.cidrap.umn.edu/west-nile/us-sees-earliest-start-west-nile-virus-season-and-most-cases-late-june-2004</p>
-</section>
-<section id="questions-for-feedback" class="level2">
-<h2 class="anchored" data-anchor-id="questions-for-feedback">Questions for feedback</h2>
-<ol type="1">
-<li><p>I attempted to address limitations and justify my analysis choices as best I could, are there any glaring areas I may have missed?</p></li>
-<li><p>This is my first time using negative binomial regression (I chose it based off of the recorded lecture on negative binomial regression). Does my model make sense and am I interpreting it well?</p></li>
-<li><p>I found it challenging to address if the peak of illness onset for reported West Nile virus human cases has shifted over time. I attempted to address it in a way I could understand in the Results section. Did I address it adequately? I’m also unsure if the Rate of Change in Annual Peaks of Reported Cases is meaningful enough to include.</p></li>
-</ol>
-<p>Note: I plan to make my figures more visually appealing. For now they are fairly basic.</p>
 </section>
 
 </main>
