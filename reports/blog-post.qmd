@@ -23,7 +23,7 @@ Mosquitoes are ectothermic and rely on water sources to complete their developme
 
 ## What Influences Reported West Nile Virus Human Disease Cases?
 
-![Westnile Causal Diagram](../figs/westnile_dag.png)
+![West Nile Causal Diagram](../figs/westnile_dag.png)
 
 
 | Variable  | Relationship Description |
@@ -31,7 +31,7 @@ Mosquitoes are ectothermic and rely on water sources to complete their developme
 | Temperature  | Mosquitoes are ectothermic. Warmer weather accelerates their development, which increases the number of mosquitoes that are available to vector West Nile Virus to birds and humans. |
 | Water Availability | Mosquitoes require water to complete their egg, larva, and pupa stages. Available water allows mosquitoes to complete their life cycle, build a population, and transmit West Nile Virus to birds and humans.  |
 | Season | Time of year impacts temperature, bird breeding, mosquito development, and human outdoor activity.  |
-| Mosquitoes | For mosquitoes to complete their life cycle, the temperature needs to be high enough and water needs to be available. Mosquitoes that carry West Nile Virus (WNV) can transmit it to birds and humans. Mosquitoes need to contract West Nile Virus from a WNV positive bird then feed on a human to transmit WNV to a human. |
+| Mosquitoes | For mosquitoes to complete their life cycle, the temperature needs to be high enough and sutiable water sources need to be available. Mosquitoes that carry West Nile Virus (WNV) can transmit it to birds and humans. Mosquitoes need to contract West Nile Virus from a WNV positive bird then feed on a human to transmit WNV to a human. |
 | West Nile Virus + Bird Hosts  | Birds are a primary host for West Nile Virus. The primary way for mosquitoes to contract WNV is by feeding on a WNV positive bird. A WNV positive mosquito can transmit WNV to additional birds.                                                                                                                             |
 | Disease Awareness | Disease awareness impacts mosquito populations and the number of West Nile Virus human disease cases reported. Mosquito control districts may tailor their control programs based on disease presence. Healthcare providers may be more likely to test for WNV when they are aware that it is present in an area. |
 | West Nile Virus Human Cases Reported | The number of human West Nile Virus cases that are reported depends on WNV positive mosquitoes being present in the environment and awareness of the disease. Mild WNV symptoms can be similar to other illnesses.|
@@ -131,7 +131,7 @@ library(gt)
 
 ### Preparing Data for Analysis
 
-West Nile virus disease case data for each month from 1999 to 2025 were downloaded from the Center for Disease Control and Prevention's *Historic data (1999–2025): West Nile virus human disease cases reported by month of illness onset, all disease cases*[(Centers for Disease Control and Prevention, 2026)](#references) and combined into one dataframe.
+West Nile virus disease case data for each month from 1999 to 2025 were downloaded from the Center for Disease Control and Prevention's *Historic data (1999–2025): West Nile virus human disease cases reported by month of illness onset, all disease cases* [(Centers for Disease Control and Prevention, 2026)](#references) and combined into one dataframe.
 
 Average monthly precipitation and average monthly temperature data from 1999 to 2025 were downloaded from NOAA's *Climate at a Glance: National time series* tool [(NOAA National Centers for Environmental Information, 2026)](#references), then year and month columns were added.
 
@@ -342,7 +342,7 @@ Before modeling, the previous month's average temperature and precipitation data
 
 - **Centering predictors:** Centering the previous month's average temperature and precipitation on their means will make their effects more clearly interpretable later in the analysis. Without centering the predictors, their effects would be compared to 0 degrees Fahrenheit and 0 inches of precipitation baselines.
 
-- **Treating year as a factor:** Modeling year as a continuous variable would fit a linear slope across all years from 1999 to 2025, which assumes a constant effect on reported cases. Factorizing year treats year as a categorical variable, which will help to absorb annual differences in reported cases caused by changes in awareness, testing availability, and other unmeasured factors. Month is also a categorical variable (months are already stored as factors). 
+- **Treating year as a factor:** Modeling year as a continuous variable would fit a linear slope across all years from 1999 to 2025, which assumes a constant effect on reported cases. Factorizing year treats year as a categorical variable, which will help to absorb annual differences in reported cases caused by changes in awareness, testing availability, and other unmeasured factors from year to year. Month is also a categorical variable (months are already stored as factors in the cleaned data). 
 
 ```{r}
 #| label: prepare-model-data
@@ -447,9 +447,9 @@ Where $\theta$ is the dispersion parameter.
 
 | beta | Interpretation |
 |-----|-----|
-| beta_0 |Expected log count of cases when previous month's average temperature and precipitation are equal to their means. For expected number of cases, exponentiate beta_0.|
-|beta_1| Change in log count for each one degree Fahrenheit increase in previous month's average temperature when precipitation is equal to its mean (inches). |
-|beta_2| Change in log count for each one inch increate in previous month's average precipitation when temperature is equal to its mean (degrees Fahrenheit).    |
+| beta_0 |Expected log count of cases when previous month's average temperature and precipitation are equal to their means.|
+|beta_1| Change in log count for each one degree Fahrenheit increase in previous month's average temperature when precipitation is equal to its mean (2.56 inches). |
+|beta_2| Change in log count for each one inch increase in previous month's average precipitation when temperature is equal to its mean (53.74 degrees Fahrenheit).    |
 |beta_3| How much the previous month's average temperature slope changes for every one inch increase in precipitation.    |
 |beta_m| A given month's expected difference in log count of cases compared to January (reference level), holding year constant, and holding the previous month's average temperature and precipitation equal to their means.    |
 |beta_y| A given year's expected difference in log count of cases compared to 1999 (reference level), holding month constant, and holding the previous month's average temperature and precipitation equal to their means. |
@@ -483,7 +483,7 @@ The 95% confidence intervals for each of the coefficients provides a likely rang
 |------|------|------|------|
 | Centered Previous Month's Avg Temp (F) |  0.07    | (-0.0061, 0.092)   | Based on the available data, there is not enough evidence to conclude that the previous month's average temperature has an effect on the count of reported West Nile virus cases *at the 5% level*. The p-value *does* indicate significance at the 10% level.|
 | Centered Previous Month's Avg Precip (in)   |  0.22 | (-0.29, 0.068) | Based on the available data, there is not enough evidence to conclude that the previous month’s average precipitation has an effect on the count of reported West Nile virus cases. |
-| (Centered Previous Month's Avg Temp F)(Centered Previous Month's Avg Precip in)  | 0.48 | (-0.19, 0.0090)  | Based on the available data, the relationship between the previous month's average temperature slope and the previous month's precipitation is not statistically significant. |
+| (Centered Previous Month's Avg Temp F)(Centered Previous Month's Avg Precip in)  | 0.48 | (-0.19, 0.0090)  | Based on the available data, the effect of the previous month's average temperature on cases is not related to the previous month's precipitation (no statistically significant relationship). |
 | Month: February, March, April  | > 0.05 | February: (-0.95, 0.31), March: (-0.53, 0.60), April: (-0.42, 0.90)| There is not evidence to support statisically significant differences in the log counts of cases during these months compared to January (reference month), holding year constant, and holding the previous month's average temperature and precipitation equal to their means.|
 | Month: May, June, July, August, September, October, November, December  | < 0.05 | May: (0.38, 2.3), June: (1.3, 4.0), July: (2.3, 5.9), August: (3.0, 7.0), September: (2.7, 6.5), October: (1.6, 4.8), November: (0.87, 3.0), December: (0.26, 1.5) | There is evidence to support statisically significant differences in the log counts of cases during these months compared to January (reference month), holding year constant, and holding the previous month's average temperature and precipitation equal to their means. |
 | Year: 2000 | 0.047 | (-1.7, -0.069) | There is evidence to support a statistically significant difference in the log count of cases during 2000 compared to 1999 (reference month), holding month constant, and holding the previous month's average temperature and precipitation equal to their means. |
@@ -535,19 +535,70 @@ coef_table |>
   )
 ```
 
-For every one degree Fahrenheit increase in the previous month's average temperature, we can expect an *increase* in count of West Nile virus cases of approximately 10% (when precipitation is zero inches).
+#### Statistically Significant Coefficients
 
-For every one inch increase in the previous month's average precipitation, we can expect a *decrease* in count of West Nile virus cases of approximately 80.5% (when temperature is zero degrees Fahrenheit).
+**Centered Previous Month's Avg Temp (F) (this coefficient is marginally significant, at the 10% level):** For every one degree Fahrenheit increase in the previous month's average temperature, we can expect an *increase* in count of West Nile virus cases of approximately 4% (when precipitation is held at its mean of 2.56 inches). 
 
-For every one inch increase in the previous month's average precipitation, the temperature multiplier increases by about 2.9%.
+**Month: May, June, July, August, September, October, November, December:** The following table summarizes the change in expected cases compared to the reference month (January), holding year constant, and holding the previous month’s average temperature and precipitation equal to their means.
+
+| Month | Expected West Nile Virus Cases, Compared to January |
+|-----|-----|
+| May | 271% increase  |
+| June | 1,301% increase |
+| July | 6,074% increase |
+| August | 14,653% increase |
+| September | 9,872% increase |
+| October | 2,416% increase |
+| November | 587% increase |
+| December | 144% increase |
+
+**Year: 2000, 2002 - 2025:** The following table summarizes the change in expected cases compared to the reference year (1999), holding month constant, and holding the previous month’s average temperature and precipitation equal to their means.
+
+| Year | Expected West Nile Virus Cases, Compared to 1999 |
+|-----|-----|
+| 2000 | 59% decrease |
+| 2002 | 5,640% increase |
+| 2003 | 11,186% increase |
+| 2004 | 9,207% increase |
+| 2005 | 5,600% increase |
+| 2006 | 7,011% increase |
+| 2007 | 7,699% increase |
+| 2008 | 4,428% increase|
+| 2009 | 1,787% increase |
+| 2010 | 2,537% increase |
+| 2011 | 1,250% increase |
+| 2012 | 9,743% increase |
+| 2013 | 5,513% increase |
+| 2014 | 5,120% increase |
+| 2015 | 6,003% increase |
+| 2016 | 7,656% increase |
+| 2017 | 7,320% increase |
+| 2018 | 5,874% increase |
+| 2019 | 4,986% increase |
+| 2020 | 2,752% increase |
+| 2021 | 13,410% increase |
+| 2022 | 3,692% increase |
+| 2023 | 5,819% increase |
+| 2024 | 5,639% increase |
+| 2025 | 6,080% increase |
+
+#### Coefficients That Are Not Statistically Significant According to the Model
+
+**Centered Previous Month's Avg Precip (in):** For every one inch increase in the previous month's average precipitation, the model predicts a *decrease* in count of West Nile virus cases of approximately 10% (when temperature is held at its mean of 53.74 degrees Fahrenheit). This result is not statistically significant.
+
+**Centered Previous Month's Avg Temp (F) * Centered Previous Month's Avg Precip (in):** For every one inch increase in the previous month's average precipitation, the temperature multiplier changes by about 0%. This result is not statistically significant.
+
+**Month: February, March, April:** The expected number of West Nile Virus cases in February, March, and April are not significantly different from January, holding year constant, and holding the previous month’s average temperature and precipitation equal to their means.
+
+**Year: 2001:** The expected number of West Nile Virus cases in 2001 is not significantly different from 1999, holding month constant, and holding the previous month’s average temperature and precipitation equal to their means.
 
 ## Results
 
 **Plot Relationship Between Temperature, Precipitation, and West Nile Virus Human Disease Cases**
 
-To show the relationship between number of reported cases per month and previous month's temperature and precipitation, the model predictions are visualized against the observed counts of reported cases. As indicated in the model summary, it is important to note that there was not enough evidence to conclude that there was a relationship between the previous month's average temperature slope and the previous month's precipitation. There also was not enough evidence to conclude that the previous month's average precipitation has an effect on the count of reported cases. The following plot is for model visualization purposes only. Interpretation of results based on this visualization should be done with caution.
+To show the relationship between number of reported cases per month and previous month's temperature and precipitation, the model predictions are visualized against the observed counts of reported cases. As indicated in the model summary, it is important to note that there was not enough evidence to conclude that there was a relationship between the previous month's average temperature slope and the previous month's precipitation. There also was not enough evidence to conclude that the previous month's average precipitation has an effect on the count of reported cases. **The following plot is for model visualization purposes only.**
 
-For the prediction grid, the month is set to August (month associated with the highest count of cases compared to January reference month, based on the model summary) and the year is set to 2012 (in the middle of 1999 to 2025 year range):
+For the prediction grid, the month is set to August (month associated with the highest expected count of cases compared to January reference month, based on the model summary) and the year is set to 2012 (in the middle of 1999 to 2025 year range, well after continental U.S. establishment):
 
 ```{r}
 #| label: plot-predictions
@@ -599,7 +650,7 @@ ggplot(plot_predictions, aes(x = centered_prev_mnth_avg_temp_f, y = estimated_co
       y = 'Reported West Nile Cases')
 ```
 
-Based on the p-value in our model summary for the Centered Previous Month's Average Temperature coefficient, there was evidence to conclude that the previous month's average temperature has an effect on the count of reported West Nile virus cases *at the 10% level*. This marginally signficant relationship between the previous month's average temperature and the reported number of West Nile virus cases is visualized in the above plot with the *Average (~ 2.5 in)* previous month precipitation line. For every 1 degree Fahrenheit increase in the previous month's average temperature (at average precipitation), the expected number of West Nile virus cases is expected to increase by approximately 4% when month and year are held constant.  
+Based on the p-value in our model summary for the Centered Previous Month's Average Temperature coefficient, there was evidence to conclude that the previous month's average temperature has an effect on the count of reported West Nile virus cases *at the 10% level* (p-value = 0.07). This marginally signficant relationship between the previous month's average temperature and the reported number of West Nile virus cases is visualized in the above plot with the *Average (~ 2.5 in)* Previous Month Average Precipitation line, where the previous month's average precipitation is held at its mean. For every 1 degree Fahrenheit increase in the previous month's average temperature (at average precipitation), the expected number of West Nile virus cases is expected to increase by approximately 4% when month and year are held constant.  
 
 
 **Plot Seasonality of West Nile Virus Human Disease Cases**

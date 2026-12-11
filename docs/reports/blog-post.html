@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-11-29">
+<meta name="dcterms.date" content="2026-12-11">
 <meta name="description" content="Using negative binomial regression to understand weather-driven patterns of reported West Nile Virus human disease cases in the contiguous United States">
 
 <title>Case by Case</title>
@@ -140,7 +140,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 29, 2026</p>
+      <p class="date">December 11, 2026</p>
     </div>
   </div>
   
@@ -166,7 +166,7 @@ window.Quarto = {
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../figs/westnile_dag.png" class="img-fluid figure-img"></p>
-<figcaption>Westnile Causal Diagram</figcaption>
+<figcaption>West Nile Causal Diagram</figcaption>
 </figure>
 </div>
 <table class="caption-top table">
@@ -195,7 +195,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td>Mosquitoes</td>
-<td>For mosquitoes to complete their life cycle, the temperature needs to be high enough and water needs to be available. Mosquitoes that carry West Nile Virus (WNV) can transmit it to birds and humans. Mosquitoes need to contract West Nile Virus from a WNV positive bird then feed on a human to transmit WNV to a human.</td>
+<td>For mosquitoes to complete their life cycle, the temperature needs to be high enough and sutiable water sources need to be available. Mosquitoes that carry West Nile Virus (WNV) can transmit it to birds and humans. Mosquitoes need to contract West Nile Virus from a WNV positive bird then feed on a human to transmit WNV to a human.</td>
 </tr>
 <tr class="odd">
 <td>West Nile Virus + Bird Hosts</td>
@@ -286,8 +286,8 @@ window.Quarto = {
 </section>
 <section id="hypotheses" class="level3">
 <h3 class="anchored" data-anchor-id="hypotheses">Hypotheses</h3>
-<p>Null hypothesis: There is no relationship between temperature and precipitation and the number of reported West Nile Virus human disease cases per month.</p>
-<p>Alternative hypothesis: There is a relationship between temperature and precipitation and the number of reported West Nile Virus human disease cases per month.</p>
+<p>Null hypothesis: There is no relationship between temperature and precipitation and the number of reported West Nile Virus human disease cases per month, after accounting for seasonality (month) and year-to-year changes (year).</p>
+<p>Alternative hypothesis: There is a relationship between temperature and precipitation and the number of reported West Nile Virus human disease cases per month, after accounting for seasonality (month) and year-to-year changes (year).</p>
 </section>
 </section>
 <section id="data-and-methods" class="level2">
@@ -359,7 +359,7 @@ window.Quarto = {
 </section>
 <section id="preparing-data-for-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="preparing-data-for-analysis">Preparing Data for Analysis</h3>
-<p>West Nile virus disease case data for each month from 1999 to 2025 were downloaded from the Center for Disease Control and Prevention’s <em>Historic data (1999–2025): West Nile virus human disease cases reported by month of illness onset, all disease cases</em><a href="#references">(Centers for Disease Control and Prevention, 2026)</a> and combined into one dataframe.</p>
+<p>West Nile virus disease case data for each month from 1999 to 2025 were downloaded from the Center for Disease Control and Prevention’s <em>Historic data (1999–2025): West Nile virus human disease cases reported by month of illness onset, all disease cases</em> <a href="#references">(Centers for Disease Control and Prevention, 2026)</a> and combined into one dataframe.</p>
 <p>Average monthly precipitation and average monthly temperature data from 1999 to 2025 were downloaded from NOAA’s <em>Climate at a Glance: National time series</em> tool <a href="#references">(NOAA National Centers for Environmental Information, 2026)</a>, then year and month columns were added.</p>
 <p>Dataframes were cleaned for readability and then joined together into one dataframe. One row represents a month, year, number of reported West Nile virus human disease cases in the United States, average temperature in degrees Fahrenheit for the contiguous United States, and average precipiation in inches for the contiguous United States.</p>
 <div class="cell">
@@ -512,7 +512,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>The distribution of the average number of West Nile virus cases reported per month from 1999 to 2025 shows that there is a peak in reported cases during mid to late summer (July, August, September). There are very few cases reported from November through April.</p>
+<p>The distribution of the average number of West Nile virus cases reported per month from 1999 to 2025 shows that there is a peak in reported cases during mid to late summer (July, August, September). There are very few cases reported from November through May.</p>
 <p>To visualize the relationship between average temperature and the average number of reported cases per month, let’s layer average temperature and average reported cases on the same plot:</p>
 <div class="cell">
 <details class="code-fold">
@@ -576,7 +576,7 @@ window.Quarto = {
 <p>Before modeling, the previous month’s average temperature and precipitation data will be centered on their means and the year variable will be converted to a factor.</p>
 <ul>
 <li><p><strong>Centering predictors:</strong> Centering the previous month’s average temperature and precipitation on their means will make their effects more clearly interpretable later in the analysis. Without centering the predictors, their effects would be compared to 0 degrees Fahrenheit and 0 inches of precipitation baselines.</p></li>
-<li><p><strong>Treating year as a factor:</strong> Modeling year as a continuous variable would fit a linear slope across all years from 1999 to 2025, which assumes a constant effect on reported cases. Factorizing year treats year as a categorical variable, which will help to absorb annual differences in reported cases caused by changes in awareness, testing availability, and other unmeasured factors. Month is also a categorical variable (months are already stored as factors).</p></li>
+<li><p><strong>Treating year as a factor:</strong> Modeling year as a continuous variable would fit a linear slope across all years from 1999 to 2025, which assumes a constant effect on reported cases. Factorizing year treats year as a categorical variable, which will help to absorb annual differences in reported cases caused by changes in awareness, testing availability, and other unmeasured factors from year to year. Month is also a categorical variable (months are already stored as factors in the cleaned data).</p></li>
 </ul>
 <div class="cell">
 <details class="code-fold">
@@ -724,15 +724,15 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>beta_0</td>
-<td>Expected log count of cases when previous month’s average temperature and precipitation are equal to their means. For expected number of cases, exponentiate beta_0.</td>
+<td>Expected log count of cases when previous month’s average temperature and precipitation are equal to their means.</td>
 </tr>
 <tr class="even">
 <td>beta_1</td>
-<td>Change in log count for each one degree Fahrenheit increase in previous month’s average temperature when precipitation is equal to its mean (inches).</td>
+<td>Change in log count for each one degree Fahrenheit increase in previous month’s average temperature when precipitation is equal to its mean (2.56 inches).</td>
 </tr>
 <tr class="odd">
 <td>beta_2</td>
-<td>Change in log count for each one inch increate in previous month’s average precipitation when temperature is equal to its mean (degrees Fahrenheit).</td>
+<td>Change in log count for each one inch increase in previous month’s average precipitation when temperature is equal to its mean (53.74 degrees Fahrenheit).</td>
 </tr>
 <tr class="even">
 <td>beta_3</td>
@@ -1084,7 +1084,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
 <td>(Centered Previous Month’s Avg Temp F)(Centered Previous Month’s Avg Precip in)</td>
 <td>0.48</td>
 <td>(-0.19, 0.0090)</td>
-<td>Based on the available data, the relationship between the previous month’s average temperature slope and the previous month’s precipitation is not statistically significant.</td>
+<td>Based on the available data, the effect of the previous month’s average temperature on cases is not related to the previous month’s precipitation (no statistically significant relationship).</td>
 </tr>
 <tr class="even">
 <td>Month: February, March, April</td>
@@ -1174,23 +1174,23 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
 <span id="cb26-34"><a href="#cb26-34" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="adoyjewvnf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#adoyjewvnf table {
+<div id="qdscudsnfl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qdscudsnfl table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#adoyjewvnf thead, #adoyjewvnf tbody, #adoyjewvnf tfoot, #adoyjewvnf tr, #adoyjewvnf td, #adoyjewvnf th {
+#qdscudsnfl thead, #qdscudsnfl tbody, #qdscudsnfl tfoot, #qdscudsnfl tr, #qdscudsnfl td, #qdscudsnfl th {
   border-style: none;
 }
 
-#adoyjewvnf p {
+#qdscudsnfl p {
   margin: 0;
   padding: 0;
 }
 
-#adoyjewvnf .gt_table {
+#qdscudsnfl .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1216,12 +1216,12 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-left-color: #D3D3D3;
 }
 
-#adoyjewvnf .gt_caption {
+#qdscudsnfl .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#adoyjewvnf .gt_title {
+#qdscudsnfl .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1233,7 +1233,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-bottom-width: 0;
 }
 
-#adoyjewvnf .gt_subtitle {
+#qdscudsnfl .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1245,7 +1245,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-top-width: 0;
 }
 
-#adoyjewvnf .gt_heading {
+#qdscudsnfl .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1257,13 +1257,13 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-right-color: #D3D3D3;
 }
 
-#adoyjewvnf .gt_bottom_border {
+#qdscudsnfl .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#adoyjewvnf .gt_col_headings {
+#qdscudsnfl .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1278,7 +1278,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-right-color: #D3D3D3;
 }
 
-#adoyjewvnf .gt_col_heading {
+#qdscudsnfl .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1298,7 +1298,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   overflow-x: hidden;
 }
 
-#adoyjewvnf .gt_column_spanner_outer {
+#qdscudsnfl .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1310,15 +1310,15 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 4px;
 }
 
-#adoyjewvnf .gt_column_spanner_outer:first-child {
+#qdscudsnfl .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#adoyjewvnf .gt_column_spanner_outer:last-child {
+#qdscudsnfl .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#adoyjewvnf .gt_column_spanner {
+#qdscudsnfl .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1330,11 +1330,11 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   width: 100%;
 }
 
-#adoyjewvnf .gt_spanner_row {
+#qdscudsnfl .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#adoyjewvnf .gt_group_heading {
+#qdscudsnfl .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1360,7 +1360,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   text-align: left;
 }
 
-#adoyjewvnf .gt_empty_group_heading {
+#qdscudsnfl .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1375,15 +1375,15 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   vertical-align: middle;
 }
 
-#adoyjewvnf .gt_from_md > :first-child {
+#qdscudsnfl .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#adoyjewvnf .gt_from_md > :last-child {
+#qdscudsnfl .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#adoyjewvnf .gt_row {
+#qdscudsnfl .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1402,7 +1402,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   overflow-x: hidden;
 }
 
-#adoyjewvnf .gt_stub {
+#qdscudsnfl .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1415,7 +1415,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#adoyjewvnf .gt_stub_row_group {
+#qdscudsnfl .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1429,15 +1429,15 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   vertical-align: top;
 }
 
-#adoyjewvnf .gt_row_group_first td {
+#qdscudsnfl .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#adoyjewvnf .gt_row_group_first th {
+#qdscudsnfl .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#adoyjewvnf .gt_summary_row {
+#qdscudsnfl .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1447,16 +1447,16 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#adoyjewvnf .gt_first_summary_row {
+#qdscudsnfl .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#adoyjewvnf .gt_first_summary_row.thick {
+#qdscudsnfl .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#adoyjewvnf .gt_last_summary_row {
+#qdscudsnfl .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1466,7 +1466,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-bottom-color: #D3D3D3;
 }
 
-#adoyjewvnf .gt_grand_summary_row {
+#qdscudsnfl .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1476,7 +1476,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#adoyjewvnf .gt_first_grand_summary_row {
+#qdscudsnfl .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1486,7 +1486,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-top-color: #D3D3D3;
 }
 
-#adoyjewvnf .gt_last_grand_summary_row_top {
+#qdscudsnfl .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1496,11 +1496,11 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-bottom-color: #D3D3D3;
 }
 
-#adoyjewvnf .gt_striped {
+#qdscudsnfl .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#adoyjewvnf .gt_table_body {
+#qdscudsnfl .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1509,7 +1509,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-bottom-color: #D3D3D3;
 }
 
-#adoyjewvnf .gt_footnotes {
+#qdscudsnfl .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1523,7 +1523,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-right-color: #D3D3D3;
 }
 
-#adoyjewvnf .gt_footnote {
+#qdscudsnfl .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1532,7 +1532,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#adoyjewvnf .gt_sourcenotes {
+#qdscudsnfl .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1546,7 +1546,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-right-color: #D3D3D3;
 }
 
-#adoyjewvnf .gt_sourcenote {
+#qdscudsnfl .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1554,72 +1554,72 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#adoyjewvnf .gt_left {
+#qdscudsnfl .gt_left {
   text-align: left;
 }
 
-#adoyjewvnf .gt_center {
+#qdscudsnfl .gt_center {
   text-align: center;
 }
 
-#adoyjewvnf .gt_right {
+#qdscudsnfl .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#adoyjewvnf .gt_font_normal {
+#qdscudsnfl .gt_font_normal {
   font-weight: normal;
 }
 
-#adoyjewvnf .gt_font_bold {
+#qdscudsnfl .gt_font_bold {
   font-weight: bold;
 }
 
-#adoyjewvnf .gt_font_italic {
+#qdscudsnfl .gt_font_italic {
   font-style: italic;
 }
 
-#adoyjewvnf .gt_super {
+#qdscudsnfl .gt_super {
   font-size: 65%;
 }
 
-#adoyjewvnf .gt_footnote_marks {
+#qdscudsnfl .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#adoyjewvnf .gt_asterisk {
+#qdscudsnfl .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#adoyjewvnf .gt_indent_1 {
+#qdscudsnfl .gt_indent_1 {
   text-indent: 5px;
 }
 
-#adoyjewvnf .gt_indent_2 {
+#qdscudsnfl .gt_indent_2 {
   text-indent: 10px;
 }
 
-#adoyjewvnf .gt_indent_3 {
+#qdscudsnfl .gt_indent_3 {
   text-indent: 15px;
 }
 
-#adoyjewvnf .gt_indent_4 {
+#qdscudsnfl .gt_indent_4 {
   text-indent: 20px;
 }
 
-#adoyjewvnf .gt_indent_5 {
+#qdscudsnfl .gt_indent_5 {
   text-indent: 25px;
 }
 
-#adoyjewvnf .katex-display {
+#qdscudsnfl .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#adoyjewvnf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#qdscudsnfl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1886,16 +1886,174 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
 </div>
 </div>
 </div>
-<p>For every one degree Fahrenheit increase in the previous month’s average temperature, we can expect an <em>increase</em> in count of West Nile virus cases of approximately 10% (when precipitation is zero inches).</p>
-<p>For every one inch increase in the previous month’s average precipitation, we can expect a <em>decrease</em> in count of West Nile virus cases of approximately 80.5% (when temperature is zero degrees Fahrenheit).</p>
-<p>For every one inch increase in the previous month’s average precipitation, the temperature multiplier increases by about 2.9%.</p>
+<p><strong>Statistically Significant Coefficients</strong></p>
+<p><strong>Centered Previous Month’s Avg Temp (F) (this coefficient is marginally significant, at the 10% level):</strong> For every one degree Fahrenheit increase in the previous month’s average temperature, we can expect an <em>increase</em> in count of West Nile virus cases of approximately 4% (when precipitation is held at its mean of 2.56 inches).</p>
+<p><strong>Month: May, June, July, August, September, October, November, December:</strong> The following table summarizes the change in expected cases compared to the reference month (January), holding year constant, and holding the previous month’s average temperature and precipitation equal to their means.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Month</th>
+<th>Expected West Nile Virus Cases, Compared to January</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>May</td>
+<td>271% increase</td>
+</tr>
+<tr class="even">
+<td>June</td>
+<td>1,301% increase</td>
+</tr>
+<tr class="odd">
+<td>July</td>
+<td>6,074% increase</td>
+</tr>
+<tr class="even">
+<td>August</td>
+<td>14,653% increase</td>
+</tr>
+<tr class="odd">
+<td>September</td>
+<td>9,872% increase</td>
+</tr>
+<tr class="even">
+<td>October</td>
+<td>2,416% increase</td>
+</tr>
+<tr class="odd">
+<td>November</td>
+<td>587% increase</td>
+</tr>
+<tr class="even">
+<td>December</td>
+<td>144% increase</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Year: 2000, 2002 - 2025:</strong> The following table summarizes the change in expected cases compared to the reference year (1999), holding month constant, and holding the previous month’s average temperature and precipitation equal to their means.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>Expected West Nile Virus Cases, Compared to 1999</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2000</td>
+<td>59% decrease</td>
+</tr>
+<tr class="even">
+<td>2002</td>
+<td>5,640% increase</td>
+</tr>
+<tr class="odd">
+<td>2003</td>
+<td>11,186% increase</td>
+</tr>
+<tr class="even">
+<td>2004</td>
+<td>9,207% increase</td>
+</tr>
+<tr class="odd">
+<td>2005</td>
+<td>5,600% increase</td>
+</tr>
+<tr class="even">
+<td>2006</td>
+<td>7,011% increase</td>
+</tr>
+<tr class="odd">
+<td>2007</td>
+<td>7,699% increase</td>
+</tr>
+<tr class="even">
+<td>2008</td>
+<td>4,428% increase</td>
+</tr>
+<tr class="odd">
+<td>2009</td>
+<td>1,787% increase</td>
+</tr>
+<tr class="even">
+<td>2010</td>
+<td>2,537% increase</td>
+</tr>
+<tr class="odd">
+<td>2011</td>
+<td>1,250% increase</td>
+</tr>
+<tr class="even">
+<td>2012</td>
+<td>9,743% increase</td>
+</tr>
+<tr class="odd">
+<td>2013</td>
+<td>5,513% increase</td>
+</tr>
+<tr class="even">
+<td>2014</td>
+<td>5,120% increase</td>
+</tr>
+<tr class="odd">
+<td>2015</td>
+<td>6,003% increase</td>
+</tr>
+<tr class="even">
+<td>2016</td>
+<td>7,656% increase</td>
+</tr>
+<tr class="odd">
+<td>2017</td>
+<td>7,320% increase</td>
+</tr>
+<tr class="even">
+<td>2018</td>
+<td>5,874% increase</td>
+</tr>
+<tr class="odd">
+<td>2019</td>
+<td>4,986% increase</td>
+</tr>
+<tr class="even">
+<td>2020</td>
+<td>2,752% increase</td>
+</tr>
+<tr class="odd">
+<td>2021</td>
+<td>13,410% increase</td>
+</tr>
+<tr class="even">
+<td>2022</td>
+<td>3,692% increase</td>
+</tr>
+<tr class="odd">
+<td>2023</td>
+<td>5,819% increase</td>
+</tr>
+<tr class="even">
+<td>2024</td>
+<td>5,639% increase</td>
+</tr>
+<tr class="odd">
+<td>2025</td>
+<td>6,080% increase</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Coefficients That Are Not Statistically Significant According to the Model</strong></p>
+<p><strong>Centered Previous Month’s Avg Precip (in):</strong> For every one inch increase in the previous month’s average precipitation, the model predicts a <em>decrease</em> in count of West Nile virus cases of approximately 10% (when temperature is held at its mean of 53.74 degrees Fahrenheit). This result is not statistically significant.</p>
+<p><strong>Centered Previous Month’s Avg Temp (F) * Centered Previous Month’s Avg Precip (in):</strong> For every one inch increase in the previous month’s average precipitation, the temperature multiplier changes by about 0%. This result is not statistically significant.</p>
+<p><strong>Month: February, March, April:</strong> The expected number of West Nile Virus cases in February, March, and April are not significantly different from January, holding year constant, and holding the previous month’s average temperature and precipitation equal to their means.</p>
+<p><strong>Year: 2001:</strong> The expected number of West Nile Virus cases in 2001 is not significantly different from 1999, holding month constant, and holding the previous month’s average temperature and precipitation equal to their means.</p>
 </section>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
 <p><strong>Plot Relationship Between Temperature, Precipitation, and West Nile Virus Human Disease Cases</strong></p>
-<p>To show the relationship between number of reported cases per month and previous month’s temperature and precipitation, the model predictions are visualized against the observed counts of reported cases. As indicated in the model summary, it is important to note that there was not enough evidence to conclude that there was a relationship between the previous month’s average temperature slope and the previous month’s precipitation. There also was not enough evidence to conclude that the previous month’s average precipitation has an effect on the count of reported cases. The following plot is for model visualization purposes only. Interpretation of results based on this visualization should be done with caution.</p>
-<p>For the prediction grid, the month is set to August (month associated with the highest count of cases compared to January reference month, based on the model summary) and the year is set to 2012 (in the middle of 1999 to 2025 year range):</p>
+<p>To show the relationship between number of reported cases per month and previous month’s temperature and precipitation, the model predictions are visualized against the observed counts of reported cases. As indicated in the model summary, it is important to note that there was not enough evidence to conclude that there was a relationship between the previous month’s average temperature slope and the previous month’s precipitation. There also was not enough evidence to conclude that the previous month’s average precipitation has an effect on the count of reported cases. <strong>The following plot is for model visualization purposes only.</strong></p>
+<p>For the prediction grid, the month is set to August (month associated with the highest count of cases compared to January reference month, based on the model summary) and the year is set to 2012 (in the middle of 1999 to 2025 year range, well after continental U.S. establishment):</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -1954,7 +2112,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
 </div>
 </div>
 </div>
-<p>Based on the p-value in our model summary for the Centered Previous Month’s Average Temperature coefficient, there was evidence to conclude that the previous month’s average temperature has an effect on the count of reported West Nile virus cases <em>at the 10% level</em>. This marginally signficant relationship between the previous month’s average temperature and the reported number of West Nile virus cases is visualized in the above plot with the <em>Average (~ 2.5 in)</em> previous month precipitation line. For every 1 degree Fahrenheit increase in the previous month’s average temperature (at average precipitation), the expected number of West Nile virus cases is expected to increase by approximately 4% when month and year are held constant.</p>
+<p>Based on the p-value in our model summary for the Centered Previous Month’s Average Temperature coefficient, there was evidence to conclude that the previous month’s average temperature has an effect on the count of reported West Nile virus cases <em>at the 10% level</em> (p-value = 0.07). This marginally signficant relationship between the previous month’s average temperature and the reported number of West Nile virus cases is visualized in the above plot with the <em>Average (~ 2.5 in)</em> Previous Month Average Precipitation line, where the previous month’s average precipitation is held at its mean. For every 1 degree Fahrenheit increase in the previous month’s average temperature (at average precipitation), the expected number of West Nile virus cases is expected to increase by approximately 4% when month and year are held constant.</p>
 <p><strong>Plot Seasonality of West Nile Virus Human Disease Cases</strong></p>
 <div class="cell">
 <details class="code-fold">
