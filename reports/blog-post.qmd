@@ -1,7 +1,7 @@
 ---
 title: "Case by Case"
 description: "Using negative binomial regression to understand weather-driven patterns of reported West Nile Virus human disease cases in the contiguous United States"
-date: 11-29-2026
+date: 12-11-2026
 categories: [Quarto, R, MEDS, Statistics]
 #bibliography: references.bib
 #citation:
@@ -79,9 +79,9 @@ Average precipitation across the contiguous United States acts as a rough simpli
 
 ### Hypotheses
 
-Null hypothesis: There is no relationship between temperature and precipitation and the number of reported West Nile Virus human disease cases per month.
+Null hypothesis: There is no relationship between temperature and precipitation and the number of reported West Nile Virus human disease cases per month, after accounting for seasonality (month) and year-to-year changes (year).
 
-Alternative hypothesis: There is a relationship between temperature and precipitation and the number of reported West Nile Virus human disease cases per month.
+Alternative hypothesis: There is a relationship between temperature and precipitation and the number of reported West Nile Virus human disease cases per month, after accounting for seasonality (month) and year-to-year changes (year).
 
 ## Data and Methods
 
@@ -280,7 +280,7 @@ ggplot(avg_cases_by_month, aes(x = Month, y = avg_cases_count)) +
     ) 
 ```
 
-The distribution of the average number of West Nile virus cases reported per month from 1999 to 2025 shows that there is a peak in reported cases during mid to late summer (July, August, September). There are very few cases reported from November through April.
+The distribution of the average number of West Nile virus cases reported per month from 1999 to 2025 shows that there is a peak in reported cases during mid to late summer (July, August, September). There are very few cases reported from November through May.
 
 To visualize the relationship between average temperature and the average number of reported cases per month, let's layer average temperature and average reported cases on the same plot:
 
@@ -602,12 +602,79 @@ ggplot(plot_predictions, aes(x = centered_prev_mnth_avg_temp_f, y = estimated_co
 Based on the p-value in our model summary for the Centered Previous Month's Average Temperature coefficient, there was evidence to conclude that the previous month's average temperature has an effect on the count of reported West Nile virus cases *at the 10% level*. This marginally signficant relationship between the previous month's average temperature and the reported number of West Nile virus cases is visualized in the above plot with the *Average (~ 2.5 in)* previous month precipitation line. For every 1 degree Fahrenheit increase in the previous month's average temperature (at average precipitation), the expected number of West Nile virus cases is expected to increase by approximately 4% when month and year are held constant.  
 
 
-**Plot Seasonality of West Nile Virues Human Disease Cases**
+**Plot Seasonality of West Nile Virus Human Disease Cases**
 
+```{r}
+# Assign years of interest to wnv_years
+wnv_years <- c(1999, 2002, 2021, 2025)
+
+# Prediction grid for seasonality across years of interest
+seasonality_grid <- expand.grid(
+  centered_prev_mnth_avg_temp_f = 0, # Held at mean
+  centered_prev_mnth_avg_precip_in = 0, # Held at mean
+  Month = factor(month.abb, levels = levels(westnile_lag$Month)), # Factor ordered from January to December
+  Year  = factor(wnv_years, levels = levels(westnile_lag$Year)) # Factor ordered sequentially from 1999 to 2025 
+)
+
+# Predict estimated count of reported cases
+seasonality_grid$estimated_count <- predict(
+  westnile_nb_glm_int_month_yr,
+  newdata = seasonality_grid,
+  type = "response"
+)
+
+# Plot predictions across years of interest
+ggplot(seasonality_grid, aes(x = Month, y = estimated_count, group = Year)) +
+  geom_line(color = "gray", linewidth = 1) +
+  geom_point(color = "gray", size = 2) +
+  facet_wrap(~ Year, ncol = 2) + # Plot each year separately
+  labs(
+    title = "Predicted West Nile Seasonality Across 1999, 2002, 2021, and 2025",
+    subtitle = "Previous Month's Average Temperature and Precipitation Centered on Their Means",
+    x = "Month",
+    y = "Expected Reported West Nile Virus Cases"
+  )
+```
 
 **Plot Annual West Nile Virus Human Disease Case Trends**
 
+```{r}
+# Prediction grid for annual case trends
+annual_trend_grid <- expand.grid(
+  centered_prev_mnth_avg_temp_f = 0, # Held at mean
+  centered_prev_mnth_avg_precip_in = 0, # Held at mean
+  Month = factor(month.abb, levels = levels(westnile_lag$Month)), # Factor ordered from January to December
+  Year  = factor(1999:2025, levels = levels(westnile_lag$Year)) # Factor ordered sequentially from 1999 to 2025 
+)
 
+# Predict estimated count of reported cases
+annual_trend_grid$estimated_count <- predict(
+  westnile_nb_glm_int_month_yr,
+  newdata = annual_trend_grid,
+  type = "response"
+)
+
+# Assign meteorological seasons to each row in prediction grid
+annual_trend_grid <- annual_trend_grid |> 
+  mutate(season = case_when(Month %in% c("Dec", "Jan", "Feb") ~ "Winter",
+                  Month %in% c("Mar", "Apr", "May") ~ "Spring",
+                  Month %in% c("Jun", "Jul", "Aug") ~ "Summer",
+                  Month %in% c("Sep", "Oct", "Nov") ~ "Fall")) |> 
+  mutate(season = factor(season, levels = c("Winter", "Spring", "Summer", "Fall"))) # Factor ordered from Winter to Fall
+
+# Plot predictions for each month across years and display in graphs by season
+ggplot(annual_trend_grid, aes(x = Year, y = estimated_count, color = Month, group = Month)) +
+  geom_line(linewidth = 0.5) +
+  geom_point(size = 0.5) +
+  facet_wrap(~ season, ncol = 2) + # Plot each season separately
+  labs(
+    title = "Annual Expected West Nile Virus Cases by Season (1999 to 2025)",
+    subtitle = "Previous Month's Average Temperature and Precipitation Centered on Their Means",
+    x = "Year",
+    y = "Expected Reported West Nile Virus Cases",
+    color = "Month") +
+  theme(axis.text.x = element_text(angle = 90, size = 5)) # Arrange x axis labels 
+```
 
 ## Discussion
 
