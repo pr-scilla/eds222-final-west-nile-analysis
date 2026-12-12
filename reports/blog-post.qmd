@@ -19,7 +19,7 @@ Mosquitoes are ectothermic and rely on water sources to complete their developme
 
 ### Research Question
 
-**How do temperature and precipitation relate to monthly reported West Nile Virus human disease cases in the United States?**
+**How do temperature and precipitation relate to monthly reported West Nile virus human disease cases in the United States?**
 
 ## What Influences Reported West Nile Virus Human Disease Cases?
 
@@ -747,9 +747,27 @@ The model predicts very few cases in the winter and spring months across all yea
 
 ## Discussion
 
-*Summarize results here. Address limitations again. Provide a conclusion*
+A negative binomial regression model including temperature, precipitation, month, and year predictors was used to address the research question: *How do temperature and precipitation relate to monthly reported West Nile virus human disease cases in the United States?* Based on the model results, previous month average precipitation, previous month average temperature, and their interaction did not show statistically significant relationships with monthly reported West Nile virus human disease cases at the p = 0.05 level. The results showed that seasonality (month) and year coefficients were associated with statistically significant changes in West Nile virus case counts. 
 
-*Examples of talking points: early count data may be low due to less disease awareness, skewing data. Clearer trends may have been more evident with more detailed temporal information (ex weekly data vs monthly). West Nile virus is complex and trends are unlikely to be clearly shown with only a couple of parameters. Many factors can influence West Nile virus disease spread. Many people have mild or no symptoms. Holding precipitation and temp at their means for certain months may represent unusually warm or cool wet conditions during certain months (ex. August and Jan). Means are measured over the whole dataset, may be an oversimplification. Month and temperature are related, including both in the leave less variation for temperature to explain.*
+It is clear based on the observed data and the model predictions that human West Nile virus disease cases across the continental United States follow a consistent late summer seasonal pattern across years, peaking in August.
+
+In addition to the limitations referenced earlier in this analysis, the following issues are important to consider:
+
+- West Nile virus was first officially detected and tracked in the United States beginning in 1999, and reached continental establishment by 2003. Disease count data during these early years may have been low due to several factors, including lack of exposure in unestablished regions, less disease awareness, and testing access issues.
+
+- Data in this analysis was recorded at monthly intervals. Disease case trends may have been more evident with more detailed temporal information (ex. biweekly or weekly data).
+
+- West Nile virus transmission is complex, and trends are unlikely to be accurately shown using only a small number of parameters. Many biological, social, and weather-related factors can influence West Nile virus spread. Also, many people who contract West Nile virus have mild or no symptoms that may go unreported.
+
+- Precipitation acts as a rough simplification for aquatic habitat availability for mosquito eggs, larvae, and pupae in this analysis. Depending on the region, in some cases drought may increase the availability of stagnant water suitable for mosquito development.
+
+- To account for mosquito development time and disease spread, temperature and precipitation were lagged by one month. One month may not be adequate for accounting for these factors.
+
+- For interpretation purposes, the previous month average temperature and precipitation predictors were held at their means, which were the means from the entire dataset. This may have oversimplified these predictors. Additionally, holding precipitation and temperature at their means may represent unusually warm, cool, or wet conditions during certain months (53.7 degrees Fahrenheit in August would be unseasonably cool in most areas, for example).
+
+- Month and temperature are related, and including both in the model left less variation for temperature to explain.
+
+In summary, the results show that using one-month lagged average monthly temperarture and precipiation did not offer much predictive power for modeling national West Nile virus human disease case counts in this analysis. Adjusting lag time to be more biologically accurate to mosquito development, reducing the scope of the analysis to a smaller region with more detailed temperature and precipiation information, and addressing other limitations noted above may have produced different results with more helpful predictive power.
 
 ## References {#references}
 
