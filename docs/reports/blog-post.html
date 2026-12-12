@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-12-11">
-<meta name="description" content="Using negative binomial regression to understand weather-driven patterns of reported West Nile Virus human disease cases in the contiguous United States">
+<meta name="description" content="Using negative binomial regression to investigate weather-driven patterns of reported West Nile Virus human disease cases in the contiguous United States">
 
 <title>Case by Case</title>
 <style>
@@ -129,7 +129,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Using negative binomial regression to understand weather-driven patterns of reported West Nile Virus human disease cases in the contiguous United States
+    Using negative binomial regression to investigate weather-driven patterns of reported West Nile Virus human disease cases in the contiguous United States
   </div>
 </div>
 
@@ -207,7 +207,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td>West Nile Virus Human Cases Reported</td>
-<td>The number of human West Nile Virus cases that are reported depends on WNV positive mosquitoes being present in the environment and awareness of the disease. Mild WNV symptoms can be similar to other illnesses.</td>
+<td>The number of human West Nile Virus cases that are reported depends on WNV positive mosquitoes being present in the environment, human outdoor activity, and awareness of the disease. Mild WNV symptoms can be similar to other illnesses.</td>
 </tr>
 </tbody>
 </table>
@@ -236,7 +236,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td>Season (month)</td>
-<td>Time of year is a confounder that impacts temperature, bird breeding, mosquito development, and likelyhood of human exposure to West Nile virus. Depending on the month, people are more or less likely to spend time outdoors and potentially become exposed to mosquitoes carrying the virus.</td>
+<td>Time of year is a confounder that impacts temperature, bird breeding, mosquito development, and likelihood of human exposure to West Nile virus. Depending on the month, people are more or less likely to spend time outdoors and potentially become exposed to mosquitoes carrying the virus.</td>
 </tr>
 <tr class="even">
 <td>Year</td>
@@ -251,26 +251,26 @@ window.Quarto = {
 <table class="caption-top table">
 <colgroup>
 <col style="width: 8%">
-<col style="width: 91%">
+<col style="width: 88%">
+<col style="width: 2%">
 </colgroup>
-<thead>
-<tr class="header">
-<th>Variable</th>
-<th>Reasoning</th>
-</tr>
-</thead>
 <tbody>
 <tr class="odd">
-<td>Mosquitoes</td>
-<td>Mosquitoes are mediators along causal paths to West Nile Virus human cases reported (from temperature and water availability). Because this analysis is interested in the total effect, mosquitoes are excluded.</td>
+<td rowspan="2"><h1 id="variable">Variable</h1>
+<p>Mosquitoes</p></td>
+<td colspan="2" rowspan="2">Reasoning | ==================================================================================================================================================================================================================================================================================+ Mosquitoes are mediators along causal paths to West Nile Virus human cases reported (from temperature, water availability, and season). Because this analysis is interested in the total effect, mosquitoes are excluded.</td>
 </tr>
 <tr class="even">
-<td>West Nile + Bird Hosts</td>
-<td>While the number of birds infected with West Nile Virus impacts the number of mosquitoes that will harbor the virus and transmit it to humans, mosquitoes are excluded from the model. This breaks the path from West Nile + bird hosts to West Nile Virus human cases reported.</td>
 </tr>
 <tr class="odd">
+<td>West Nile + Bird Hosts</td>
+<td>While the number of birds infected with West Nile Virus impacts the number of mosquitoes that will harbor the virus and transmit it to humans, mosquitoes are excluded from the model. This breaks the path from West Nile + bird hosts to West Nile Virus human cases reported.</td>
+<td></td>
+</tr>
+<tr class="even">
 <td>Disease Awareness</td>
 <td>While disease awareness is a confounder according to the causal diagram, it is challenging to quantify and will be excluded from the model.</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -558,7 +558,7 @@ window.Quarto = {
 </div>
 </div>
 <p>Average temperature appears to peak in the summer months just before the peak in West Nile virus cases, which implies that there may be a relationship between temperature and West Nile virus illness onset.</p>
-<p>This relationship follows a pattern that is consistent with mosquito development. Peak temperature would likely correspond with peak mosquito population growth. In the following month(s), mosquitoes would develop into adults and potentially spread West Nile virus, causing the peak of reported cases.</p>
+<p>This relationship follows a pattern that is consistent with mosquito development. Peak temperature would likely correspond with peak mosquito population growth. In the following month(s), mosquitoes would develop into adults and potentially contract and spread West Nile virus, causing the peak of reported cases.</p>
 <section id="accounting-for-mosquito-development-time" class="level3">
 <h3 class="anchored" data-anchor-id="accounting-for-mosquito-development-time">Accounting for Mosquito Development Time</h3>
 <p>To account for mosquito development time, two new columns will be added to the dataframe to show the previous month’s average temperature and precipitation.</p>
@@ -703,7 +703,7 @@ window.Quarto = {
 <pre><code>[1] "The ANOVA p-value is:  0"</code></pre>
 </div>
 </div>
-<p>Our p-value after using the ANOVA method to compare the simple interactive model to the interactive model including month and year is &lt; 0.05. Spending additional degrees of freedom to include month and year is worth it, because there is evidence that month and year have an effect on the reported number of cases. We will proceed with the interactive model that includes month and year.</p>
+<p>Our p-value after using the ANOVA method to compare the simple interactive model to the interactive model including month and year is &lt; 0.05. Spending additional degrees of freedom to include month and year is worth it, because there is evidence that including month and year in the model is statistically significant. We will proceed with the interactive model that includes month and year.</p>
 </section>
 <section id="interactive-model-notation-and-interpretation" class="level3">
 <h3 class="anchored" data-anchor-id="interactive-model-notation-and-interpretation">Interactive Model Notation and Interpretation</h3>
@@ -1180,23 +1180,23 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
 <span id="cb26-34"><a href="#cb26-34" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="nlqzdlyjzl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#nlqzdlyjzl table {
+<div id="iaeobhacdo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#iaeobhacdo table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#nlqzdlyjzl thead, #nlqzdlyjzl tbody, #nlqzdlyjzl tfoot, #nlqzdlyjzl tr, #nlqzdlyjzl td, #nlqzdlyjzl th {
+#iaeobhacdo thead, #iaeobhacdo tbody, #iaeobhacdo tfoot, #iaeobhacdo tr, #iaeobhacdo td, #iaeobhacdo th {
   border-style: none;
 }
 
-#nlqzdlyjzl p {
+#iaeobhacdo p {
   margin: 0;
   padding: 0;
 }
 
-#nlqzdlyjzl .gt_table {
+#iaeobhacdo .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1222,12 +1222,12 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-left-color: #D3D3D3;
 }
 
-#nlqzdlyjzl .gt_caption {
+#iaeobhacdo .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#nlqzdlyjzl .gt_title {
+#iaeobhacdo .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1239,7 +1239,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-bottom-width: 0;
 }
 
-#nlqzdlyjzl .gt_subtitle {
+#iaeobhacdo .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1251,7 +1251,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-top-width: 0;
 }
 
-#nlqzdlyjzl .gt_heading {
+#iaeobhacdo .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1263,13 +1263,13 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-right-color: #D3D3D3;
 }
 
-#nlqzdlyjzl .gt_bottom_border {
+#iaeobhacdo .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#nlqzdlyjzl .gt_col_headings {
+#iaeobhacdo .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1284,7 +1284,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-right-color: #D3D3D3;
 }
 
-#nlqzdlyjzl .gt_col_heading {
+#iaeobhacdo .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1304,7 +1304,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   overflow-x: hidden;
 }
 
-#nlqzdlyjzl .gt_column_spanner_outer {
+#iaeobhacdo .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1316,15 +1316,15 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 4px;
 }
 
-#nlqzdlyjzl .gt_column_spanner_outer:first-child {
+#iaeobhacdo .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#nlqzdlyjzl .gt_column_spanner_outer:last-child {
+#iaeobhacdo .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#nlqzdlyjzl .gt_column_spanner {
+#iaeobhacdo .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1336,11 +1336,11 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   width: 100%;
 }
 
-#nlqzdlyjzl .gt_spanner_row {
+#iaeobhacdo .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#nlqzdlyjzl .gt_group_heading {
+#iaeobhacdo .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1366,7 +1366,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   text-align: left;
 }
 
-#nlqzdlyjzl .gt_empty_group_heading {
+#iaeobhacdo .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1381,15 +1381,15 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   vertical-align: middle;
 }
 
-#nlqzdlyjzl .gt_from_md > :first-child {
+#iaeobhacdo .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#nlqzdlyjzl .gt_from_md > :last-child {
+#iaeobhacdo .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#nlqzdlyjzl .gt_row {
+#iaeobhacdo .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1408,7 +1408,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   overflow-x: hidden;
 }
 
-#nlqzdlyjzl .gt_stub {
+#iaeobhacdo .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1421,7 +1421,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#nlqzdlyjzl .gt_stub_row_group {
+#iaeobhacdo .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1435,15 +1435,15 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   vertical-align: top;
 }
 
-#nlqzdlyjzl .gt_row_group_first td {
+#iaeobhacdo .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#nlqzdlyjzl .gt_row_group_first th {
+#iaeobhacdo .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#nlqzdlyjzl .gt_summary_row {
+#iaeobhacdo .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1453,16 +1453,16 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#nlqzdlyjzl .gt_first_summary_row {
+#iaeobhacdo .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#nlqzdlyjzl .gt_first_summary_row.thick {
+#iaeobhacdo .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#nlqzdlyjzl .gt_last_summary_row {
+#iaeobhacdo .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1472,7 +1472,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-bottom-color: #D3D3D3;
 }
 
-#nlqzdlyjzl .gt_grand_summary_row {
+#iaeobhacdo .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1482,7 +1482,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#nlqzdlyjzl .gt_first_grand_summary_row {
+#iaeobhacdo .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1492,7 +1492,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-top-color: #D3D3D3;
 }
 
-#nlqzdlyjzl .gt_last_grand_summary_row_top {
+#iaeobhacdo .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1502,11 +1502,11 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-bottom-color: #D3D3D3;
 }
 
-#nlqzdlyjzl .gt_striped {
+#iaeobhacdo .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#nlqzdlyjzl .gt_table_body {
+#iaeobhacdo .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1515,7 +1515,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-bottom-color: #D3D3D3;
 }
 
-#nlqzdlyjzl .gt_footnotes {
+#iaeobhacdo .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1529,7 +1529,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-right-color: #D3D3D3;
 }
 
-#nlqzdlyjzl .gt_footnote {
+#iaeobhacdo .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1538,7 +1538,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#nlqzdlyjzl .gt_sourcenotes {
+#iaeobhacdo .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1552,7 +1552,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-right-color: #D3D3D3;
 }
 
-#nlqzdlyjzl .gt_sourcenote {
+#iaeobhacdo .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1560,72 +1560,72 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#nlqzdlyjzl .gt_left {
+#iaeobhacdo .gt_left {
   text-align: left;
 }
 
-#nlqzdlyjzl .gt_center {
+#iaeobhacdo .gt_center {
   text-align: center;
 }
 
-#nlqzdlyjzl .gt_right {
+#iaeobhacdo .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#nlqzdlyjzl .gt_font_normal {
+#iaeobhacdo .gt_font_normal {
   font-weight: normal;
 }
 
-#nlqzdlyjzl .gt_font_bold {
+#iaeobhacdo .gt_font_bold {
   font-weight: bold;
 }
 
-#nlqzdlyjzl .gt_font_italic {
+#iaeobhacdo .gt_font_italic {
   font-style: italic;
 }
 
-#nlqzdlyjzl .gt_super {
+#iaeobhacdo .gt_super {
   font-size: 65%;
 }
 
-#nlqzdlyjzl .gt_footnote_marks {
+#iaeobhacdo .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#nlqzdlyjzl .gt_asterisk {
+#iaeobhacdo .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#nlqzdlyjzl .gt_indent_1 {
+#iaeobhacdo .gt_indent_1 {
   text-indent: 5px;
 }
 
-#nlqzdlyjzl .gt_indent_2 {
+#iaeobhacdo .gt_indent_2 {
   text-indent: 10px;
 }
 
-#nlqzdlyjzl .gt_indent_3 {
+#iaeobhacdo .gt_indent_3 {
   text-indent: 15px;
 }
 
-#nlqzdlyjzl .gt_indent_4 {
+#iaeobhacdo .gt_indent_4 {
   text-indent: 20px;
 }
 
-#nlqzdlyjzl .gt_indent_5 {
+#iaeobhacdo .gt_indent_5 {
   text-indent: 25px;
 }
 
-#nlqzdlyjzl .katex-display {
+#iaeobhacdo .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#nlqzdlyjzl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#iaeobhacdo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2140,7 +2140,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
 <ul>
 <li><p>1999: This year was the first year in the dataset and represents the baseline when West Nile virus human illness cases were first detected and tracked in the United States.</p></li>
 <li><p>2002: This represents one of the early years when the virus was spreading across the continental United States. According to the model, 2002 is the first year with a statistically significant increase in expected cases compared to 1999.</p></li>
-<li><p>2021: This year is associated with the highest increase in cases compared to 1999.</p></li>
+<li><p>2021: This year is associated with the highest estimated increase in cases compared to 1999.</p></li>
 <li><p>2025: This is the most recent year in the dataset.</p></li>
 </ul>
 <div class="cell">
@@ -2187,7 +2187,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
 </div>
 </div>
 </div>
-<p>The model predicts very few cases in 1999. For 2002, 2021, and 2025 the model predicts case counts to rise beginning around May and June, peak in August, and drop back down around November and December.</p>
+<p>The model predicts very few cases in 1999. For 2002, 2021, and 2025 the model predicts case counts to rise beginning around May and June, peak in August, and dip back down around November and December.</p>
 <p><strong>Plot Annual West Nile Virus Human Disease Case Trends</strong></p>
 <p>The following plots visualize expected West Nile virus case counts for each month and year in the data, split by meteorological season:</p>
 <div class="cell">
@@ -2251,19 +2251,19 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
 </section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<p>A negative binomial regression model including temperature, precipitation, month, and year predictors was used to address the research question: <em>How do temperature and precipitation relate to monthly reported West Nile virus human disease cases in the United States?</em> Based on the model results, previous month average precipitation, previous month average temperature, and their interaction did not show statistically significant relationships with monthly reported West Nile virus human disease cases at the p = 0.05 level. The results showed that seasonality (month) and year coefficients were associated with statistically significant changes in West Nile virus case counts.</p>
+<p>A negative binomial regression model including temperature, precipitation, month, and year predictors was used to address the research question: <em>How do temperature and precipitation relate to monthly reported West Nile virus human disease cases in the United States?</em> Based on the model results, previous month average precipitation, previous month average temperature, and their interaction did not show statistically significant relationships with monthly reported West Nile virus human disease case counts at the p = 0.05 level. The results showed that seasonality (month) and year coefficients were associated with statistically significant changes in West Nile virus case counts.</p>
 <p>It is clear based on the observed data and the model predictions that human West Nile virus disease cases across the continental United States follow a consistent late summer seasonal pattern across years, peaking in August.</p>
 <p>In addition to the limitations referenced earlier in this analysis, the following issues are important to consider:</p>
 <ul>
 <li><p>West Nile virus was first officially detected and tracked in the United States beginning in 1999, and reached continental establishment by 2003. Disease count data during these early years may have been low due to several factors, including lack of exposure in unestablished regions, less disease awareness, and testing access issues.</p></li>
-<li><p>Data in this analysis was recorded at monthly intervals. Disease case trends may have been more evident with more detailed temporal information (ex. biweekly or weekly data).</p></li>
+<li><p>Data in this analysis were recorded at monthly intervals. Disease case trends may have been more evident if more detailed temporal information were available (ex. biweekly or weekly data).</p></li>
 <li><p>West Nile virus transmission is complex, and trends are unlikely to be accurately shown using only a small number of parameters. Many biological, social, and weather-related factors can influence West Nile virus spread. Also, many people who contract West Nile virus have mild or no symptoms that may go unreported.</p></li>
 <li><p>Precipitation acts as a rough simplification for aquatic habitat availability for mosquito eggs, larvae, and pupae in this analysis. Depending on the region, in some cases drought may increase the availability of stagnant water suitable for mosquito development.</p></li>
-<li><p>To account for mosquito development time and disease spread, temperature and precipitation were lagged by one month. One month may not be adequate for accounting for these factors.</p></li>
-<li><p>For interpretation purposes, the previous month average temperature and precipitation predictors were held at their means, which were the means from the entire dataset. This may have oversimplified these predictors. Additionally, holding precipitation and temperature at their means may represent unusually warm, cool, or wet conditions during certain months (53.7 degrees Fahrenheit in August would be unseasonably cool in most areas, for example).</p></li>
-<li><p>Month and temperature are related, and including both in the model left less variation for temperature to explain.</p></li>
+<li><p>To account for mosquito development time and disease spread, temperature and precipitation were lagged by one month. A one-month lag may not be adequate to account for these factors.</p></li>
+<li><p>Holding precipitation and temperature at their means may represent unusually warm, cool, or wet conditions during certain months (53.7 degrees Fahrenheit in August would be unseasonably cool in most areas, for example).</p></li>
+<li><p>Month and temperature are related, and including both in the model may have left less variation for temperature to explain.</p></li>
 </ul>
-<p>In summary, the results show that using one-month lagged average monthly temperarture and precipiation did not offer much predictive power for modeling national West Nile virus human disease case counts in this analysis. Adjusting lag time to be more biologically accurate to mosquito development, reducing the scope of the analysis to a smaller region with more detailed temperature and precipiation information, and addressing other limitations noted above may have produced different results with more helpful predictive power.</p>
+<p>In summary, the results show that using one-month lagged average monthly temperarture and precipiation did not offer much predictive power for modeling national West Nile virus human disease case counts in this analysis. Adjusting lag time to be more biologically accurate to mosquito development, reducing the scope of the analysis to a smaller region with more detailed case, temperature, and precipiation information, and addressing other limitations noted above may have produced different results with more helpful predictive power.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>

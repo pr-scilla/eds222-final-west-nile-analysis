@@ -1,12 +1,8 @@
 ---
 title: "Case by Case"
-description: "Using negative binomial regression to understand weather-driven patterns of reported West Nile Virus human disease cases in the contiguous United States"
+description: "Using negative binomial regression to investigate weather-driven patterns of reported West Nile Virus human disease cases in the contiguous United States"
 date: 12-11-2026
 categories: [Quarto, R, MEDS, Statistics]
-#bibliography: references.bib
-#citation:
-   # url: https://pr-scilla.github.io/posts/2026-11-04-test-blog/
-# image: give path to an image
 draft: false
 code-fold: true
 ---
@@ -34,7 +30,7 @@ Mosquitoes are ectothermic and rely on water sources to complete their developme
 | Mosquitoes | For mosquitoes to complete their life cycle, the temperature needs to be high enough and sutiable water sources need to be available. Mosquitoes that carry West Nile Virus (WNV) can transmit it to birds and humans. Mosquitoes need to contract West Nile Virus from a WNV positive bird then feed on a human to transmit WNV to a human. |
 | West Nile Virus + Bird Hosts  | Birds are a primary host for West Nile Virus. The primary way for mosquitoes to contract WNV is by feeding on a WNV positive bird. A WNV positive mosquito can transmit WNV to additional birds.                                                                                                                             |
 | Disease Awareness | Disease awareness impacts mosquito populations and the number of West Nile Virus human disease cases reported. Mosquito control districts may tailor their control programs based on disease presence. Healthcare providers may be more likely to test for WNV when they are aware that it is present in an area. |
-| West Nile Virus Human Cases Reported | The number of human West Nile Virus cases that are reported depends on WNV positive mosquitoes being present in the environment and awareness of the disease. Mild WNV symptoms can be similar to other illnesses.|
+| West Nile Virus Human Cases Reported | The number of human West Nile Virus cases that are reported depends on WNV positive mosquitoes being present in the environment, human outdoor activity, and awareness of the disease. Mild WNV symptoms can be similar to other illnesses.|
 
 ### Relationships Included In the Model
 
@@ -45,7 +41,7 @@ Mosquitoes are ectothermic and rely on water sources to complete their developme
 |-----|-----|
 | Temperature | Temperature influences mosquito populations, which impacts the number of West Nile virus positive mosquitoes that are available to vector the disease to humans. |
 | Water Availability (simplified in the data as precipitation) | Water availability also influences mosquito populations and impacts the number of West Nile virus positive mosquitoes that are available to vector the disease to humans. |
-| Season (month) | Time of year is a confounder that impacts temperature, bird breeding, mosquito development, and likelyhood of human exposure to West Nile virus. Depending on the month, people are more or less likely to spend time outdoors and potentially become exposed to mosquitoes carrying the virus. |
+| Season (month) | Time of year is a confounder that impacts temperature, bird breeding, mosquito development, and likelihood of human exposure to West Nile virus. Depending on the month, people are more or less likely to spend time outdoors and potentially become exposed to mosquitoes carrying the virus. |
 | Year | West Nile virus human illness cases were first detected and tracked in the United States beginning in 1999. The disease spread across the United States in the following years and reached continental establishment by 2003. Including year in the model will help to absorb annual differences in reported cases caused by changes in awareness, testing availability, and other unmeasured factors.|
 
 
@@ -56,7 +52,7 @@ Mosquitoes are ectothermic and rely on water sources to complete their developme
 +------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Variable               | Reasoning                                                                                                                                                                                                                                                                        |
 +========================+==================================================================================================================================================================================================================================================================================+
-| Mosquitoes             | Mosquitoes are mediators along causal paths to West Nile Virus human cases reported (from temperature and water availability). Because this analysis is interested in the total effect, mosquitoes are excluded.                                                                 |
+| Mosquitoes             | Mosquitoes are mediators along causal paths to West Nile Virus human cases reported (from temperature, water availability, and season). Because this analysis is interested in the total effect, mosquitoes are excluded.                                                                 |
 +------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | West Nile + Bird Hosts | While the number of birds infected with West Nile Virus impacts the number of mosquitoes that will harbor the virus and transmit it to humans, mosquitoes are excluded from the model. This breaks the path from West Nile + bird hosts to West Nile Virus human cases reported. |
 +------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -322,7 +318,7 @@ ggplot(resp_and_exp_avg, aes(x = Month, group = 1)) +
 
 Average temperature appears to peak in the summer months just before the peak in West Nile virus cases, which implies that there may be a relationship between temperature and West Nile virus illness onset.
 
-This relationship follows a pattern that is consistent with mosquito development. Peak temperature would likely correspond with peak mosquito population growth. In the following month(s), mosquitoes would develop into adults and potentially spread West Nile virus, causing the peak of reported cases.
+This relationship follows a pattern that is consistent with mosquito development. Peak temperature would likely correspond with peak mosquito population growth. In the following month(s), mosquitoes would develop into adults and potentially contract and spread West Nile virus, causing the peak of reported cases.
 
 ### Accounting for Mosquito Development Time
 
@@ -434,7 +430,7 @@ p_val <- compare_month_yr$`Pr(Chi)`[2]
 print(paste("The ANOVA p-value is: ", p_val))
 ```
 
-Our p-value after using the ANOVA method to compare the simple interactive model to the interactive model including month and year is < 0.05. Spending additional degrees of freedom to include month and year is worth it, because there is evidence that month and year have an effect on the reported number of cases. We will proceed with the interactive model that includes month and year.
+Our p-value after using the ANOVA method to compare the simple interactive model to the interactive model including month and year is < 0.05. Spending additional degrees of freedom to include month and year is worth it, because there is evidence that including month and year in the model is statistically significant. We will proceed with the interactive model that includes month and year.
 
 ### Interactive Model Notation and Interpretation
 
@@ -680,7 +676,7 @@ To show the relationship between month and the expected number of reported West 
 
 - 2002: This represents one of the early years when the virus was spreading across the continental United States. According to the model, 2002 is the first year with a statistically significant increase in expected cases compared to 1999.
 
-- 2021: This year is associated with the highest increase in cases compared to 1999.
+- 2021: This year is associated with the highest estimated increase in cases compared to 1999.
 
 - 2025: This is the most recent year in the dataset.
 
@@ -719,7 +715,7 @@ ggplot(seasonality_grid, aes(x = Month, y = estimated_count, group = Year)) +
     strip.background = element_rect(fill = "#f7e8c0", color = "#f7e8c0"))
 ```
 
-The model predicts very few cases in 1999. For 2002, 2021, and 2025 the model predicts case counts to rise beginning around May and June, peak in August, and drop back down around November and December.
+The model predicts very few cases in 1999. For 2002, 2021, and 2025 the model predicts case counts to rise beginning around May and June, peak in August, and dip back down around November and December.
 
 **Plot Annual West Nile Virus Human Disease Case Trends**
 
@@ -777,7 +773,7 @@ The model predicts very few cases in the winter and spring months across all yea
 
 ## Discussion
 
-A negative binomial regression model including temperature, precipitation, month, and year predictors was used to address the research question: *How do temperature and precipitation relate to monthly reported West Nile virus human disease cases in the United States?* Based on the model results, previous month average precipitation, previous month average temperature, and their interaction did not show statistically significant relationships with monthly reported West Nile virus human disease cases at the p = 0.05 level. The results showed that seasonality (month) and year coefficients were associated with statistically significant changes in West Nile virus case counts. 
+A negative binomial regression model including temperature, precipitation, month, and year predictors was used to address the research question: *How do temperature and precipitation relate to monthly reported West Nile virus human disease cases in the United States?* Based on the model results, previous month average precipitation, previous month average temperature, and their interaction did not show statistically significant relationships with monthly reported West Nile virus human disease case counts at the p = 0.05 level. The results showed that seasonality (month) and year coefficients were associated with statistically significant changes in West Nile virus case counts. 
 
 It is clear based on the observed data and the model predictions that human West Nile virus disease cases across the continental United States follow a consistent late summer seasonal pattern across years, peaking in August.
 
@@ -785,19 +781,19 @@ In addition to the limitations referenced earlier in this analysis, the followin
 
 - West Nile virus was first officially detected and tracked in the United States beginning in 1999, and reached continental establishment by 2003. Disease count data during these early years may have been low due to several factors, including lack of exposure in unestablished regions, less disease awareness, and testing access issues.
 
-- Data in this analysis was recorded at monthly intervals. Disease case trends may have been more evident with more detailed temporal information (ex. biweekly or weekly data).
+- Data in this analysis were recorded at monthly intervals. Disease case trends may have been more evident if more detailed temporal information were available (ex. biweekly or weekly data).
 
 - West Nile virus transmission is complex, and trends are unlikely to be accurately shown using only a small number of parameters. Many biological, social, and weather-related factors can influence West Nile virus spread. Also, many people who contract West Nile virus have mild or no symptoms that may go unreported.
 
 - Precipitation acts as a rough simplification for aquatic habitat availability for mosquito eggs, larvae, and pupae in this analysis. Depending on the region, in some cases drought may increase the availability of stagnant water suitable for mosquito development.
 
-- To account for mosquito development time and disease spread, temperature and precipitation were lagged by one month. One month may not be adequate for accounting for these factors.
+- To account for mosquito development time and disease spread, temperature and precipitation were lagged by one month. A one-month lag may not be adequate to account for these factors.
 
-- For interpretation purposes, the previous month average temperature and precipitation predictors were held at their means, which were the means from the entire dataset. This may have oversimplified these predictors. Additionally, holding precipitation and temperature at their means may represent unusually warm, cool, or wet conditions during certain months (53.7 degrees Fahrenheit in August would be unseasonably cool in most areas, for example).
+- Holding precipitation and temperature at their means may represent unusually warm, cool, or wet conditions during certain months (53.7 degrees Fahrenheit in August would be unseasonably cool in most areas, for example).
 
-- Month and temperature are related, and including both in the model left less variation for temperature to explain.
+- Month and temperature are related, and including both in the model may have left less variation for temperature to explain.
 
-In summary, the results show that using one-month lagged average monthly temperarture and precipiation did not offer much predictive power for modeling national West Nile virus human disease case counts in this analysis. Adjusting lag time to be more biologically accurate to mosquito development, reducing the scope of the analysis to a smaller region with more detailed temperature and precipiation information, and addressing other limitations noted above may have produced different results with more helpful predictive power.
+In summary, the results show that using one-month lagged average monthly temperarture and precipiation did not offer much predictive power for modeling national West Nile virus human disease case counts in this analysis. Adjusting lag time to be more biologically accurate to mosquito development, reducing the scope of the analysis to a smaller region with more detailed case, temperature, and precipiation information, and addressing other limitations noted above may have produced different results with more helpful predictive power.
 
 ## References {#references}
 
