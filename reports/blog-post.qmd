@@ -272,12 +272,15 @@ avg_cases_by_month <- westnile |>
 avg_cases_by_month$Month <- as_factor(avg_cases_by_month$Month)
 
 ggplot(avg_cases_by_month, aes(x = Month, y = avg_cases_count)) +
-    geom_col() +
+    geom_col(fill = "#03bca7") +
     labs(
         title = "Average Number of West Nile Cases Reported by Month,\n 1999 - 2025",
         x = "Month",
         y = "Average Number of Cases"
-    ) 
+    ) +
+  theme(
+    panel.background = element_rect(fill = "#fdf8ea")
+  )
 ```
 
 The distribution of the average number of West Nile virus cases reported per month from 1999 to 2025 shows that there is a peak in reported cases during mid to late summer (July, August, September). There are very few cases reported from November through May.
@@ -302,8 +305,8 @@ resp_and_exp_avg$Month <- as_factor(resp_and_exp_avg$Month)
 coef <- 14 # largest avg cases value is approximately 14 times larger than largest temperature value
 
 ggplot(resp_and_exp_avg, aes(x = Month, group = 1)) +
-  geom_line(aes(y = avg_month_temp_f), color = "red") + 
-  geom_col(aes(y= avg_cases_count / coef)) +
+  geom_line(aes(y = avg_month_temp_f), color = "#CC5D00") + 
+  geom_col(aes(y= avg_cases_count / coef), fill = "#03bca7") +
   scale_y_continuous(
     # First axis title
     name = "Average Temperature (F°)",
@@ -311,7 +314,10 @@ ggplot(resp_and_exp_avg, aes(x = Month, group = 1)) +
     sec.axis = sec_axis(~.*coef, name="Average Number of Cases")) +
     labs(
         title = "Average Temperature and Number of West Nile Cases\n Reported by Month, 1999 - 2025"
-    )
+    ) +
+  theme(
+    panel.background = element_rect(fill = "#fdf8ea")
+  )
 ```
 
 Average temperature appears to peak in the summer months just before the peak in West Nile virus cases, which implies that there may be a relationship between temperature and West Nile virus illness onset.
@@ -642,12 +648,23 @@ plot_predictions <- predict_cases |>
 
 # Plot predictions
 ggplot(plot_predictions, aes(x = centered_prev_mnth_avg_temp_f, y = estimated_count)) +
-    geom_point(aes(x = centered_prev_mnth_avg_temp_f, y = `Reported Cases`), data = westnile_lag, na.rm = TRUE) +
-    geom_line(aes(color = `Previous Month Average Precipitation`)) + 
-  scale_x_continuous(breaks = c(-20, -10, 0, 10, 20), labels = c(33.7, 43.7, 53.7, 63.7, 73.7)) +
+    geom_point(aes(x = centered_prev_mnth_avg_temp_f, y = `Reported Cases`), 
+      data = westnile_lag, na.rm = TRUE,
+      size = 1,
+      alpha = 0.7,
+      color = "#391900") +
+    geom_line(aes(color = `Previous Month Average Precipitation`)) +
+    scale_color_manual(values = c("#03bca7", "#391900", "#CC5D00")) +
+    scale_x_continuous(breaks = c(-20, -10, 0, 10, 20), 
+      labels = c(33.7, 43.7, 53.7, 63.7, 73.7)) +
     labs(title = 'Relationship Between Temperature, Precipitation, and West Nile Virus Cases', 
       x = 'Previous Month Average Temperature, °F', 
-      y = 'Reported West Nile Cases')
+      y = 'Reported West Nile Cases') +
+  theme(
+    panel.background = element_rect(fill = "#fdf8ea"),
+    legend.position = "bottom",
+    legend.title.position = "top"
+  )
 ```
 
 Based on the p-value in our model summary for the Centered Previous Month's Average Temperature coefficient, there was evidence to conclude that the previous month's average temperature has an effect on the count of reported West Nile virus cases *at the 10% level* (p-value = 0.07). This marginally signficant relationship between the previous month's average temperature and the reported number of West Nile virus cases is visualized in the above plot with the *Average (~ 2.5 in)* Previous Month Average Precipitation line, where the previous month's average precipitation is held at its mean. For every 1 degree Fahrenheit increase in the previous month's average temperature (at average precipitation), the expected number of West Nile virus cases is expected to increase by approximately 4% when month and year are held constant.  
@@ -688,15 +705,18 @@ seasonality_grid$estimated_count <- predict(
 
 # Plot predictions across years of interest
 ggplot(seasonality_grid, aes(x = Month, y = estimated_count, group = Year)) +
-  geom_line(color = "gray", linewidth = 1) +
-  geom_point(color = "gray", size = 2) +
+  geom_line(color = "#03bca7", linewidth = 1) +
+  geom_point(color = "#03bca7", size = 1.5) +
   facet_wrap(~ Year, ncol = 2) + # Plot each year separately
   labs(
     title = "Predicted West Nile Seasonality Across 1999, 2002, 2021, and 2025",
     subtitle = "Previous Month's Average Temperature and Precipitation Centered on Their Means",
     x = "Month",
     y = "Expected Reported West Nile Virus Cases"
-  )
+  ) +
+  theme(
+    panel.background = element_rect(fill = "#fdf8ea"),
+    strip.background = element_rect(fill = "#f7e8c0", color = "#f7e8c0"))
 ```
 
 The model predicts very few cases in 1999. For 2002, 2021, and 2025 the model predicts case counts to rise beginning around May and June, peak in August, and drop back down around November and December.
@@ -730,17 +750,27 @@ annual_trend_grid <- annual_trend_grid |>
   mutate(season = factor(season, levels = c("Winter", "Spring", "Summer", "Fall"))) # Factor ordered from Winter to Fall
 
 # Plot predictions for each month across years and display in graphs by season
+
+month_colors <- c(
+  "Dec" = "#1b4965", "Jan" = "#2b6cb0", "Feb" = "#63b3ed", # Winter 
+  "Mar" = "#2f855a", "Apr" = "#48bb78", "May" = "#9ae6b4", # Spring
+  "Jun" = "#d69e2e", "Jul" = "#dd6b20", "Aug" = "#c53030", # Summer
+  "Sep" = "#805ad5", "Oct" = "#b83280", "Nov" = "#702459") # Fall 
+
 ggplot(annual_trend_grid, aes(x = Year, y = estimated_count, color = Month, group = Month)) +
   geom_line(linewidth = 0.5) +
   geom_point(size = 0.5) +
   facet_wrap(~ season, ncol = 2) + # Plot each season separately
+  scale_color_manual(values = month_colors) +
   labs(
     title = "Annual Expected West Nile Virus Cases by Season (1999 to 2025)",
     subtitle = "Previous Month's Average Temperature and Precipitation Centered on Their Means",
     x = "Year",
     y = "Expected Reported West Nile Virus Cases",
     color = "Month") +
-  theme(axis.text.x = element_text(angle = 90, size = 5)) # Arrange x axis labels 
+  theme(axis.text.x = element_text(angle = 90, size = 5), # Arrange x axis labels
+        panel.background = element_rect(fill = "#fdf8ea"),
+        strip.background = element_rect(fill = "#f7e8c0", color = "#f7e8c0")) 
 ```
 
 The model predicts very few cases in the winter and spring months across all years. For summer and fall, the early years of spread (1999 through 2001) show minimal expected case counts. Trends become more apparent around 2002, with August showing the highest expected count of cases across years. July and September are also associated with relatively high expected counts, demostrating that the model predicts a clear late summer peak in the expected number of West Nile virus human disease cases.

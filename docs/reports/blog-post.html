@@ -497,12 +497,15 @@ window.Quarto = {
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>avg_cases_by_month<span class="sc">$</span>Month <span class="ot">&lt;-</span> <span class="fu">as_factor</span>(avg_cases_by_month<span class="sc">$</span>Month)</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(avg_cases_by_month, <span class="fu">aes</span>(<span class="at">x =</span> Month, <span class="at">y =</span> avg_cases_count)) <span class="sc">+</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#03bca7"</span>) <span class="sc">+</span></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Average Number of West Nile Cases Reported by Month,</span><span class="sc">\n</span><span class="st"> 1999 - 2025"</span>,</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Month"</span>,</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Average Number of Cases"</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#fdf8ea"</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -532,8 +535,8 @@ window.Quarto = {
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>coef <span class="ot">&lt;-</span> <span class="dv">14</span> <span class="co"># largest avg cases value is approximately 14 times larger than largest temperature value</span></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(resp_and_exp_avg, <span class="fu">aes</span>(<span class="at">x =</span> Month, <span class="at">group =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> avg_month_temp_f), <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span> </span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">y=</span> avg_cases_count <span class="sc">/</span> coef)) <span class="sc">+</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> avg_month_temp_f), <span class="at">color =</span> <span class="st">"#CC5D00"</span>) <span class="sc">+</span> </span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">y=</span> avg_cases_count <span class="sc">/</span> coef), <span class="at">fill =</span> <span class="st">"#03bca7"</span>) <span class="sc">+</span></span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># First axis title</span></span>
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Average Temperature (F°)"</span>,</span>
@@ -541,7 +544,10 @@ window.Quarto = {
 <span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">sec.axis =</span> <span class="fu">sec_axis</span>(<span class="sc">~</span>.<span class="sc">*</span>coef, <span class="at">name=</span><span class="st">"Average Number of Cases"</span>)) <span class="sc">+</span></span>
 <span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
 <span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Average Temperature and Number of West Nile Cases</span><span class="sc">\n</span><span class="st"> Reported by Month, 1999 - 2025"</span></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#fdf8ea"</span>)</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1174,23 +1180,23 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
 <span id="cb26-34"><a href="#cb26-34" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="hicibyebuk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#hicibyebuk table {
+<div id="nlqzdlyjzl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#nlqzdlyjzl table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#hicibyebuk thead, #hicibyebuk tbody, #hicibyebuk tfoot, #hicibyebuk tr, #hicibyebuk td, #hicibyebuk th {
+#nlqzdlyjzl thead, #nlqzdlyjzl tbody, #nlqzdlyjzl tfoot, #nlqzdlyjzl tr, #nlqzdlyjzl td, #nlqzdlyjzl th {
   border-style: none;
 }
 
-#hicibyebuk p {
+#nlqzdlyjzl p {
   margin: 0;
   padding: 0;
 }
 
-#hicibyebuk .gt_table {
+#nlqzdlyjzl .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1216,12 +1222,12 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-left-color: #D3D3D3;
 }
 
-#hicibyebuk .gt_caption {
+#nlqzdlyjzl .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#hicibyebuk .gt_title {
+#nlqzdlyjzl .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1233,7 +1239,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-bottom-width: 0;
 }
 
-#hicibyebuk .gt_subtitle {
+#nlqzdlyjzl .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1245,7 +1251,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-top-width: 0;
 }
 
-#hicibyebuk .gt_heading {
+#nlqzdlyjzl .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1257,13 +1263,13 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-right-color: #D3D3D3;
 }
 
-#hicibyebuk .gt_bottom_border {
+#nlqzdlyjzl .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#hicibyebuk .gt_col_headings {
+#nlqzdlyjzl .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1278,7 +1284,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-right-color: #D3D3D3;
 }
 
-#hicibyebuk .gt_col_heading {
+#nlqzdlyjzl .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1298,7 +1304,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   overflow-x: hidden;
 }
 
-#hicibyebuk .gt_column_spanner_outer {
+#nlqzdlyjzl .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1310,15 +1316,15 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 4px;
 }
 
-#hicibyebuk .gt_column_spanner_outer:first-child {
+#nlqzdlyjzl .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#hicibyebuk .gt_column_spanner_outer:last-child {
+#nlqzdlyjzl .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#hicibyebuk .gt_column_spanner {
+#nlqzdlyjzl .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1330,11 +1336,11 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   width: 100%;
 }
 
-#hicibyebuk .gt_spanner_row {
+#nlqzdlyjzl .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#hicibyebuk .gt_group_heading {
+#nlqzdlyjzl .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1360,7 +1366,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   text-align: left;
 }
 
-#hicibyebuk .gt_empty_group_heading {
+#nlqzdlyjzl .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1375,15 +1381,15 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   vertical-align: middle;
 }
 
-#hicibyebuk .gt_from_md > :first-child {
+#nlqzdlyjzl .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#hicibyebuk .gt_from_md > :last-child {
+#nlqzdlyjzl .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#hicibyebuk .gt_row {
+#nlqzdlyjzl .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1402,7 +1408,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   overflow-x: hidden;
 }
 
-#hicibyebuk .gt_stub {
+#nlqzdlyjzl .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1415,7 +1421,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#hicibyebuk .gt_stub_row_group {
+#nlqzdlyjzl .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1429,15 +1435,15 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   vertical-align: top;
 }
 
-#hicibyebuk .gt_row_group_first td {
+#nlqzdlyjzl .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#hicibyebuk .gt_row_group_first th {
+#nlqzdlyjzl .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#hicibyebuk .gt_summary_row {
+#nlqzdlyjzl .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1447,16 +1453,16 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#hicibyebuk .gt_first_summary_row {
+#nlqzdlyjzl .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#hicibyebuk .gt_first_summary_row.thick {
+#nlqzdlyjzl .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#hicibyebuk .gt_last_summary_row {
+#nlqzdlyjzl .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1466,7 +1472,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-bottom-color: #D3D3D3;
 }
 
-#hicibyebuk .gt_grand_summary_row {
+#nlqzdlyjzl .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1476,7 +1482,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#hicibyebuk .gt_first_grand_summary_row {
+#nlqzdlyjzl .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1486,7 +1492,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-top-color: #D3D3D3;
 }
 
-#hicibyebuk .gt_last_grand_summary_row_top {
+#nlqzdlyjzl .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1496,11 +1502,11 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-bottom-color: #D3D3D3;
 }
 
-#hicibyebuk .gt_striped {
+#nlqzdlyjzl .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#hicibyebuk .gt_table_body {
+#nlqzdlyjzl .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1509,7 +1515,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-bottom-color: #D3D3D3;
 }
 
-#hicibyebuk .gt_footnotes {
+#nlqzdlyjzl .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1523,7 +1529,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-right-color: #D3D3D3;
 }
 
-#hicibyebuk .gt_footnote {
+#nlqzdlyjzl .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1532,7 +1538,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#hicibyebuk .gt_sourcenotes {
+#nlqzdlyjzl .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1546,7 +1552,7 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   border-right-color: #D3D3D3;
 }
 
-#hicibyebuk .gt_sourcenote {
+#nlqzdlyjzl .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1554,72 +1560,72 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
   padding-right: 5px;
 }
 
-#hicibyebuk .gt_left {
+#nlqzdlyjzl .gt_left {
   text-align: left;
 }
 
-#hicibyebuk .gt_center {
+#nlqzdlyjzl .gt_center {
   text-align: center;
 }
 
-#hicibyebuk .gt_right {
+#nlqzdlyjzl .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#hicibyebuk .gt_font_normal {
+#nlqzdlyjzl .gt_font_normal {
   font-weight: normal;
 }
 
-#hicibyebuk .gt_font_bold {
+#nlqzdlyjzl .gt_font_bold {
   font-weight: bold;
 }
 
-#hicibyebuk .gt_font_italic {
+#nlqzdlyjzl .gt_font_italic {
   font-style: italic;
 }
 
-#hicibyebuk .gt_super {
+#nlqzdlyjzl .gt_super {
   font-size: 65%;
 }
 
-#hicibyebuk .gt_footnote_marks {
+#nlqzdlyjzl .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#hicibyebuk .gt_asterisk {
+#nlqzdlyjzl .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#hicibyebuk .gt_indent_1 {
+#nlqzdlyjzl .gt_indent_1 {
   text-indent: 5px;
 }
 
-#hicibyebuk .gt_indent_2 {
+#nlqzdlyjzl .gt_indent_2 {
   text-indent: 10px;
 }
 
-#hicibyebuk .gt_indent_3 {
+#nlqzdlyjzl .gt_indent_3 {
   text-indent: 15px;
 }
 
-#hicibyebuk .gt_indent_4 {
+#nlqzdlyjzl .gt_indent_4 {
   text-indent: 20px;
 }
 
-#hicibyebuk .gt_indent_5 {
+#nlqzdlyjzl .gt_indent_5 {
   text-indent: 25px;
 }
 
-#hicibyebuk .katex-display {
+#nlqzdlyjzl .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#hicibyebuk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#nlqzdlyjzl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2101,12 +2107,23 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
 <span id="cb27-38"><a href="#cb27-38" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-39"><a href="#cb27-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot predictions</span></span>
 <span id="cb27-40"><a href="#cb27-40" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(plot_predictions, <span class="fu">aes</span>(<span class="at">x =</span> centered_prev_mnth_avg_temp_f, <span class="at">y =</span> estimated_count)) <span class="sc">+</span></span>
-<span id="cb27-41"><a href="#cb27-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> centered_prev_mnth_avg_temp_f, <span class="at">y =</span> <span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span>), <span class="at">data =</span> westnile_lag, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb27-42"><a href="#cb27-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">color =</span> <span class="st">`</span><span class="at">Previous Month Average Precipitation</span><span class="st">`</span>)) <span class="sc">+</span> </span>
-<span id="cb27-43"><a href="#cb27-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">20</span>, <span class="sc">-</span><span class="dv">10</span>, <span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">20</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="fl">33.7</span>, <span class="fl">43.7</span>, <span class="fl">53.7</span>, <span class="fl">63.7</span>, <span class="fl">73.7</span>)) <span class="sc">+</span></span>
-<span id="cb27-44"><a href="#cb27-44" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">'Relationship Between Temperature, Precipitation, and West Nile Virus Cases'</span>, </span>
-<span id="cb27-45"><a href="#cb27-45" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> <span class="st">'Previous Month Average Temperature, °F'</span>, </span>
-<span id="cb27-46"><a href="#cb27-46" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> <span class="st">'Reported West Nile Cases'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-41"><a href="#cb27-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> centered_prev_mnth_avg_temp_f, <span class="at">y =</span> <span class="st">`</span><span class="at">Reported Cases</span><span class="st">`</span>), </span>
+<span id="cb27-42"><a href="#cb27-42" aria-hidden="true" tabindex="-1"></a>      <span class="at">data =</span> westnile_lag, <span class="at">na.rm =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb27-43"><a href="#cb27-43" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="dv">1</span>,</span>
+<span id="cb27-44"><a href="#cb27-44" aria-hidden="true" tabindex="-1"></a>      <span class="at">alpha =</span> <span class="fl">0.7</span>,</span>
+<span id="cb27-45"><a href="#cb27-45" aria-hidden="true" tabindex="-1"></a>      <span class="at">color =</span> <span class="st">"#391900"</span>) <span class="sc">+</span></span>
+<span id="cb27-46"><a href="#cb27-46" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">color =</span> <span class="st">`</span><span class="at">Previous Month Average Precipitation</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb27-47"><a href="#cb27-47" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#03bca7"</span>, <span class="st">"#391900"</span>, <span class="st">"#CC5D00"</span>)) <span class="sc">+</span></span>
+<span id="cb27-48"><a href="#cb27-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">20</span>, <span class="sc">-</span><span class="dv">10</span>, <span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">20</span>), </span>
+<span id="cb27-49"><a href="#cb27-49" aria-hidden="true" tabindex="-1"></a>      <span class="at">labels =</span> <span class="fu">c</span>(<span class="fl">33.7</span>, <span class="fl">43.7</span>, <span class="fl">53.7</span>, <span class="fl">63.7</span>, <span class="fl">73.7</span>)) <span class="sc">+</span></span>
+<span id="cb27-50"><a href="#cb27-50" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">'Relationship Between Temperature, Precipitation, and West Nile Virus Cases'</span>, </span>
+<span id="cb27-51"><a href="#cb27-51" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> <span class="st">'Previous Month Average Temperature, °F'</span>, </span>
+<span id="cb27-52"><a href="#cb27-52" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> <span class="st">'Reported West Nile Cases'</span>) <span class="sc">+</span></span>
+<span id="cb27-53"><a href="#cb27-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb27-54"><a href="#cb27-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#fdf8ea"</span>),</span>
+<span id="cb27-55"><a href="#cb27-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb27-56"><a href="#cb27-56" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.title.position =</span> <span class="st">"top"</span></span>
+<span id="cb27-57"><a href="#cb27-57" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -2149,15 +2166,18 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
 <span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot predictions across years of interest</span></span>
 <span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(seasonality_grid, <span class="fu">aes</span>(<span class="at">x =</span> Month, <span class="at">y =</span> estimated_count, <span class="at">group =</span> Year)) <span class="sc">+</span></span>
-<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"gray"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"gray"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#03bca7"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"#03bca7"</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
 <span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Year, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="co"># Plot each year separately</span></span>
 <span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Predicted West Nile Seasonality Across 1999, 2002, 2021, and 2025"</span>,</span>
 <span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Previous Month's Average Temperature and Precipitation Centered on Their Means"</span>,</span>
 <span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Month"</span>,</span>
 <span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Expected Reported West Nile Virus Cases"</span></span>
-<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#fdf8ea"</span>),</span>
+<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">strip.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#f7e8c0"</span>, <span class="at">color =</span> <span class="st">"#f7e8c0"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -2197,17 +2217,27 @@ centered_prev_mnth_avg_temp_f:centered_prev_mnth_avg_precip_in  0.009012413</cod
 <span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">season =</span> <span class="fu">factor</span>(season, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Winter"</span>, <span class="st">"Spring"</span>, <span class="st">"Summer"</span>, <span class="st">"Fall"</span>))) <span class="co"># Factor ordered from Winter to Fall</span></span>
 <span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot predictions for each month across years and display in graphs by season</span></span>
-<span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(annual_trend_grid, <span class="fu">aes</span>(<span class="at">x =</span> Year, <span class="at">y =</span> estimated_count, <span class="at">color =</span> Month, <span class="at">group =</span> Month)) <span class="sc">+</span></span>
-<span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> season, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="co"># Plot each season separately</span></span>
-<span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb29-30"><a href="#cb29-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Annual Expected West Nile Virus Cases by Season (1999 to 2025)"</span>,</span>
-<span id="cb29-31"><a href="#cb29-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Previous Month's Average Temperature and Precipitation Centered on Their Means"</span>,</span>
-<span id="cb29-32"><a href="#cb29-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Year"</span>,</span>
-<span id="cb29-33"><a href="#cb29-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Expected Reported West Nile Virus Cases"</span>,</span>
-<span id="cb29-34"><a href="#cb29-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Month"</span>) <span class="sc">+</span></span>
-<span id="cb29-35"><a href="#cb29-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>, <span class="at">size =</span> <span class="dv">5</span>)) <span class="co"># Arrange x axis labels </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a>month_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Dec"</span> <span class="ot">=</span> <span class="st">"#1b4965"</span>, <span class="st">"Jan"</span> <span class="ot">=</span> <span class="st">"#2b6cb0"</span>, <span class="st">"Feb"</span> <span class="ot">=</span> <span class="st">"#63b3ed"</span>, <span class="co"># Winter </span></span>
+<span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Mar"</span> <span class="ot">=</span> <span class="st">"#2f855a"</span>, <span class="st">"Apr"</span> <span class="ot">=</span> <span class="st">"#48bb78"</span>, <span class="st">"May"</span> <span class="ot">=</span> <span class="st">"#9ae6b4"</span>, <span class="co"># Spring</span></span>
+<span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Jun"</span> <span class="ot">=</span> <span class="st">"#d69e2e"</span>, <span class="st">"Jul"</span> <span class="ot">=</span> <span class="st">"#dd6b20"</span>, <span class="st">"Aug"</span> <span class="ot">=</span> <span class="st">"#c53030"</span>, <span class="co"># Summer</span></span>
+<span id="cb29-30"><a href="#cb29-30" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Sep"</span> <span class="ot">=</span> <span class="st">"#805ad5"</span>, <span class="st">"Oct"</span> <span class="ot">=</span> <span class="st">"#b83280"</span>, <span class="st">"Nov"</span> <span class="ot">=</span> <span class="st">"#702459"</span>) <span class="co"># Fall </span></span>
+<span id="cb29-31"><a href="#cb29-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-32"><a href="#cb29-32" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(annual_trend_grid, <span class="fu">aes</span>(<span class="at">x =</span> Year, <span class="at">y =</span> estimated_count, <span class="at">color =</span> Month, <span class="at">group =</span> Month)) <span class="sc">+</span></span>
+<span id="cb29-33"><a href="#cb29-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb29-34"><a href="#cb29-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb29-35"><a href="#cb29-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> season, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="co"># Plot each season separately</span></span>
+<span id="cb29-36"><a href="#cb29-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> month_colors) <span class="sc">+</span></span>
+<span id="cb29-37"><a href="#cb29-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb29-38"><a href="#cb29-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Annual Expected West Nile Virus Cases by Season (1999 to 2025)"</span>,</span>
+<span id="cb29-39"><a href="#cb29-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Previous Month's Average Temperature and Precipitation Centered on Their Means"</span>,</span>
+<span id="cb29-40"><a href="#cb29-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb29-41"><a href="#cb29-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Expected Reported West Nile Virus Cases"</span>,</span>
+<span id="cb29-42"><a href="#cb29-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Month"</span>) <span class="sc">+</span></span>
+<span id="cb29-43"><a href="#cb29-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>, <span class="at">size =</span> <span class="dv">5</span>), <span class="co"># Arrange x axis labels</span></span>
+<span id="cb29-44"><a href="#cb29-44" aria-hidden="true" tabindex="-1"></a>        <span class="at">panel.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#fdf8ea"</span>),</span>
+<span id="cb29-45"><a href="#cb29-45" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#f7e8c0"</span>, <span class="at">color =</span> <span class="st">"#f7e8c0"</span>)) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
