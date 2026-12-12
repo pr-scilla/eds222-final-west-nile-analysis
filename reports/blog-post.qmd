@@ -655,6 +655,18 @@ Based on the p-value in our model summary for the Centered Previous Month's Aver
 
 **Plot Seasonality of West Nile Virus Human Disease Cases**
 
+Based on the results of the negative binomial regression model, prior month temperature and precipitation were shown to have only marginally significant (temperature) or no significant (precipitation and temperature x precipitation interaction) effect on the expected count of West Nile virus human disease cases. Most of the seasonality (month) and year model coefficients were associated with statistically significant changes in West Nile virus case counts.
+
+To show the relationship between month and the expected number of reported West Nile virus cases, four years of monthly predicted counts are visualized:
+
+- 1999: This year was the first year in the dataset and represents the baseline when West Nile virus human illness cases were first detected and tracked in the United States. 
+
+- 2002: This represents one of the early years when the virus was spreading across the continental United States. According to the model, 2002 is the first year with a statistically significant increase in expected cases compared to 1999.
+
+- 2021: This year is associated with the highest increase in cases compared to 1999.
+
+- 2025: This is the most recent year in the dataset.
+
 ```{r}
 # Assign years of interest to wnv_years
 wnv_years <- c(1999, 2002, 2021, 2025)
@@ -687,7 +699,11 @@ ggplot(seasonality_grid, aes(x = Month, y = estimated_count, group = Year)) +
   )
 ```
 
+The model predicts very few cases in 1999. For 2002, 2021, and 2025 the model predicts case counts to rise beginning around May and June, peak in August, and drop back down around November and December.
+
 **Plot Annual West Nile Virus Human Disease Case Trends**
+
+The following plots visualize expected West Nile virus case counts for each month and year in the data, split by meteorological season:
 
 ```{r}
 # Prediction grid for annual case trends
@@ -727,11 +743,13 @@ ggplot(annual_trend_grid, aes(x = Year, y = estimated_count, color = Month, grou
   theme(axis.text.x = element_text(angle = 90, size = 5)) # Arrange x axis labels 
 ```
 
+The model predicts very few cases in the winter and spring months across all years. For summer and fall, the early years of spread (1999 through 2001) show minimal expected case counts. Trends become more apparent around 2002, with August showing the highest expected count of cases across years. July and September are also associated with relatively high expected counts, demostrating that the model predicts a clear late summer peak in the expected number of West Nile virus human disease cases.
+
 ## Discussion
 
 *Summarize results here. Address limitations again. Provide a conclusion*
 
-*Examples of talking points: early count data may be low due to less disease awareness, skewing data. Clearer trends may have been more evident with more detailed temporal information (ex weekly data vs monthly). West Nile virus is complex and trends are unlikely to be clearly shown with only a couple of parameters. Many factors can influence West Nile virus disease spread. Many people have mild or no symptoms*
+*Examples of talking points: early count data may be low due to less disease awareness, skewing data. Clearer trends may have been more evident with more detailed temporal information (ex weekly data vs monthly). West Nile virus is complex and trends are unlikely to be clearly shown with only a couple of parameters. Many factors can influence West Nile virus disease spread. Many people have mild or no symptoms. Holding precipitation and temp at their means for certain months may represent unusually warm or cool wet conditions during certain months (ex. August and Jan). Means are measured over the whole dataset, may be an oversimplification. Month and temperature are related, including both in the leave less variation for temperature to explain.*
 
 ## References {#references}
 
